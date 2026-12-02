@@ -31,6 +31,8 @@ import {
   getDataProvider as defaultDataProviderBuilder,
 } from "../providers/supabase";
 import sales from "../sales";
+import websites from "../websites";
+import { WebsiteListMobile } from "../websites/WebsiteList";
 import { SettingsPageMobile } from "../settings/SettingsPageMobile";
 import { ProfilePage } from "../settings/ProfilePage";
 import { SettingsPage } from "../settings/SettingsPage";
@@ -270,6 +272,7 @@ const DesktopAdmin = (
       <Resource name="tasks" />
       <Resource name="sales" {...sales} />
       <Resource name="tags" />
+      <Resource name="websites" {...websites} />
     </Admin>
   );
 };
@@ -347,6 +350,7 @@ const MobileAdmin = (
         </Resource>
         <Resource name="companies" show={CompanyShow} />
         <Resource name="tasks" list={MobileTasksList} />
+        <Resource name="websites" list={WebsiteListMobile} />
       </Admin>
     </PersistQueryClientProvider>
   );

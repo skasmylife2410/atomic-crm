@@ -5,6 +5,7 @@
 
 -- Enable RLS on all tables
 alter table public.companies enable row level security;
+alter table public.websites enable row level security;
 alter table public.contacts enable row level security;
 alter table public.contact_notes enable row level security;
 alter table public.deals enable row level security;
@@ -68,3 +69,8 @@ create policy "Enable update for admins" on public.configuration for update to a
 
 -- Favicons excluded domains
 create policy "Enable access for authenticated users only" on public.favicons_excluded_domains to authenticated using (true) with check (true);
+
+create policy "Enable read access for authenticated users" on public.websites for select to authenticated using (true);
+create policy "Enable insert for authenticated users only" on public.websites for insert to authenticated with check (true);
+create policy "Enable update for authenticated users only" on public.websites for update to authenticated using (true) with check (true);
+create policy "Enable delete for authenticated users only" on public.websites for delete to authenticated using (true);

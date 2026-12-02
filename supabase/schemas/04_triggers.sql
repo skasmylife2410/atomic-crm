@@ -8,6 +8,10 @@ create or replace trigger set_company_sales_id_trigger
     before insert on public.companies
     for each row execute function public.set_sales_id_default();
 
+create or replace trigger set_website_sales_id_trigger
+    before insert on public.websites
+    for each row execute function public.set_sales_id_default();
+
 create or replace trigger set_contact_sales_id_trigger
     before insert on public.contacts
     for each row execute function public.set_sales_id_default();

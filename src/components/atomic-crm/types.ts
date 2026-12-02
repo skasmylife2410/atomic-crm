@@ -74,6 +74,18 @@ export type Company = {
   nb_deals?: number;
 } & Pick<RaRecord, "id">;
 
+export type WebsiteKind = "sample" | "client";
+
+export type Website = {
+  name: string;
+  url: string;
+  kind: WebsiteKind;
+  company_id?: Identifier | null;
+  description?: string | null;
+  sales_id?: Identifier;
+  created_at: string;
+} & Pick<RaRecord, "id">;
+
 export type EmailAndType = {
   email: string;
   type: "Work" | "Home" | "Other";

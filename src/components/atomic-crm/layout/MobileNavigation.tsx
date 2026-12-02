@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import {
+  Globe,
   Home,
   ListTodo,
   Plus,
@@ -37,6 +38,8 @@ export const MobileNavigation = () => {
     currentPath = "/tasks";
   } else if (matchPath("/deals/*", location.pathname)) {
     currentPath = "/deals";
+  } else if (matchPath("/websites/*", location.pathname)) {
+    currentPath = "/websites";
   } else {
     currentPath = false;
   }
@@ -83,6 +86,12 @@ export const MobileNavigation = () => {
             label={translate("resources.tasks.name", { smart_count: 2 })}
             isActive={currentPath === "/tasks"}
           />
+          <NavigationButton
+            href="/websites"
+            Icon={Globe}
+            label="Websites"
+            isActive={currentPath === "/websites"}
+          />
           <SettingsButton />
         </>
       </div>
@@ -105,7 +114,7 @@ const NavigationButton = ({
     to={href}
     className={cn(
       buttonVariants({ variant: "ghost" }),
-      "flex-col gap-1 h-auto py-2 px-1 rounded-md w-16",
+      "flex-col gap-1 h-auto py-2 px-1 rounded-md w-14",
       isActive ? null : "text-muted-foreground",
     )}
   >
