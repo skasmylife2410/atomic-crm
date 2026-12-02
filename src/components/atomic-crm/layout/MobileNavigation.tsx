@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import {
+  CreditCard,
   Globe,
   Home,
   ListTodo,
@@ -40,6 +41,8 @@ export const MobileNavigation = () => {
     currentPath = "/deals";
   } else if (matchPath("/websites/*", location.pathname)) {
     currentPath = "/websites";
+  } else if (matchPath("/payments/*", location.pathname)) {
+    currentPath = "/payments";
   } else {
     currentPath = false;
   }
@@ -92,6 +95,12 @@ export const MobileNavigation = () => {
             label="Websites"
             isActive={currentPath === "/websites"}
           />
+          <NavigationButton
+            href="/payments"
+            Icon={CreditCard}
+            label="Billing"
+            isActive={currentPath === "/payments"}
+          />
           <SettingsButton />
         </>
       </div>
@@ -114,7 +123,7 @@ const NavigationButton = ({
     to={href}
     className={cn(
       buttonVariants({ variant: "ghost" }),
-      "flex-col gap-1 h-auto py-2 px-1 rounded-md w-14",
+      "flex-col gap-1 h-auto py-2 px-0.5 rounded-md w-12",
       isActive ? null : "text-muted-foreground",
     )}
   >

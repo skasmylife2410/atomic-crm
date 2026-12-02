@@ -22,6 +22,7 @@ import { Separator } from "@/components/ui/separator";
 
 import { CompanyAvatar } from "../companies/CompanyAvatar";
 import { NoteCreate } from "../notes/NoteCreate";
+import { DealBilling } from "../billing/DealBilling";
 import { NotesIterator } from "../notes/NotesIterator";
 import { useConfigurationContext } from "../root/ConfigurationContext";
 import type { Deal } from "../types";
@@ -173,6 +174,8 @@ const DealShowContent = () => {
               <p className="text-sm leading-6">{record.description}</p>
             </div>
           )}
+
+          {record.archived_at ? null : <DealBilling dealId={record.id} />}
 
           <div className="m-4">
             <Separator className="mb-4" />

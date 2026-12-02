@@ -32,6 +32,7 @@ import {
 } from "../providers/supabase";
 import sales from "../sales";
 import websites from "../websites";
+import { BillingPage, BillingPageMobile } from "../billing/BillingPage";
 import { WebsiteListMobile } from "../websites/WebsiteList";
 import { SettingsPageMobile } from "../settings/SettingsPageMobile";
 import { ProfilePage } from "../settings/ProfilePage";
@@ -273,6 +274,8 @@ const DesktopAdmin = (
       <Resource name="sales" {...sales} />
       <Resource name="tags" />
       <Resource name="websites" {...websites} />
+      <Resource name="payments" list={BillingPage} />
+      <Resource name="billing_plans" />
     </Admin>
   );
 };
@@ -351,6 +354,8 @@ const MobileAdmin = (
         <Resource name="companies" show={CompanyShow} />
         <Resource name="tasks" list={MobileTasksList} />
         <Resource name="websites" list={WebsiteListMobile} />
+        <Resource name="payments" list={BillingPageMobile} />
+        <Resource name="billing_plans" />
       </Admin>
     </PersistQueryClientProvider>
   );

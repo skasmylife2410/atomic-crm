@@ -170,3 +170,9 @@ grant all on table public.websites to authenticated;
 grant all on table public.websites to service_role;
 grant all on sequence public.websites_id_seq to authenticated;
 grant all on sequence public.websites_id_seq to service_role;
+
+grant select on table public.billing_plans to authenticated;
+grant select on table public.payments to authenticated;
+grant all on table public.billing_plans to service_role;
+grant all on table public.payments to service_role;
+grant all on sequence public.payments_id_seq to service_role;

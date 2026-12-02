@@ -1,0 +1,25 @@
+import type { Identifier } from "ra-core";
+
+export type BillingPlan = {
+  id: string;
+  label: string;
+  setup_cents: number;
+  monthly_cents: number;
+  payment_link_url: string | null;
+  sort: number;
+  active: boolean;
+};
+
+export type Payment = {
+  id: Identifier;
+  paid_at: string | null;
+  created_at: string;
+  kind: "first_payment" | "monthly" | "one_time";
+  status: "paid" | "failed" | "refunded";
+  amount_cents: number;
+  currency: string;
+  customer_name: string | null;
+  customer_email: string | null;
+  plan_id: string | null;
+  deal_id: Identifier | null;
+};

@@ -74,3 +74,10 @@ create policy "Enable read access for authenticated users" on public.websites fo
 create policy "Enable insert for authenticated users only" on public.websites for insert to authenticated with check (true);
 create policy "Enable update for authenticated users only" on public.websites for update to authenticated using (true) with check (true);
 create policy "Enable delete for authenticated users only" on public.websites for delete to authenticated using (true);
+
+alter table public.billing_plans enable row level security;
+alter table public.payments enable row level security;
+
+-- The app only reads these; the Stripe webhook writes them with the service role.
+create policy "Enable read access for authenticated users" on public.billing_plans for select to authenticated using (true);
+create policy "Enable read access for authenticated users" on public.payments for select to authenticated using (true);
