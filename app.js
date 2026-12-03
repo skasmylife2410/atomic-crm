@@ -35,31 +35,87 @@
     return clamp((rect.top + rect.height / 2 - vh / 2) / vh, -1, 1);
   }
 
+  // Text, rules and the hours fade and rise in as they reach the screen. Their resting position is
+  // measured once (without our own transform), so the result never depends on scroll speed.
+  var reveals = [].slice.call(document.querySelectorAll("[data-reveal]")).map(function (el) { return { el: el, top: 0 }; });
+  var rules = [].slice.call(document.querySelectorAll("[data-rule]")).map(function (el) {
+    el.style.transformOrigin = el.getAttribute("data-rule") === "r" ? "100% 50%" : "0 50%";
+    return { el: el, top: 0 };
+  });
+  var heroTitle = document.getElementById("hero-title");
+  var progressBar = document.getElementById("scroll-progress");
+  var cardTops = cards.map(function (c) { return c.offsetTop; });
+
+  function measure() {
+    reveals.concat(rules).forEach(function (r) {
+      var keep = r.el.style.transform;
+      r.el.style.transform = "none";
+      r.top = r.el.getBoundingClientRect().top + window.scrollY;
+      r.el.style.transform = keep;
+    });
+    cardTops = cards.map(function (c) { return c.offsetTop; });
+  }
+
   function paint() {
     queued = false;
     if (reduceMotion.matches) return;
     var vh = window.innerHeight || 800;
+    var y = window.scrollY;
     var k = window.innerWidth < 768 ? 0.6 : 1; // calmer on phones
 
-    vessels.forEach(function (v) {
-      var p = progressOf(v.el.getBoundingClientRect(), vh);
+    // Read every position first, then write, so the browser lays out once per frame.
+    var vRects = vessels.map(function (v) { return v.el.parentElement.getBoundingClientRect(); });
+    var fRect = folderEl ? folderEl.getBoundingClientRect() : null;
+
+    vessels.forEach(function (v, i) {
+      var rect = vRects[i];
+      var p = progressOf(rect, vh);
       var focus = 1 - Math.abs(p);
-      var scale = 0.98 + focus * 0.04;
-      v.el.style.transform = "translate3d(0," + (p * 24 * k * v.dir).toFixed(1) + "px,0) rotate(" + (p * -1.2 * k * v.dir).toFixed(2) + "deg) scale(" + scale.toFixed(4) + ")";
+      var enter = clamp((vh - rect.top) / (vh * 0.7), 0, 1);   // 0 below the screen, 1 once well in view
+      var ease = 1 - Math.pow(1 - enter, 3);
+      var scale = (0.84 + 0.16 * ease) * (0.98 + focus * 0.04);
+      v.el.style.transform = "translate3d(0," + (p * 30 * k * v.dir + (1 - ease) * 60 * k).toFixed(1) + "px,0) rotate(" + (p * -2 * k * v.dir).toFixed(2) + "deg) scale(" + scale.toFixed(4) + ")";
+      v.el.style.opacity = (0.25 + 0.75 * ease).toFixed(3);
       if (v.echo) {
-        v.echo.style.transform = "translate3d(0," + (p * -18 * k * v.dir).toFixed(1) + "px,0) rotate(" + (p * 1 * k * v.dir).toFixed(2) + "deg) scale(" + (scale + 0.02).toFixed(4) + ")";
+        v.echo.style.transform = "translate3d(0," + (p * -24 * k * v.dir).toFixed(1) + "px,0) rotate(" + (p * 2.4 * k * v.dir).toFixed(2) + "deg) scale(" + (scale + 0.03).toFixed(4) + ")";
+        v.echo.style.opacity = ease.toFixed(3);
       }
       if (v.img) {
-        v.img.style.transform = "translate3d(" + (p * 8 * k * v.dir).toFixed(1) + "px," + (p * -36 * k).toFixed(1) + "px,0) rotate(" + (p * 1.4 * k * v.dir).toFixed(2) + "deg) scale(" + (1.2 + focus * 0.08).toFixed(4) + ")";
+        v.img.style.transform = "translate3d(" + (p * 10 * k * v.dir).toFixed(1) + "px," + (p * -44 * k).toFixed(1) + "px,0) rotate(" + (p * 2 * k * v.dir).toFixed(2) + "deg) scale(" + (1.22 + (1 - ease) * 0.22 + focus * 0.06).toFixed(4) + ")";
       }
     });
 
-    // Ritual cards fan out a little as the folder passes the middle of the screen.
-    if (folderEl) {
-      var fp = progressOf(folderEl.getBoundingClientRect(), vh);
+    // Ritual cards start stacked together and fan out into the folder as it comes up.
+    if (fRect) {
+      var fp = progressOf(fRect, vh);
+      var spread = clamp((vh - fRect.top) / (vh * 0.8), 0, 1);
+      spread = 1 - Math.pow(1 - spread, 3);
       cards.forEach(function (card, i) {
-        card.style.translate = "0 " + (fp * 16 * k * (4 - i) * 0.55).toFixed(1) + "px";
+        var gather = -cardTops[i] * (1 - spread);
+        card.style.translate = "0 " + (gather + fp * 16 * k * (4 - i) * 0.55).toFixed(1) + "px";
       });
+    }
+
+    reveals.forEach(function (r) {
+      var t = clamp((y + vh - r.top) / (vh * 0.28), 0, 1);
+      t = 1 - Math.pow(1 - t, 3);
+      r.el.style.opacity = t.toFixed(3);
+      r.el.style.transform = t >= 1 ? "" : "translate3d(0," + ((1 - t) * 32).toFixed(1) + "px,0)";
+    });
+    rules.forEach(function (r) {
+      var t = clamp((y + vh - r.top) / (vh * 0.45), 0, 1);
+      r.el.style.transform = "scaleX(" + t.toFixed(3) + ")";
+    });
+
+    // Hero title drifts down and softens as the page moves on.
+    if (heroTitle) {
+      var h = clamp(y / (vh * 0.9), 0, 1);
+      heroTitle.style.transform = "translate3d(0," + (y * 0.18 * (1 - h * 0.3)).toFixed(1) + "px,0) scale(" + (1 - h * 0.06).toFixed(4) + ")";
+      heroTitle.style.opacity = (1 - h * 0.85).toFixed(3);
+    }
+    if (progressBar) {
+      var max = document.documentElement.scrollHeight - vh;
+      progressBar.style.transform = "scaleX(" + (max > 0 ? clamp(y / max, 0, 1) : 0).toFixed(4) + ")";
     }
   }
 
@@ -68,11 +124,15 @@
     if (!queued) { queued = true; window.requestAnimationFrame(paint); }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll, { passive: true });
+  window.addEventListener("resize", function () { measure(); onScroll(); }, { passive: true });
+  window.addEventListener("load", function () { measure(); onScroll(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); onScroll(); });
   reduceMotion.addEventListener && reduceMotion.addEventListener("change", function () {
     if (reduceMotion.matches) {
-      vessels.forEach(function (v) { [v.el, v.echo, v.img].forEach(function (n) { if (n) n.style.transform = ""; }); });
+      vessels.forEach(function (v) { [v.el, v.echo, v.img].forEach(function (n) { if (n) { n.style.transform = ""; n.style.opacity = ""; } }); });
       cards.forEach(function (c) { c.style.translate = ""; });
+      reveals.concat(rules).forEach(function (r) { r.el.style.transform = ""; r.el.style.opacity = ""; });
+      [heroTitle, progressBar].forEach(function (n) { if (n) { n.style.transform = ""; n.style.opacity = ""; } });
     }
     onScroll();
   });
@@ -233,5 +293,6 @@
     needsCookieChoice = false;
   }
 
+  measure();
   paint();
 })();
