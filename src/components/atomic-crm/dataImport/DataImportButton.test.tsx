@@ -170,27 +170,19 @@ describe("DataImportButton", () => {
     expect(companies[0].size).toBe(50);
   });
 
-  it("hides a resource the running app does not register", async () => {
-    // The mobile app has no deals screens, so importing deals would create
-    // records the user could never see.
+  it("offers deals on a phone, now that the phone app has a pipeline", async () => {
+    // Arrange
     mockIsMobile.mockReturnValue(true);
     const screen = await render(<AllResources />);
 
+    // Act
     await screen.getByRole("button", { name: "Import data" }).click();
     await screen.getByLabelText("Resource").click();
+
+    // Assert
     const options = screen.getByRole("listbox");
-
     await expect.element(options.getByText("Contacts")).toBeVisible();
-    await expect.element(options.getByText("Deals")).not.toBeInTheDocument();
-  });
-
-  it("renders nothing for a resource the running app does not register", async () => {
-    mockIsMobile.mockReturnValue(true);
-    const screen = await render(<SingleResource resource="deals" />);
-
-    await expect
-      .element(screen.getByRole("button", { name: "Import CSV" }))
-      .not.toBeInTheDocument();
+    await expect.element(options.getByText("Deals")).toBeVisible();
   });
 
   it("imports deals, reusing one company and defaulting a missing stage", async () => {

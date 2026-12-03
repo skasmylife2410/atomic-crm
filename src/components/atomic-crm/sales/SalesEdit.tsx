@@ -110,6 +110,7 @@ export function SalesEdit() {
           </p>
           <SetupLinkButton
             email={record.email}
+            name={record.first_name}
             onLink={(link) => setInvite({ name: record.first_name, link })}
           />
         </div>

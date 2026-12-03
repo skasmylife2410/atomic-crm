@@ -7,15 +7,15 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import {
-  CreditCard,
+  Columns3,
   Globe,
   Home,
   ListTodo,
+  Menu,
   Plus,
-  Settings,
+  Store,
   StickyNote,
   UserPlus,
-  Users,
 } from "lucide-react";
 import { useTranslate } from "ra-core";
 import { Link, matchPath, useLocation, useMatch } from "react-router";
@@ -32,18 +32,22 @@ export const MobileNavigation = () => {
   let currentPath: string | boolean = "/";
   if (matchPath("/", location.pathname)) {
     currentPath = "/";
-  } else if (matchPath("/contacts/*", location.pathname)) {
-    currentPath = "/contacts";
   } else if (matchPath("/companies/*", location.pathname)) {
     currentPath = "/companies";
-  } else if (matchPath("/tasks/*", location.pathname)) {
-    currentPath = "/tasks";
   } else if (matchPath("/deals/*", location.pathname)) {
     currentPath = "/deals";
-  } else if (matchPath("/websites/*", location.pathname)) {
-    currentPath = "/websites";
-  } else if (matchPath("/payments/*", location.pathname)) {
-    currentPath = "/payments";
+  } else if (
+    [
+      "/more",
+      "/contacts/*",
+      "/tasks/*",
+      "/websites/*",
+      "/payments/*",
+      "/settings",
+      "/sales/*",
+    ].some((p) => matchPath(p, location.pathname))
+  ) {
+    currentPath = "/more";
   } else {
     currentPath = false;
   }
@@ -70,9 +74,9 @@ export const MobileNavigation = () => {
           : undefined
       }
     >
-      {/* Seven equal columns with the create button in the middle, so every
+      {/* Five equal columns with the create button in the middle, so every
           label fits even on a 320px-wide phone. */}
-      <div className="mx-auto grid h-full max-w-md grid-cols-7 items-center px-1">
+      <div className="mx-auto grid h-full max-w-md grid-cols-5 items-center px-1">
         <>
           <NavigationButton
             href="/"
@@ -81,35 +85,26 @@ export const MobileNavigation = () => {
             isActive={currentPath === "/"}
           />
           <NavigationButton
-            href="/contacts"
-            Icon={Users}
-            label={translate("resources.contacts.name", {
-              smart_count: 2,
-            })}
-            isActive={currentPath === "/contacts"}
-          />
-          <NavigationButton
-            href="/tasks"
-            Icon={ListTodo}
-            label={translate("resources.tasks.name", { smart_count: 2 })}
-            isActive={currentPath === "/tasks"}
+            href="/companies"
+            Icon={Store}
+            label="Prospects"
+            isActive={currentPath === "/companies"}
           />
           <div className="flex justify-center">
             <CreateButton />
           </div>
           <NavigationButton
-            href="/websites"
-            Icon={Globe}
-            label="Websites"
-            isActive={currentPath === "/websites"}
+            href="/deals"
+            Icon={Columns3}
+            label="Pipeline"
+            isActive={currentPath === "/deals"}
           />
           <NavigationButton
-            href="/payments"
-            Icon={CreditCard}
-            label="Billing"
-            isActive={currentPath === "/payments"}
+            href="/more"
+            Icon={Menu}
+            label="More"
+            isActive={currentPath === "/more"}
           />
-          <SettingsButton />
         </>
       </div>
     </nav>
@@ -223,20 +218,5 @@ const CreateButton = () => {
         </DropdownMenuContent>
       </DropdownMenu>
     </>
-  );
-};
-
-const SettingsButton = () => {
-  const translate = useTranslate();
-  const location = useLocation();
-  const isActive = !!matchPath("/settings", location.pathname);
-
-  return (
-    <NavigationButton
-      href="/settings"
-      Icon={Settings}
-      label={translate("crm.settings.title")}
-      isActive={isActive}
-    />
   );
 };

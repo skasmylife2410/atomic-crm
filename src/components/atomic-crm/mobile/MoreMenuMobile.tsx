@@ -1,0 +1,89 @@
+import {
+  ChevronRight,
+  CreditCard,
+  Globe,
+  ListTodo,
+  Settings,
+  UserPlus,
+  Users,
+} from "lucide-react";
+import { useGetIdentity } from "ra-core";
+import { Link } from "react-router";
+
+import { MobileContent } from "../layout/MobileContent";
+import MobileHeader from "../layout/MobileHeader";
+
+const ITEMS = [
+  {
+    to: "/websites",
+    label: "Websites",
+    hint: "Your sites and samples",
+    Icon: Globe,
+  },
+  {
+    to: "/payments",
+    label: "Billing",
+    hint: "Payment links and payments",
+    Icon: CreditCard,
+  },
+  {
+    to: "/tasks",
+    label: "Tasks",
+    hint: "Follow-ups and reminders",
+    Icon: ListTodo,
+  },
+  {
+    to: "/contacts",
+    label: "Contacts",
+    hint: "Owners and managers",
+    Icon: Users,
+  },
+];
+
+export const MoreMenuMobile = () => {
+  const { identity } = useGetIdentity();
+  const items = [
+    ...ITEMS,
+    ...(identity?.administrator
+      ? [
+          {
+            to: "/sales",
+            label: "Users",
+            hint: "Invite someone or resend their link",
+            Icon: UserPlus,
+          },
+        ]
+      : []),
+    {
+      to: "/settings",
+      label: "Settings",
+      hint: "Profile, language, sign out",
+      Icon: Settings,
+    },
+  ];
+  return (
+    <>
+      <MobileHeader>
+        <h1 className="text-xl font-semibold">More</h1>
+      </MobileHeader>
+      <MobileContent>
+        <ul className="divide-y divide-border rounded-xl border border-border">
+          {items.map(({ to, label, hint, Icon }) => (
+            <li key={to}>
+              <Link to={to} className="flex items-center gap-3 px-4 py-3.5">
+                <Icon className="size-5 shrink-0" />
+                <div className="min-w-0 flex-1">
+                  <div className="font-medium">{label}</div>
+                  <div className="text-xs text-muted-foreground">{hint}</div>
+                </div>
+                <ChevronRight className="size-4 text-muted-foreground" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </MobileContent>
+    </>
+  );
+};
+
+MoreMenuMobile.path = "/more";

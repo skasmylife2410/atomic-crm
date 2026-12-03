@@ -102,6 +102,7 @@ export function SalesCreate() {
         </p>
         <SetupLinkButton
           email={existing.email}
+          name={existing.name}
           className="h-11"
           onLink={(link) => setInvite({ name: existing.name, link })}
         />

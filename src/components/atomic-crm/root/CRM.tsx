@@ -63,6 +63,10 @@ import { ContactListMobile } from "../contacts/ContactList.tsx";
 import { ContactShow } from "../contacts/ContactShow.tsx";
 import { CompanyShow } from "../companies/CompanyShow.tsx";
 import { NoteShowPage } from "../notes/NoteShowPage.tsx";
+import { MoreMenuMobile } from "../mobile/MoreMenuMobile";
+import { UsersListMobile } from "../mobile/UsersListMobile";
+import { PipelineMobile } from "../mobile/PipelineMobile";
+import { ProspectListMobile } from "../mobile/ProspectListMobile";
 
 const defaultStore = localStorageStore(undefined, "CRM");
 
@@ -346,6 +350,7 @@ const MobileAdmin = (
             element={<SettingsPageMobile />}
           />
           <Route path={ChangelogPage.path} element={<ChangelogPage />} />
+          <Route path={MoreMenuMobile.path} element={<MoreMenuMobile />} />
         </CustomRoutes>
         <Resource
           name="contacts"
@@ -355,11 +360,17 @@ const MobileAdmin = (
         >
           <Route path=":id/notes/:noteId" element={<NoteShowPage />} />
         </Resource>
-        <Resource name="companies" show={CompanyShow} />
+        <Resource
+          name="companies"
+          list={ProspectListMobile}
+          show={CompanyShow}
+        />
+        <Resource name="deals" list={PipelineMobile} />
+        <Resource name="deal_notes" />
         <Resource name="tasks" list={MobileTasksList} />
         <Resource name="websites" list={WebsiteListMobile} />
         <Resource name="payments" list={BillingPageMobile} />
-        <Resource name="sales" create={SalesCreate} />
+        <Resource name="sales" list={UsersListMobile} create={SalesCreate} />
         <Resource name="billing_plans" />
       </Admin>
     </PersistQueryClientProvider>
