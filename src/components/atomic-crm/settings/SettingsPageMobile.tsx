@@ -1,6 +1,6 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { useTheme } from "@/components/admin/use-theme";
-import { ChevronRight, KeyRound, UserPlus } from "lucide-react";
+import { ChevronRight, UserPlus } from "lucide-react";
 import { Link } from "react-router";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -8,7 +8,6 @@ import {
   ItemContent,
   ItemTitle,
   ItemActions,
-  ItemGroup,
   ItemSeparator,
 } from "@/components/ui/item";
 import {
@@ -25,6 +24,7 @@ import {
   Form,
   Translate,
   useAuthProvider,
+  useCanAccess,
   useDataProvider,
   useGetIdentity,
   useGetOne,
@@ -50,48 +50,8 @@ import type { CrmDataProvider } from "../providers/types";
 import { config } from "../root/config";
 import { getSalesErrorNotification } from "../sales/salesErrorNotification";
 import type { SalesFormData } from "../types";
-
-const ChangePasswordButton = () => {
-  const translate = useTranslate();
-  const notify = useNotify();
-  const { identity } = useGetIdentity();
-  const dataProvider = useDataProvider<CrmDataProvider>();
-
-  const { mutate: updatePassword } = useMutation({
-    mutationKey: ["updatePassword"],
-    mutationFn: async () => {
-      if (!identity) {
-        throw new Error(
-          translate("crm.profile.record_not_found", {
-            _: "Record not found",
-          }),
-        );
-      }
-      return dataProvider.updatePassword(identity.id);
-    },
-    onSuccess: () => {
-      notify("crm.profile.password_reset_sent", {
-        messageArgs: {
-          _: "A reset password email has been sent to your email address",
-        },
-      });
-    },
-    onError: (e) => {
-      notify(`${e}`, { type: "error" });
-    },
-  });
-
-  return (
-    <Button
-      variant="outline"
-      className="w-full h-12 text-base"
-      onClick={() => updatePassword()}
-    >
-      <KeyRound className="size-5 mr-3" />
-      {translate("crm.profile.password.change")}
-    </Button>
-  );
-};
+import { SectionLabel, SettingsGroup } from "./SettingsGroup";
+import { SettingsToolsSection } from "./SettingsToolsMobile";
 
 export const SettingsPageMobile = () => {
   const translate = useTranslate();
@@ -111,6 +71,7 @@ export const SettingsPageMobile = () => {
         <div className="flex flex-col min-h-[calc(100dvh-4.5rem-6rem)]">
           <div className="space-y-6">
             <ProfileSection />
+            <SettingsToolsSection />
             <PreferencesSection />
             <InboundEmailSection />
             <McpServerSection />
@@ -119,7 +80,6 @@ export const SettingsPageMobile = () => {
 
           <div className="mt-auto pt-6 space-y-3">
             <InviteUserButton />
-            <ChangePasswordButton />
             <Button
               variant="destructive"
               className="w-full h-12 text-base"
@@ -139,8 +99,8 @@ SettingsPageMobile.path = "/settings";
 
 // Admins can invite a teammate from their phone; the create page shows a link to send them.
 const InviteUserButton = () => {
-  const { identity } = useGetIdentity();
-  if (!identity?.administrator) return null;
+  const { canAccess } = useCanAccess({ resource: "sales", action: "create" });
+  if (!canAccess) return null;
   return (
     <Link
       to="/sales/create"
@@ -154,20 +114,6 @@ const InviteUserButton = () => {
     </Link>
   );
 };
-
-// A bordered list of rows split by separators: ItemGroup's own gap and the
-// separators' margin would leave empty space under every row.
-const SettingsGroup = ({ children }: { children: React.ReactNode }) => (
-  <ItemGroup className="gap-0! rounded-lg border overflow-hidden *:data-[slot=item-separator]:my-0">
-    {children}
-  </ItemGroup>
-);
-
-const SectionLabel = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide px-1 mb-1.5">
-    {children}
-  </p>
-);
 
 const ProfileSection = () => {
   const { identity, refetch: refetchIdentity } = useGetIdentity();

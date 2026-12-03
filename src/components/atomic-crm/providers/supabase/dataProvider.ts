@@ -239,6 +239,27 @@ const getDataProviderWithCustomMethods = () => {
 
       return passwordUpdated;
     },
+    // Changes the signed-in user's own password, no email round trip.
+    async changeOwnPassword(password: string) {
+      const { error } = await getSupabaseClient().auth.updateUser({ password });
+      if (error) {
+        console.error("changeOwnPassword.error", error);
+        throw Object.assign(new Error(error.message), { code: error.code });
+      }
+      return true;
+    },
+    // Ends every session of the current user except this one: phones or
+    // computers left signed in elsewhere have to sign in again.
+    async signOutOtherDevices() {
+      const { error } = await getSupabaseClient().auth.signOut({
+        scope: "others",
+      });
+      if (error) {
+        console.error("signOutOtherDevices.error", error);
+        throw new Error("Failed to sign out other devices");
+      }
+      return true;
+    },
     async unarchiveDeal(deal: Deal) {
       // get all deals where stage is the same as the deal to unarchive
       const { data: deals } = await baseDataProvider.getList<Deal>("deals", {

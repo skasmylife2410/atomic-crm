@@ -294,6 +294,8 @@ export const createDataProvider = ({
       }
       return true;
     },
+    signOutOtherDevices: async (): Promise<true> => true,
+    changeOwnPassword: async (_password: string): Promise<true> => true,
     updatePassword: async (id: Identifier): Promise<true> => {
       const currentUser = await getIdentity();
       if (!currentUser) {
