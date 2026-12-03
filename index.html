@@ -38,6 +38,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .mark b{color:var(--red)}
 .nav{display:none}
 .hdr-call{min-height:40px;padding:0 16px;font-size:15px}
+@media (max-width:819px){ .hdr-call{display:none} }
 button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 /* current section, pinned under the header */
 .now{height:28px;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500;color:var(--muted)}
@@ -153,7 +154,8 @@ footer{padding:32px 0 40px;text-align:center;color:var(--muted);font-size:14px}
   .habla p{font-size:20px}
   .rows{grid-template-columns:repeat(3,1fr);gap:16px}
   .rows div{padding:24px}
-  .ghost svg{width:120vw}
+  .ghost svg{width:120vw;opacity:.055}
+  header .now{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
