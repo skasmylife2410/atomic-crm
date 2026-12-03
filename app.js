@@ -109,9 +109,9 @@
 
     // Hero title drifts down and softens as the page moves on.
     if (heroTitle) {
-      var h = clamp(y / (vh * 0.9), 0, 1);
-      heroTitle.style.transform = "translate3d(0," + (y * 0.18 * (1 - h * 0.3)).toFixed(1) + "px,0) scale(" + (1 - h * 0.06).toFixed(4) + ")";
-      heroTitle.style.opacity = (1 - h * 0.85).toFixed(3);
+      var h = clamp(y / (vh * 0.6), 0, 1);
+      heroTitle.style.transform = "translate3d(0," + (h * 40 * k).toFixed(1) + "px,0) scale(" + (1 - h * 0.05).toFixed(4) + ")";
+      heroTitle.style.opacity = (1 - h * 0.9).toFixed(3);
     }
     if (progressBar) {
       var max = document.documentElement.scrollHeight - vh;
