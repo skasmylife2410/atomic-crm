@@ -58,9 +58,9 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .cue .w{animation:cue 1.6s ease-in-out infinite}
 @keyframes cue{0%,100%{transform:translateY(0);opacity:1}60%{transform:translateY(8px);opacity:.2}}
 
-/* Pinned scroll scenes */
-.scene{position:relative;height:var(--len,200vh)}
-#spa{--len:170vh}
+/* Pinned scroll scenes: each stays pinned for --pin of scrolling (about one swipe) */
+.scene{position:relative;height:calc(100vh - var(--hdr) - var(--bar) + var(--pin,45vh));height:calc(100svh - var(--hdr) - var(--bar) + var(--pin,45vh))}
+#spa{--pin:40vh}
 .stage{position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr) - var(--bar));height:calc(100svh - var(--hdr) - var(--bar));overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
 
 /* Manicure scene */
@@ -453,9 +453,9 @@ var sparks = el("g", {opacity:"0"}, hand);
 });
 var caps = document.querySelectorAll("#mani .cap span");
 var stepBars = document.querySelectorAll("#mani .steps b");
-var WIN = [[.14,.24],[.24,.34],[.34,.44],[.44,.54],[.58,.7]];
-function drawHand(p){
-  rise.setAttribute("transform", "translate(0 " + (420 * (1 - ease(seg(p, 0, .12)))) + ")");
+var WIN = [[0,.12],[.12,.24],[.24,.36],[.36,.48],[.52,.66]];
+function drawHand(p, e){
+  rise.setAttribute("transform", "translate(0 " + (420 * (1 - ease(e))) + ")");
   var active = -1, by = 0, bx = 0;
   nails.forEach(function(n, i){
     var k = ease(seg(p, WIN[i][0], WIN[i][1]));
@@ -468,14 +468,14 @@ function drawHand(p){
     bristle.setAttribute("fill", active === 4 ? "#3F5FA8" : "#C8102E");
     brush.setAttribute("transform", "translate(" + bx + " " + by + ") rotate(32)");
   } else brush.setAttribute("opacity", "0");
-  var g = seg(p, .72, .86);
+  var g = seg(p, .68, .84);
   streak.setAttribute("opacity", g > 0 && g < 1 ? 1 : 0);
   streak.setAttribute("x", -200 + g * 1300);
-  sparks.setAttribute("opacity", seg(p, .78, .88));
-  var phase = p < .14 ? 0 : p < .57 ? 1 : p < .71 ? 2 : 3;
+  sparks.setAttribute("opacity", seg(p, .74, .86));
+  var phase = p <= 0 ? 0 : p < .5 ? 1 : p < .67 ? 2 : 3;
   caps.forEach(function(c, i){ c.classList.toggle("on", i === phase); });
-  var bounds = [[0,.14],[.14,.57],[.57,.71],[.71,.88]];
-  stepBars.forEach(function(b, i){ b.style.transform = "scaleX(" + seg(p, bounds[i][0], bounds[i][1]) + ")"; });
+  var bounds = [[0,0],[0,.5],[.5,.67],[.67,.86]];
+  stepBars.forEach(function(b, i){ b.style.transform = "scaleX(" + (i ? seg(p, bounds[i][0], bounds[i][1]) : e) + ")"; });
 }
 
 /* ---------- Habla drips ---------- */
@@ -551,14 +551,14 @@ var spaWords = document.querySelectorAll("#spaWords span");
 var tWater = 0;
 function drawStones(p){
   stack.forEach(function(s){
-    var k = ease(seg(p, .02 + s.i * .12, .16 + s.i * .12));
+    var k = ease(seg(p, s.i * .13, .16 + s.i * .13));
     var dy = -460 * (1 - k), rot = (1 - k) * (s.i % 2 ? 14 : -14);
     s.g.setAttribute("transform", "translate(0 " + dy + ") rotate(" + rot + " 200 " + s.y + ")");
     s.g.setAttribute("opacity", k > 0 ? 1 : 0);
   });
-  petal.setAttribute("opacity", seg(p, .68, .78));
-  var w = Math.floor(seg(p, .08, .8) * 4.999);
-  spaWords.forEach(function(e, i){ e.classList.toggle("on", i < w || p >= .8); });
+  petal.setAttribute("opacity", seg(p, .7, .8));
+  var w = Math.floor(seg(p, 0, .82) * 4.999);
+  spaWords.forEach(function(e, i){ e.classList.toggle("on", i < w || p >= .82); });
 }
 function drawWater(){
   tWater += .02;
@@ -601,14 +601,16 @@ var marqs = document.querySelectorAll(".marq");
 var bar = document.querySelector(".progress i");
 /* 0 when the stage pins under the header, 1 when it unpins */
 function pinP(sec){ var st = sec.firstElementChild, r = sec.getBoundingClientRect(), tot = sec.offsetHeight - st.offsetHeight; return clamp(((parseFloat(getComputedStyle(st).top) || 0) - r.top) / (tot > 1 ? tot : 1)); }
+/* 0 when the scene's top is 75% down the screen, 1 when its stage pins */
+function enterP(sec){ var top = parseFloat(getComputedStyle(sec.firstElementChild).top) || 0, a = window.innerHeight * .75, t = sec.getBoundingClientRect().top; return clamp((a - t) / (a - top > 1 ? a - top : 1)); }
 function passP(sec){ var r = sec.getBoundingClientRect(), vh = window.innerHeight; return clamp((vh - r.top) / (vh + r.height)); }
 var queued = false;
 function tick(){
   queued = false;
   var doc = document.documentElement;
   bar.style.setProperty("--sp", clamp(window.scrollY / (doc.scrollHeight - window.innerHeight)));
-  if (RM){ drawHand(1); drawStones(1); drawDrips(1); drawBottles(); return; }
-  drawHand(pinP(mani));
+  if (RM){ drawHand(1, 1); drawStones(1); drawDrips(1); drawBottles(); return; }
+  drawHand(pinP(mani), enterP(mani));
   spaP = pinP(spa); drawStones(spaP);
   var hp = passP(habla);
   drawDrips(seg(hp, .35, .9));
