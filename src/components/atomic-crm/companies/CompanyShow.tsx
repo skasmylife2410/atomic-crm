@@ -23,6 +23,7 @@ import {
 } from "react-router";
 
 import { useIsMobile } from "@/hooks/use-mobile";
+import { CompanyDealPanel } from "../mobile/CompanyDealPanel";
 import { cn } from "@/lib/utils";
 import { ActivityLog } from "../activity/ActivityLog";
 import { Avatar } from "../contacts/Avatar";
@@ -56,19 +57,16 @@ export const CompanyShow = (props: ShowBaseProps = {}) => {
 };
 
 const CompanyShowContentMobile = () => {
-  const translate = useTranslate();
   const { record, isPending } = useShowContext<Company>();
   if (isPending || !record) return null;
 
   return (
     <>
       <MobileHeader>
-        <MobileBackButton to="/" />
+        <MobileBackButton to="/companies" />
         <div className="flex flex-1">
-          <Link to="/">
-            <h1 className="text-xl font-semibold">
-              {translate("resources.companies.forcedCaseName")}
-            </h1>
+          <Link to="/companies">
+            <h1 className="text-xl font-semibold">Prospects</h1>
           </Link>
         </div>
       </MobileHeader>
@@ -82,6 +80,7 @@ const CompanyShowContentMobile = () => {
             </div>
           </div>
         </div>
+        <CompanyDealPanel company={record} />
         <CompanyInfo record={record} />
         <CompanyContactsMobile record={record} />
         <AddressInfo record={record} />

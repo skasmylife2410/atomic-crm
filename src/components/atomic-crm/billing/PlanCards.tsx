@@ -33,7 +33,7 @@ export const PlanCards = ({ dealId }: { dealId?: Identifier }) => {
               <div className="text-sm text-muted-foreground tabular-nums">
                 {plan.setup_cents > 0
                   ? `${formatCents(plan.setup_cents)} + ${formatCents(plan.monthly_cents)}/mo`
-                  : `$0 down · ${formatCents(plan.monthly_cents)}/mo`}
+                  : `${formatCents(plan.monthly_cents)}/mo · no setup fee`}
               </div>
             </div>
             <Button

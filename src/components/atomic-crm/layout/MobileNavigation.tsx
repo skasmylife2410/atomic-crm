@@ -7,15 +7,14 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import {
-  CreditCard,
-  Globe,
+  Columns3,
   Home,
   ListTodo,
+  Menu,
   Plus,
-  Settings,
+  Store,
   StickyNote,
   UserPlus,
-  Users,
 } from "lucide-react";
 import { useTranslate } from "ra-core";
 import { Link, matchPath, useLocation, useMatch } from "react-router";
@@ -31,18 +30,22 @@ export const MobileNavigation = () => {
   let currentPath: string | boolean = "/";
   if (matchPath("/", location.pathname)) {
     currentPath = "/";
-  } else if (matchPath("/contacts/*", location.pathname)) {
-    currentPath = "/contacts";
   } else if (matchPath("/companies/*", location.pathname)) {
     currentPath = "/companies";
-  } else if (matchPath("/tasks/*", location.pathname)) {
-    currentPath = "/tasks";
   } else if (matchPath("/deals/*", location.pathname)) {
     currentPath = "/deals";
-  } else if (matchPath("/websites/*", location.pathname)) {
-    currentPath = "/websites";
-  } else if (matchPath("/payments/*", location.pathname)) {
-    currentPath = "/payments";
+  } else if (
+    [
+      "/more",
+      "/contacts/*",
+      "/tasks/*",
+      "/websites/*",
+      "/payments/*",
+      "/settings",
+      "/sales/*",
+    ].some((p) => matchPath(p, location.pathname))
+  ) {
+    currentPath = "/more";
   } else {
     currentPath = false;
   }
@@ -75,33 +78,24 @@ export const MobileNavigation = () => {
             isActive={currentPath === "/"}
           />
           <NavigationButton
-            href="/contacts"
-            Icon={Users}
-            label={translate("resources.contacts.name", {
-              smart_count: 2,
-            })}
-            isActive={currentPath === "/contacts"}
+            href="/companies"
+            Icon={Store}
+            label="Prospects"
+            isActive={currentPath === "/companies"}
           />
           <CreateButton />
           <NavigationButton
-            href="/tasks"
-            Icon={ListTodo}
-            label={translate("resources.tasks.name", { smart_count: 2 })}
-            isActive={currentPath === "/tasks"}
+            href="/deals"
+            Icon={Columns3}
+            label="Pipeline"
+            isActive={currentPath === "/deals"}
           />
           <NavigationButton
-            href="/websites"
-            Icon={Globe}
-            label="Websites"
-            isActive={currentPath === "/websites"}
+            href="/more"
+            Icon={Menu}
+            label="More"
+            isActive={currentPath === "/more"}
           />
-          <NavigationButton
-            href="/payments"
-            Icon={CreditCard}
-            label="Billing"
-            isActive={currentPath === "/payments"}
-          />
-          <SettingsButton />
         </>
       </div>
     </nav>
@@ -123,7 +117,7 @@ const NavigationButton = ({
     to={href}
     className={cn(
       buttonVariants({ variant: "ghost" }),
-      "flex-col gap-1 h-auto py-2 px-0.5 rounded-md w-12",
+      "flex-col gap-1 h-auto py-2 px-1 rounded-md w-16",
       isActive ? null : "text-muted-foreground",
     )}
   >
@@ -199,20 +193,5 @@ const CreateButton = () => {
         </DropdownMenuContent>
       </DropdownMenu>
     </>
-  );
-};
-
-const SettingsButton = () => {
-  const translate = useTranslate();
-  const location = useLocation();
-  const isActive = !!matchPath("/settings", location.pathname);
-
-  return (
-    <NavigationButton
-      href="/settings"
-      Icon={Settings}
-      label={translate("crm.settings.title")}
-      isActive={isActive}
-    />
   );
 };
