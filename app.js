@@ -22,7 +22,6 @@
       el: el,
       echo: document.querySelector('[data-mirror-echo="' + key + '"]'),
       img: el.querySelector("[data-mirror-img]"),
-      sheen: el.querySelector("[data-mirror-sheen]"),
       dir: i % 2 === 0 ? -1 : 1
     };
   });
@@ -53,10 +52,6 @@
       if (v.img) {
         v.img.style.transform = "translate3d(" + (p * 8 * k * v.dir).toFixed(1) + "px," + (p * -36 * k).toFixed(1) + "px,0) rotate(" + (p * 1.4 * k * v.dir).toFixed(2) + "deg) scale(" + (1.2 + focus * 0.08).toFixed(4) + ")";
       }
-      if (v.sheen) {
-        v.sheen.style.transform = "translate3d(" + (p * 75 * v.dir).toFixed(1) + "%,0,0)";
-        v.sheen.style.opacity = (0.35 + focus * 0.55).toFixed(2);
-      }
     });
 
     // Ritual cards fan out a little as the folder passes the middle of the screen.
@@ -76,7 +71,7 @@
   window.addEventListener("resize", onScroll, { passive: true });
   reduceMotion.addEventListener && reduceMotion.addEventListener("change", function () {
     if (reduceMotion.matches) {
-      vessels.forEach(function (v) { [v.el, v.echo, v.img, v.sheen].forEach(function (n) { if (n) n.style.transform = ""; }); });
+      vessels.forEach(function (v) { [v.el, v.echo, v.img].forEach(function (n) { if (n) n.style.transform = ""; }); });
       cards.forEach(function (c) { c.style.translate = ""; });
     }
     onScroll();
@@ -166,6 +161,8 @@
   function writeConsent(v) {
     document.cookie = "sn_consent=" + v + "; Max-Age=15552000; Path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
   }
+  var mapClosedClass = mapBox ? mapBox.className : "";
+  var mapOpenClass = "mt-4 w-full aspect-[4/3] md:aspect-[16/9] rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-low";
   function loadMap() {
     if (!mapBox || mapBox.querySelector("iframe")) return;
     var f = document.createElement("iframe");
@@ -174,13 +171,13 @@
     f.loading = "lazy";
     f.referrerPolicy = "strict-origin-when-cross-origin";
     f.className = "w-full h-full border-0";
-    mapBox.className = mapBox.className.replace(/\bp-gutter-lg\b/, "p-0");
+    mapBox.className = mapOpenClass;
     mapBox.innerHTML = "";
     mapBox.appendChild(f);
   }
   function unloadMap() {
     if (!mapBox || !mapBox.querySelector("iframe")) return;
-    mapBox.className = mapBox.className.replace(/\bp-0\b/, "p-gutter-lg");
+    mapBox.className = mapClosedClass;
     mapBox.innerHTML = mapPlaceholder;
     bindMapButton();
   }
