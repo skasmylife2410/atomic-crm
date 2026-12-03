@@ -159,6 +159,8 @@ async function inviteUser(req: Request, currentUserSale: any) {
     id,
     email,
     password,
+    // An admin invited them, so the address is trusted; they still set their own password.
+    email_confirm: true,
     user_metadata: { first_name, last_name },
   });
 
@@ -233,14 +235,16 @@ async function inviteUser(req: Request, currentUserSale: any) {
       console.error("Error inviting user: undefined user");
       return createErrorResponse(500, "Internal Server Error");
     }
-    const { error: emailError } =
-      await supabaseAdmin.auth.admin.inviteUserByEmail(email);
-
-    if (emailError) {
-      console.error(`Error inviting user, email_error=${emailError}`);
-      return createErrorResponse(500, "Failed to send invitation mail");
-    }
   }
+
+  // Supabase's built-in mailer only reaches the project team, so instead of an invite email
+  // the admin gets a one-time setup link to send the new user directly.
+  const { data: linkData, error: linkError } =
+    await supabaseAdmin.auth.admin.generateLink({ type: "recovery", email });
+  if (linkError) {
+    console.error(`Error creating setup link: link_error=${linkError}`);
+  }
+  const invite_token_hash = linkData?.properties?.hashed_token ?? null;
 
   try {
     await updateSaleDisabled(user.id, disabled);
@@ -249,6 +253,7 @@ async function inviteUser(req: Request, currentUserSale: any) {
     return new Response(
       JSON.stringify({
         data: sale,
+        invite_token_hash,
       }),
       {
         headers: { "Content-Type": "application/json", ...corsHeaders },

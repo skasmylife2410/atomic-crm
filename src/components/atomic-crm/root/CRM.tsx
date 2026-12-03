@@ -31,6 +31,7 @@ import {
   getDataProvider as defaultDataProviderBuilder,
 } from "../providers/supabase";
 import sales from "../sales";
+import { SalesCreate } from "../sales/SalesCreate";
 import websites from "../websites";
 import { BillingPage, BillingPageMobile } from "../billing/BillingPage";
 import { WebsiteListMobile } from "../websites/WebsiteList";
@@ -355,6 +356,7 @@ const MobileAdmin = (
         <Resource name="tasks" list={MobileTasksList} />
         <Resource name="websites" list={WebsiteListMobile} />
         <Resource name="payments" list={BillingPageMobile} />
+        <Resource name="sales" create={SalesCreate} />
         <Resource name="billing_plans" />
       </Admin>
     </PersistQueryClientProvider>

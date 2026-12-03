@@ -43,6 +43,9 @@ export type Sale = {
 
   secondary_emails?: string[];
 
+  /** Returned once when an admin invites the user: builds the one-time account setup link. */
+  invite_token_hash?: string | null;
+
   /**
    * This is used by the fake rest provider to store the password
    * DO NOT USE this field in your code besides the fake rest provider

@@ -121,6 +121,7 @@ const getDataProviderWithCustomMethods = () => {
     async salesCreate(body: SalesFormData) {
       const { data, error } = await getSupabaseClient().functions.invoke<{
         data: Sale;
+        invite_token_hash?: string | null;
       }>("users", {
         method: "POST",
         body,
@@ -141,7 +142,10 @@ const getDataProviderWithCustomMethods = () => {
         );
       }
 
-      return data.data;
+      return {
+        ...data.data,
+        invite_token_hash: data.invite_token_hash ?? null,
+      };
     },
     async salesUpdate(
       id: Identifier,

@@ -1,8 +1,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTheme } from "@/components/admin/use-theme";
-import { ChevronRight, KeyRound } from "lucide-react";
+import { ChevronRight, KeyRound, UserPlus } from "lucide-react";
 import { Link } from "react-router";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Item,
   ItemContent,
@@ -118,6 +118,7 @@ export const SettingsPageMobile = () => {
           </div>
 
           <div className="mt-auto pt-6 space-y-3">
+            <InviteUserButton />
             <ChangePasswordButton />
             <Button
               variant="destructive"
@@ -135,6 +136,24 @@ export const SettingsPageMobile = () => {
 };
 
 SettingsPageMobile.path = "/settings";
+
+// Admins can invite a teammate from their phone; the create page shows a link to send them.
+const InviteUserButton = () => {
+  const { identity } = useGetIdentity();
+  if (!identity?.administrator) return null;
+  return (
+    <Link
+      to="/sales/create"
+      className={buttonVariants({
+        variant: "outline",
+        className: "w-full h-12 text-base",
+      })}
+    >
+      <UserPlus className="size-5 mr-3" />
+      Invite a user
+    </Link>
+  );
+};
 
 // A bordered list of rows split by separators: ItemGroup's own gap and the
 // separators' margin would leave empty space under every row.
