@@ -147,6 +147,19 @@ const getDataProviderWithCustomMethods = () => {
         invite_token_hash: data.invite_token_hash ?? null,
       };
     },
+    async salesSetupLink(id: Identifier): Promise<string> {
+      const { data, error } = await getSupabaseClient().functions.invoke<{
+        data: { invite_token_hash: string };
+      }>("users", {
+        method: "POST",
+        body: { action: "setup_link", sales_id: id },
+      });
+      if (!data?.data?.invite_token_hash || error) {
+        console.error("salesSetupLink.error", error);
+        throw new Error("Could not create the setup link");
+      }
+      return data.data.invite_token_hash;
+    },
     async salesUpdate(
       id: Identifier,
       data: Partial<Omit<SalesFormData, "password">>,

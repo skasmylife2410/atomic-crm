@@ -17,6 +17,7 @@ import type { CrmDataProvider } from "../providers/types";
 import type { Sale, SalesFormData } from "../types";
 import { getSalesErrorNotification } from "./salesErrorNotification";
 import { SalesInputs } from "./SalesInputs";
+import { SetupLinkButton } from "./SetupLinkButton";
 
 function EditToolbar() {
   return (
@@ -85,6 +86,14 @@ export function SalesEdit() {
           </SimpleForm>
         </CardContent>
       </Card>
+      {record ? (
+        <div className="mt-4 flex flex-col gap-2">
+          <SetupLinkButton saleId={record.id} name={record.first_name} />
+          <p className="text-sm text-muted-foreground">
+            Didn't get in? Send a new one-time link to set their password.
+          </p>
+        </div>
+      ) : null}
     </div>
   );
 }

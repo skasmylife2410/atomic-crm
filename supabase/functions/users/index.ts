@@ -265,6 +265,38 @@ async function inviteUser(req: Request, currentUserSale: any) {
   }
 }
 
+// A fresh one-time setup link for an existing user, for when the first one
+// expired or never arrived. Admins only.
+async function setupLink(req: Request, currentUserSale: any) {
+  if (!currentUserSale.administrator) {
+    return createErrorResponse(401, "Not Authorized");
+  }
+  const { sales_id } = await req.json();
+  const { data: sale } = await supabaseAdmin
+    .from("sales")
+    .select("id, email, disabled")
+    .eq("id", sales_id)
+    .single();
+  if (!sale) {
+    return createErrorResponse(404, "Not Found");
+  }
+  if (sale.disabled) {
+    return createErrorResponse(400, "This user is disabled");
+  }
+  const { data, error } = await supabaseAdmin.auth.admin.generateLink({
+    type: "recovery",
+    email: sale.email,
+  });
+  const invite_token_hash = data?.properties?.hashed_token;
+  if (error || !invite_token_hash) {
+    console.error(`Error creating setup link: link_error=${error}`);
+    return createErrorResponse(500, "Could not create the link");
+  }
+  return new Response(JSON.stringify({ data: { invite_token_hash } }), {
+    headers: { "Content-Type": "application/json", ...corsHeaders },
+  });
+}
+
 async function patchUser(req: Request, currentUserSale: any) {
   const {
     sales_id,
@@ -435,7 +467,10 @@ Deno.serve(async (req: Request) =>
 
         try {
           if (req.method === "POST") {
-            return await inviteUser(req, currentUserSale);
+            const { action } = await req.clone().json();
+            return action === "setup_link"
+              ? await setupLink(req, currentUserSale)
+              : await inviteUser(req, currentUserSale);
           }
 
           if (req.method === "PATCH") {

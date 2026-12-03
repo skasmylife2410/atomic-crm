@@ -47,9 +47,9 @@ export const MoreMenuMobile = () => {
     ...(identity?.administrator
       ? [
           {
-            to: "/sales/create",
-            label: "Invite a user",
-            hint: "Give someone access",
+            to: "/sales",
+            label: "Users",
+            hint: "Invite someone or resend their link",
             Icon: UserPlus,
           },
         ]
