@@ -10,8 +10,8 @@ grant usage on schema public to authenticated;
 grant usage on schema public to service_role;
 
 -- Function grants
-grant all on function public.cleanup_note_attachments() to anon;
-grant all on function public.cleanup_note_attachments() to authenticated;
+-- Trigger function: it runs when its trigger fires, never through the API (/rest/v1/rpc).
+revoke all on function public.cleanup_note_attachments() from public, anon, authenticated;
 grant all on function public.cleanup_note_attachments() to service_role;
 
 grant all on function public.get_avatar_for_email(text) to anon;
@@ -33,23 +33,24 @@ grant all on function public.handle_company_saved() to anon;
 grant all on function public.handle_company_saved() to authenticated;
 grant all on function public.handle_company_saved() to service_role;
 
-grant all on function public.handle_contact_note_created_or_updated() to anon;
-grant all on function public.handle_contact_note_created_or_updated() to authenticated;
+-- Trigger function: it runs when its trigger fires, never through the API (/rest/v1/rpc).
+revoke all on function public.handle_contact_note_created_or_updated() from public, anon, authenticated;
 grant all on function public.handle_contact_note_created_or_updated() to service_role;
 
 grant all on function public.handle_contact_saved() to anon;
 grant all on function public.handle_contact_saved() to authenticated;
 grant all on function public.handle_contact_saved() to service_role;
 
-grant all on function public.handle_new_user() to anon;
-grant all on function public.handle_new_user() to authenticated;
+-- Trigger function: it runs when its trigger fires, never through the API (/rest/v1/rpc).
+revoke all on function public.handle_new_user() from public, anon, authenticated;
 grant all on function public.handle_new_user() to service_role;
 
-grant all on function public.handle_update_user() to anon;
-grant all on function public.handle_update_user() to authenticated;
+-- Trigger function: it runs when its trigger fires, never through the API (/rest/v1/rpc).
+revoke all on function public.handle_update_user() from public, anon, authenticated;
 grant all on function public.handle_update_user() to service_role;
 
-grant all on function public.is_admin() to anon;
+-- Only RLS policies for signed-in users call it.
+revoke all on function public.is_admin() from public, anon;
 grant all on function public.is_admin() to authenticated;
 grant all on function public.is_admin() to service_role;
 

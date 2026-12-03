@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
-import { StoryWrapper } from "@/test/StoryWrapper";
+import { buildSale, StoryWrapper } from "@/test/StoryWrapper";
 import { SalesCreate } from "./SalesCreate";
 
 const emailTaken = () =>
@@ -21,10 +21,8 @@ describe("SalesCreate", () => {
     const screen = await render(
       <StoryWrapper
         dataProvider={{
-          salesCreate: async (data) => ({
-            ...data,
-            id: 7,
-            user_id: "7",
+          salesCreate: async ({ first_name, last_name, email }) => ({
+            ...buildSale({ first_name, last_name, email, id: 7 }),
             invite_token_hash: "fresh-token",
           }),
         }}
@@ -41,7 +39,7 @@ describe("SalesCreate", () => {
       .element(screen.getByText("Send Luis their invite link"))
       .toBeVisible();
     await expect
-      .element(screen.getByText(/accept-invite\.html\?token_hash=fresh-token/))
+      .element(screen.getByText(/accept-invite\.html#token_hash=fresh-token/))
       .toBeVisible();
   });
 
@@ -70,9 +68,7 @@ describe("SalesCreate", () => {
       .element(screen.getByText("Send Luis their invite link"))
       .toBeVisible();
     await expect
-      .element(
-        screen.getByText(/accept-invite\.html\?token_hash=renewed-token/),
-      )
+      .element(screen.getByText(/accept-invite\.html#token_hash=renewed-token/))
       .toBeVisible();
   });
 

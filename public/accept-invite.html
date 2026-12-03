@@ -61,58 +61,6 @@
       <p id="msg">Tap the button to choose your password.</p>
       <button id="go" type="button">Set up my account</button>
     </main>
-    <script type="module">
-      // The one-time code is only used after a tap: link previews in chat apps
-      // open the page too, and would otherwise use up the code before the person does.
-      const msg = document.getElementById("msg");
-      const go = document.getElementById("go");
-      const fail = (text) => {
-        go.hidden = true;
-        msg.innerHTML = text + ' <a href="./">Go to sign in</a>';
-      };
-      const cfg = window._atomicCrmConfig || {};
-      const tokenHash = new URLSearchParams(window.location.search).get(
-        "token_hash",
-      );
-      if (!cfg.supabaseUrl || !cfg.supabasePublishableKey || !tokenHash) {
-        fail("This link is incomplete.");
-      }
-      go.addEventListener("click", async () => {
-        go.disabled = true;
-        go.textContent = "Setting up…";
-        try {
-          const { createClient } = await import(
-            "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/+esm"
-          );
-          const supabase = createClient(
-            cfg.supabaseUrl,
-            cfg.supabasePublishableKey,
-            { auth: { persistSession: false } },
-          );
-          const { data, error } = await supabase.auth.verifyOtp({
-            token_hash: tokenHash,
-            type: "recovery",
-          });
-          if (error || !data.session) {
-            fail(
-              "This link has expired or was already used. Ask the person who invited you for a new one.",
-            );
-            return;
-          }
-          const s = data.session;
-          window.location.replace(
-            "./#/auth-callback?access_token=" +
-              encodeURIComponent(s.access_token) +
-              "&refresh_token=" +
-              encodeURIComponent(s.refresh_token) +
-              "&type=recovery",
-          );
-        } catch {
-          go.disabled = false;
-          go.textContent = "Try again";
-          msg.textContent = "Something went wrong. Check your connection.";
-        }
-      });
-    </script>
+    <script src="./accept-invite.js"></script>
   </body>
 </html>
