@@ -14,7 +14,8 @@
 
   /* ---------- 1. Scroll motion ----------
      Every value comes from where the element sits on screen, never from scroll speed,
-     so a slow drag and a fast flick land on exactly the same frame. */
+     so a slow drag and a fast flick land on exactly the same frame. All five elements are
+     measured every frame (cheap), so nothing is left stale after a quick fling. */
   var vessels = [].slice.call(document.querySelectorAll("[data-mirror-vessel]")).map(function (el, i) {
     var key = el.getAttribute("data-mirror-vessel");
     return {
@@ -22,8 +23,7 @@
       echo: document.querySelector('[data-mirror-echo="' + key + '"]'),
       img: el.querySelector("[data-mirror-img]"),
       sheen: el.querySelector("[data-mirror-sheen]"),
-      dir: i % 2 === 0 ? -1 : 1,
-      visible: true
+      dir: i % 2 === 0 ? -1 : 1
     };
   });
 
@@ -31,18 +31,6 @@
   var cards = [].slice.call(document.querySelectorAll(".folder-card"));
   var baseRotations = [-2, 1, -1, 1];
   var activeIndex = 3;
-  var folderVisible = true;
-
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.target === folderEl) { folderVisible = e.isIntersecting; return; }
-        vessels.forEach(function (v) { if (v.el === e.target) v.visible = e.isIntersecting; });
-      });
-    }, { rootMargin: "20% 0px" });
-    vessels.forEach(function (v) { io.observe(v.el); });
-    if (folderEl) io.observe(folderEl);
-  }
 
   function progressOf(rect, vh) {
     return clamp((rect.top + rect.height / 2 - vh / 2) / vh, -1, 1);
@@ -55,7 +43,6 @@
     var k = window.innerWidth < 768 ? 0.6 : 1; // calmer on phones
 
     vessels.forEach(function (v) {
-      if (!v.visible) return;
       var p = progressOf(v.el.getBoundingClientRect(), vh);
       var focus = 1 - Math.abs(p);
       var scale = 0.98 + focus * 0.04;
@@ -73,7 +60,7 @@
     });
 
     // Ritual cards fan out a little as the folder passes the middle of the screen.
-    if (folderEl && folderVisible) {
+    if (folderEl) {
       var fp = progressOf(folderEl.getBoundingClientRect(), vh);
       cards.forEach(function (card, i) {
         card.style.translate = "0 " + (fp * 16 * k * (4 - i) * 0.55).toFixed(1) + "px";
