@@ -7,6 +7,7 @@ import type {
   Sale,
   Tag,
   Task,
+  Website,
 } from "../../../types";
 import type { ConfigurationContextValue } from "../../../root/ConfigurationContext";
 
@@ -19,5 +20,6 @@ export interface Db {
   sales: Sale[];
   tags: Tag[];
   tasks: Task[];
+  websites: Website[];
   configuration: Array<{ id: number; config: ConfigurationContextValue }>;
 }

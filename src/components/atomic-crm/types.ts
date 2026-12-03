@@ -77,12 +77,15 @@ export type Company = {
   nb_deals?: number;
 } & Pick<RaRecord, "id">;
 
-export type WebsiteKind = "sample" | "client";
+export type WebsiteKind = "sample" | "client" | "own";
+
+export type WebsiteStatus = "live" | "preview" | "draft" | "archived";
 
 export type Website = {
   name: string;
   url: string;
   kind: WebsiteKind;
+  status: WebsiteStatus;
   company_id?: Identifier | null;
   description?: string | null;
   sales_id?: Identifier;

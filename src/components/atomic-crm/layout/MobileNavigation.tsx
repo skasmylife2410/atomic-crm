@@ -23,6 +23,7 @@ import { ContactCreateSheet } from "../contacts/ContactCreateSheet";
 import { useState } from "react";
 import { NoteCreateSheet } from "../notes/NoteCreateSheet";
 import { TaskCreateSheet } from "../tasks/TaskCreateSheet";
+import { WebsiteCreateSheet } from "../websites/WebsiteSheets";
 
 export const MobileNavigation = () => {
   const location = useLocation();
@@ -147,6 +148,7 @@ const CreateButton = () => {
   const [contactCreateOpen, setContactCreateOpen] = useState(false);
   const [noteCreateOpen, setNoteCreateOpen] = useState(false);
   const [taskCreateOpen, setTaskCreateOpen] = useState(false);
+  const [websiteCreateOpen, setWebsiteCreateOpen] = useState(false);
 
   return (
     <>
@@ -163,6 +165,10 @@ const CreateButton = () => {
         open={taskCreateOpen}
         onOpenChange={setTaskCreateOpen}
         contact_id={contact_id}
+      />
+      <WebsiteCreateSheet
+        open={websiteCreateOpen}
+        onOpenChange={setWebsiteCreateOpen}
       />
       <DropdownMenu>
         <DropdownMenuTrigger
@@ -204,6 +210,15 @@ const CreateButton = () => {
           >
             <ListTodo className="size-5" />
             {translate("resources.tasks.forcedCaseName")}
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            className="h-12 gap-3 px-4 text-base"
+            onClick={() => {
+              setWebsiteCreateOpen(true);
+            }}
+          >
+            <Globe className="size-5" />
+            {translate("resources.websites.forcedCaseName", { _: "Website" })}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

@@ -5,6 +5,7 @@ import { TextInput } from "@/components/admin/text-input";
 
 import { AutocompleteCompanyInput } from "../companies/AutocompleteCompanyInput";
 import { websiteKindChoices } from "./websiteKinds";
+import { websiteStatusChoices } from "./websiteStatuses";
 
 const isHttpUrl = (value: string) =>
   value && !/^https?:\/\/\S+$/i.test(value)
@@ -20,16 +21,24 @@ export const WebsiteInputs = () => (
       validate={[required(), isHttpUrl]}
       helperText={false}
     />
-    <SelectInput
-      source="kind"
-      label="Type"
-      choices={websiteKindChoices}
-      validate={required()}
-      helperText={false}
-    />
     <ReferenceInput source="company_id" reference="companies">
       <AutocompleteCompanyInput label="Business" />
     </ReferenceInput>
+    <div className="grid grid-cols-2 gap-4">
+      <SelectInput
+        source="kind"
+        label="Type"
+        choices={websiteKindChoices}
+        validate={required()}
+        helperText={false}
+      />
+      <SelectInput
+        source="status"
+        choices={websiteStatusChoices}
+        validate={required()}
+        helperText={false}
+      />
+    </div>
     <TextInput source="description" multiline rows={3} helperText={false} />
   </div>
 );

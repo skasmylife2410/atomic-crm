@@ -1,16 +1,17 @@
-import { CreateBase, Form, useGetIdentity } from "ra-core";
+import { CreateBase, Form } from "ra-core";
 import { CancelButton } from "@/components/admin/cancel-button";
 import { SaveButton } from "@/components/admin/form";
 import { Card, CardContent } from "@/components/ui/card";
 
 import { WebsiteInputs } from "./WebsiteInputs";
+import { useWebsiteDefaults } from "./useWebsiteDefaults";
 
 export const WebsiteCreate = () => {
-  const { identity } = useGetIdentity();
+  const defaultValues = useWebsiteDefaults();
   return (
     <CreateBase redirect="list">
       <div className="mt-2 max-w-2xl">
-        <Form defaultValues={{ kind: "sample", sales_id: identity?.id }}>
+        <Form defaultValues={defaultValues}>
           <Card>
             <CardContent>
               <WebsiteInputs />

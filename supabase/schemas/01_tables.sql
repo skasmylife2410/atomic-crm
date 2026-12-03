@@ -149,7 +149,9 @@ create table public.websites (
     company_id bigint,
     description text,
     sales_id bigint,
-    constraint websites_kind_check check (kind in ('sample', 'client')),
+    status text not null default 'preview',
+    constraint websites_kind_check check (kind in ('sample', 'client', 'own')),
+    constraint websites_status_check check (status in ('live', 'preview', 'draft', 'archived')),
     constraint websites_url_check check (url ~* '^https?://')
 );
 

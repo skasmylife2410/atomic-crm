@@ -8,6 +8,7 @@ import { generateSales } from "./sales";
 import { generateTags } from "./tags";
 import { generateTasks } from "./tasks";
 import type { Db } from "./types";
+import { generateWebsites } from "./websites";
 
 export default (): Db => {
   const db = {} as Db;
@@ -19,6 +20,7 @@ export default (): Db => {
   db.deals = generateDeals(db);
   db.deal_notes = generateDealNotes(db);
   db.tasks = generateTasks(db);
+  db.websites = generateWebsites(db);
   db.configuration = [
     {
       id: 1,
