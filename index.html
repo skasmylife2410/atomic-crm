@@ -63,8 +63,10 @@ section.red .label i{background:var(--red)}
 .big{position:absolute;left:-6px;right:-6px;bottom:10%;text-align:center;font-weight:600;line-height:.92;
   font-size:clamp(40px,12.2vw,76px);letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance;
   color:transparent;-webkit-background-clip:text;background-clip:text;
-  background-image:linear-gradient(90deg,var(--ink) 0 calc(50% - var(--w,22%)),transparent calc(50% - var(--w,22%)) calc(50% + var(--w,22%)),var(--ink) calc(50% + var(--w,22%))),var(--img);
-  background-size:100% 100%,240% auto;background-position:center,50% 14%;
+  background-image:linear-gradient(90deg,var(--ink) 0 calc(50% - var(--w,22%)),transparent calc(50% - var(--w,22%)) calc(50% + var(--w,22%)),var(--ink) calc(50% + var(--w,22%))),
+    linear-gradient(rgba(20,26,46,.42),rgba(20,26,46,.42)),var(--img);
+  background-size:100% 100%,100% 100%,240% auto;background-position:center,center,50% 14%;
+  -webkit-text-stroke:1px rgba(20,26,46,.55);
   filter:saturate(1.4) contrast(1.2)}
 .copy{margin-top:26px}
 .copy p{font-size:18px;color:var(--muted)}
