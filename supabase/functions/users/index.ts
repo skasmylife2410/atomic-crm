@@ -187,10 +187,15 @@ async function inviteUser(req: Request, currentUserSale: any) {
   if (!currentUserSale.administrator) {
     return createErrorResponse(401, "Not Authorized");
   }
+  if (typeof email !== "string" || !email.trim()) {
+    return createErrorResponse(400, "An email is required", {
+      code: "email_required",
+    });
+  }
 
-  const takenEmail = await findEmailUsedByAnotherSale(
-    email ? [email.trim().toLowerCase()] : [],
-  );
+  const takenEmail = await findEmailUsedByAnotherSale([
+    email.trim().toLowerCase(),
+  ]);
   if (takenEmail) {
     return createErrorResponse(
       409,
