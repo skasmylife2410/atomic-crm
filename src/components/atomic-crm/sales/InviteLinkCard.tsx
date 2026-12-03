@@ -32,8 +32,8 @@ export const InviteLinkCard = ({
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <p className="text-sm text-muted-foreground">
-          The link works once and expires in about an hour. Send it now; if it
-          expires, open their user and send a password reset.
+          The link works once and expires in about an hour. If it expires,
+          invite them again with the same email to get a new link.
         </p>
         <p className="break-all rounded-md bg-muted p-3 text-xs">{link}</p>
         <div className="grid grid-cols-2 gap-2">

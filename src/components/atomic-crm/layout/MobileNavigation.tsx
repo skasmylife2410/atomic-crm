@@ -56,22 +56,27 @@ export const MobileNavigation = () => {
     <nav
       aria-label={translate("crm.navigation.label")}
       className="fixed bottom-0 left-0 right-0 z-50 bg-secondary h-14"
-      style={{
-        // iOS bug: even though viewport is set correctly, the bottom safe area inset is not accounted for
-        // So we manually add some padding to avoid the navigation being too close to the home bar
-        paddingBottom: isPwa && isWebiOS ? 15 : undefined,
-        // We use box-sizing: border-box, so the height contains the padding.
-        // To actually increase the padding, we need to increase the height as well
-        height:
-          "calc(var(--spacing)) * 6" + (isPwa && isWebiOS ? " + 15px" : ""),
-      }}
+      style={
+        isPwa && isWebiOS
+          ? {
+              // iOS bug: even though viewport is set correctly, the bottom safe area inset is not accounted for
+              // So we manually add some padding to avoid the navigation being too close to the home bar
+              paddingBottom: 15,
+              // We use box-sizing: border-box, so the height contains the padding.
+              // To actually increase the padding, we need to increase the height as well
+              height: "calc(var(--spacing) * 14 + 15px)",
+            }
+          : undefined
+      }
     >
-      <div className="flex justify-center">
+      {/* Seven equal columns with the create button in the middle, so every
+          label fits even on a 320px-wide phone. */}
+      <div className="mx-auto grid h-full max-w-md grid-cols-7 items-center px-1">
         <>
           <NavigationButton
             href="/"
             Icon={Home}
-            label={translate("ra.page.dashboard")}
+            label={translate("crm.navigation.home", { _: "Home" })}
             isActive={currentPath === "/"}
           />
           <NavigationButton
@@ -82,13 +87,15 @@ export const MobileNavigation = () => {
             })}
             isActive={currentPath === "/contacts"}
           />
-          <CreateButton />
           <NavigationButton
             href="/tasks"
             Icon={ListTodo}
             label={translate("resources.tasks.name", { smart_count: 2 })}
             isActive={currentPath === "/tasks"}
           />
+          <div className="flex justify-center">
+            <CreateButton />
+          </div>
           <NavigationButton
             href="/websites"
             Icon={Globe}
@@ -123,12 +130,14 @@ const NavigationButton = ({
     to={href}
     className={cn(
       buttonVariants({ variant: "ghost" }),
-      "flex-col gap-1 h-auto py-2 px-0.5 rounded-md w-12",
+      "flex-col gap-1 h-auto w-full min-w-0 px-0 py-2 rounded-md",
       isActive ? null : "text-muted-foreground",
     )}
   >
     <Icon className="size-6" />
-    <span className="text-[0.6rem] font-medium">{label}</span>
+    <span className="max-w-full truncate text-[0.625rem] leading-none font-medium max-[359px]:text-[0.5625rem]">
+      {label}
+    </span>
   </Link>
 );
 
@@ -161,12 +170,12 @@ const CreateButton = () => {
             <Button
               variant="default"
               size="icon"
-              className="h-16 w-16 rounded-full -mt-3"
+              className="size-14 rounded-full -mt-5 shadow-md"
               aria-label={translate("ra.action.create")}
             />
           }
         >
-          <Plus className="size-10" />
+          <Plus className="size-8" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="center">
           <DropdownMenuItem

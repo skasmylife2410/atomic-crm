@@ -251,16 +251,19 @@ export const createDataProvider = ({
         password,
       };
     },
-    salesCreate: async ({ ...data }: SalesFormData): Promise<Sale> => {
-      const response = await dataProvider.create("sales", {
+    salesCreate: async ({ ...data }: SalesFormData) => {
+      const response = await dataProvider.create<Sale>("sales", {
         data: {
           ...data,
           password: "new_password",
         },
       });
 
-      return response.data;
+      // Same shape as the Supabase provider; the demo sends no invite link.
+      return { ...response.data, invite_token_hash: null };
     },
+    // The demo has no real accounts: a placeholder token lets the link card show.
+    salesSetupLink: async (_email: string): Promise<string> => "demo",
     salesUpdate: async (
       id: Identifier,
       data: Partial<Omit<SalesFormData, "password">>,

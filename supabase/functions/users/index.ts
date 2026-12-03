@@ -126,6 +126,60 @@ async function updateSaleAvatar(user_id: string, avatar: string) {
   return sales.at(0);
 }
 
+// Supabase's built-in mailer only reaches the project team, so instead of an email
+// the admin gets a one-time setup link to send the user directly.
+async function generateSetupTokenHash(email: string) {
+  const { data, error } = await supabaseAdmin.auth.admin.generateLink({
+    type: "recovery",
+    email,
+  });
+  if (error) {
+    console.error(`Error creating setup link: link_error=${error}`);
+    return null;
+  }
+  return data?.properties?.hashed_token ?? null;
+}
+
+// A fresh setup link for an existing user whose invite expired or who can't sign in.
+async function createSetupLink(email: unknown, currentUserSale: any) {
+  if (!currentUserSale.administrator) {
+    return createErrorResponse(401, "Not Authorized");
+  }
+  if (typeof email !== "string" || !email.trim()) {
+    return createErrorResponse(400, "An email is required", {
+      code: "email_required",
+    });
+  }
+
+  const { data: sale, error: salesError } = await supabaseAdmin
+    .from("sales")
+    .select("email, disabled")
+    .eq("email", email.trim().toLowerCase())
+    .maybeSingle();
+  if (salesError) {
+    console.error("Error fetching sale for setup link:", salesError);
+    return createErrorResponse(500, "Internal Server Error");
+  }
+  if (!sale) {
+    return createErrorResponse(404, "No user with this email", {
+      code: "user_not_found",
+    });
+  }
+  if (sale.disabled) {
+    return createErrorResponse(400, "This user is disabled", {
+      code: "user_disabled",
+    });
+  }
+
+  const invite_token_hash = await generateSetupTokenHash(sale.email);
+  if (!invite_token_hash) {
+    return createErrorResponse(500, "Could not create a setup link");
+  }
+  return new Response(JSON.stringify({ invite_token_hash }), {
+    headers: { "Content-Type": "application/json", ...corsHeaders },
+  });
+}
+
 async function inviteUser(req: Request, currentUserSale: any) {
   const { email, password, first_name, last_name, disabled, administrator } =
     await req.json();
@@ -237,14 +291,7 @@ async function inviteUser(req: Request, currentUserSale: any) {
     }
   }
 
-  // Supabase's built-in mailer only reaches the project team, so instead of an invite email
-  // the admin gets a one-time setup link to send the new user directly.
-  const { data: linkData, error: linkError } =
-    await supabaseAdmin.auth.admin.generateLink({ type: "recovery", email });
-  if (linkError) {
-    console.error(`Error creating setup link: link_error=${linkError}`);
-  }
-  const invite_token_hash = linkData?.properties?.hashed_token ?? null;
+  const invite_token_hash = await generateSetupTokenHash(email);
 
   try {
     await updateSaleDisabled(user.id, disabled);
@@ -435,6 +482,13 @@ Deno.serve(async (req: Request) =>
 
         try {
           if (req.method === "POST") {
+            const body = await req.clone().json();
+            if (body?.setup_link_for !== undefined) {
+              return await createSetupLink(
+                body.setup_link_for,
+                currentUserSale,
+              );
+            }
             return await inviteUser(req, currentUserSale);
           }
 
