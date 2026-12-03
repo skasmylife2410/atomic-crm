@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#DDE2EB">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Layout and motion follow the owner's Figma reference: numbered section labels with a coloured rule,
    pill and arch photo frames that open as you scroll, and big headlines filled with the photo. */
@@ -20,11 +20,11 @@
   --hdr:58px; --bar:76px;
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth;overflow-x:clip}
+html{scroll-behavior:smooth;overflow-x:clip;font-variant-numeric:tabular-nums}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;
   padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom))}
 a{color:inherit}
-.wrap{max-width:560px;margin:0 auto;padding:0 22px;position:relative}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px;position:relative}
 
 /* The sign, huge and faint, drifting behind everything */
 .ghost{position:fixed;inset:0;z-index:0;pointer-events:none;display:grid;place-items:center;overflow:hidden}
@@ -34,94 +34,91 @@ main,header,footer,.bar{position:relative;z-index:1}
 
 header{position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 70%,rgba(221,226,235,0))}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--hdr);gap:12px}
-.mark{font-weight:700;letter-spacing:.14em;font-size:15px;text-decoration:none;text-transform:uppercase}
+.mark{font-weight:600;font-size:18px;text-decoration:none}
 .mark b{color:var(--red)}
 .lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
-.lang button{all:unset;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.06em;padding:7px 12px}
+.lang button{all:unset;cursor:pointer;font-size:14px;font-weight:500;padding:8px 12px}
 .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
 button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 /* current section, pinned under the header */
-.now{height:26px;display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.now{height:28px;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500;color:var(--muted)}
 .now i{flex:1;height:2px;background:var(--blue);transform-origin:0 50%;transform:scaleX(var(--sp,0))}
 
-section{padding:34px 0 54px}
-.label{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px}
+section{padding:32px 0 56px}
+.label{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:500;margin-bottom:24px}
+.label b{font-weight:500;color:var(--muted)}
 .label span{white-space:nowrap}
 .label i{flex:1;height:2px;background:var(--blue);transform-origin:0 50%;transform:scaleX(var(--lp,0))}
-section.red .label i{background:var(--red)}
 
 /* Photo frames */
 .stage{position:relative}
 .frame{position:relative;margin:0 auto;width:100%;aspect-ratio:3/4;overflow:hidden;background:#C9CFDB;
   clip-path:inset(calc((1 - var(--p,1)) * 10%) calc((1 - var(--p,1)) * 16%) calc((1 - var(--p,1)) * 4%) calc((1 - var(--p,1)) * 16%) round 999px)}
 .frame.pill{border-radius:999px}
-.frame.arch{border-radius:999px 999px 28px 28px;aspect-ratio:5/6;
-  clip-path:inset(calc((1 - var(--p,1)) * 10%) calc((1 - var(--p,1)) * 16%) 0 calc((1 - var(--p,1)) * 16%) round 999px 999px 28px 28px)}
+.frame.arch{border-radius:999px 999px 24px 24px;aspect-ratio:5/6;
+  clip-path:inset(calc((1 - var(--p,1)) * 10%) calc((1 - var(--p,1)) * 16%) 0 calc((1 - var(--p,1)) * 16%) round 999px 999px 24px 24px)}
 .frame img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;
   transform:translateY(calc((0.5 - var(--p2,0.5)) * 12%)) scale(calc(1.18 - var(--p,1) * 0.18));will-change:transform}
-/* Headline: solid ink at the edges, the photo shows through the middle letters */
-.big{position:absolute;left:-6px;right:-6px;bottom:10%;text-align:center;font-weight:600;line-height:.92;
-  font-size:clamp(40px,12.2vw,76px);letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance;
-  color:transparent;-webkit-background-clip:text;background-clip:text;
+/* Headline over the photo: solid navy. Only "Red, white & you" is filled with the polish photo. */
+.big{position:absolute;left:-4px;right:-4px;bottom:10%;text-align:center;font-weight:600;line-height:.92;
+  font-size:clamp(40px,12.2vw,76px);letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance;color:var(--ink)}
+.big.photo{color:transparent;-webkit-background-clip:text;background-clip:text;
   background-image:linear-gradient(90deg,var(--ink) 0 calc(50% - var(--w,22%)),transparent calc(50% - var(--w,22%)) calc(50% + var(--w,22%)),var(--ink) calc(50% + var(--w,22%))),
-    linear-gradient(rgba(20,26,46,.42),rgba(20,26,46,.42)),var(--img);
-  background-size:100% 100%,100% 100%,240% auto;background-position:center,center,50% 14%;
-  -webkit-text-stroke:1px rgba(20,26,46,.55);
-  filter:saturate(1.4) contrast(1.2)}
-.copy{margin-top:26px}
+    linear-gradient(rgba(20,26,46,.45),rgba(20,26,46,.45)),url(/hand-paint.jpg);
+  background-size:100% 100%,100% 100%,240% auto;background-position:center,center,50% 14%}
+.copy{margin-top:24px}
 .copy p{font-size:18px;color:var(--muted)}
 .copy p + p{margin-top:10px}
 
 /* Hero bits */
-.sign{display:block;width:100%;height:auto;margin:6px 0 20px}
-.trust{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1.5px solid var(--blue);border-radius:999px;color:var(--blue);font-weight:600;font-size:14px;background:rgba(255,255,255,.55)}
+.sign{display:block;width:100%;height:auto;margin:8px 0 20px}
+.trust{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;font-weight:500;font-size:14px;background:var(--card)}
+.trust svg{color:var(--blue)}
 .trust svg{width:17px;height:17px}
-.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:600;font-size:16px;letter-spacing:.02em;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:500;font-size:16px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
 .btn.solid{background:var(--red);border-color:var(--red);color:#fff}
 .btn svg{width:18px;height:18px}
 
 /* Services */
 .list{list-style:none;border-top:1.5px solid var(--ink)}
-.list li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);font-size:19px;font-weight:500}
-.list li small{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--muted)}
-.fine{margin-top:14px;font-size:15px;color:var(--muted)}
+.list li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:19px;font-weight:500}
+.list li small{font-size:14px;color:var(--muted)}
+.fine{margin-top:16px;font-size:15px;color:var(--muted)}
 
 /* Hablamos */
-.habla{background:var(--red);color:#fff;border-radius:28px;padding:34px 24px;text-align:center;overflow:hidden}
+.habla{background:var(--red);color:#fff;border-radius:24px;padding:32px 24px;text-align:center;overflow:hidden}
 .habla .h{font-size:clamp(40px,12vw,68px);line-height:.98;font-weight:500;text-transform:uppercase}
-.habla p{margin:14px auto 18px;max-width:30ch;color:#FFE4E8}
+.habla p{margin:16px auto 20px;max-width:30ch;color:#FFE4E8}
 .habla .btn{border-color:#fff;color:#fff}
 
 /* Clean */
-.rows{display:grid;gap:10px}
-.rows div{background:var(--card);border-radius:20px;padding:16px 18px}
-.rows h3{font-size:17px;font-weight:600}
+.rows{display:grid;gap:8px}
+.rows div{background:var(--card);border-radius:16px;padding:16px 20px}
+.rows h3{font-size:17px;font-weight:500}
 .rows p{color:var(--muted);font-size:15px}
 
 /* Visit */
 .facts{display:grid;gap:8px;margin-bottom:20px}
-.fact{display:flex;justify-content:space-between;gap:12px;background:var(--card);border-radius:16px;padding:13px 16px}
+.fact{display:flex;justify-content:space-between;gap:12px;background:var(--card);border-radius:16px;padding:12px 16px}
 .fact .k{color:var(--muted);font-size:14px}
-.fact .v{font-weight:600;text-align:right}
+.fact .v{font-weight:500;text-align:right}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px;background:#7D7378}
 .dot.on{background:var(--open)}
-.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:var(--card);border-radius:18px;overflow:hidden}
+.hours{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:var(--card);border-radius:16px;overflow:hidden}
 .hours td{padding:12px 16px;border-bottom:1px solid #E8EBF1}
 .hours tr:last-child td{border-bottom:0}
 .hours td:last-child{text-align:right;white-space:nowrap}
-.hours tr.today td{font-weight:700;color:var(--red)}
-.map{margin-top:16px;border-radius:999px 999px 28px 28px;overflow:hidden;aspect-ratio:4/5;background:#C9CFDB}
+.hours tr.today td{font-weight:600;color:var(--red)}
+.map{margin-top:16px;border-radius:999px 999px 24px 24px;overflow:hidden;aspect-ratio:4/5;background:#C9CFDB}
 .map iframe{width:100%;height:100%;border:0}
-.addr{margin-top:14px;font-size:18px;font-weight:600}
+.addr{margin-top:16px;font-size:18px;font-weight:500}
 .addr small{display:block;color:var(--muted);font-weight:400;font-size:15px}
 
-footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:14px}
-footer .es{display:block;font-size:30px;font-weight:500;color:var(--ink);text-transform:uppercase;margin-bottom:6px}
-footer .es em{font-style:normal;color:var(--red)}
+footer{padding:32px 0 40px;text-align:center;color:var(--muted);font-size:14px}
 
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(221,226,235,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .bar .btn{width:100%}
 
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -132,6 +129,7 @@ footer .es em{font-style:normal;color:var(--red)}
   .wrap{max-width:620px}
 }
 @media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
   .frame,.frame.arch{clip-path:none!important}
   .frame img{transform:none!important}
   .rv{opacity:1;transform:none;transition:none}
@@ -156,7 +154,7 @@ footer .es em{font-style:normal;color:var(--red)}
       <button type="button" data-lang="es" aria-pressed="false">ES</button>
     </div>
   </div>
-  <div class="wrap"><div class="now" aria-hidden="true"><span id="nowText">01 / Welcome</span><i></i></div></div>
+  <div class="wrap"><div class="now" aria-hidden="true"><span id="nowText">01 · Welcome</span><i></i></div></div>
 </header>
 
 <main id="top">
@@ -171,7 +169,7 @@ footer .es em{font-style:normal;color:var(--red)}
 <path fill="#8E2A47" d="M168 162.8V165.2H159Q159 159.6 161.4 154.2Q163.7 148.8 167.8 144H154.3V136.9H178.1V140.6Q173.4 146.4 170.7 151.7Q168 157.1 168 162.8ZM195.3 162.8V165.2H186.2Q186.2 159.6 188.6 154.2Q191 148.8 195.1 144H181.6V136.9H205.3V140.6Q200.7 146.4 198 151.7Q195.3 157.1 195.3 162.8ZM231.8 144.1Q231.8 146.2 230.6 147.9Q229.5 149.7 227.7 150.4V150.5Q230 151.3 231.3 153.1Q232.6 154.9 232.6 157.5Q232.4 161.1 229.5 163.4Q226.5 165.7 220.8 165.7Q216.8 165.7 214.1 164.6Q211.4 163.6 210.1 161.7Q208.8 159.9 208.8 157.5V156.7H216Q216 160.1 220.2 160.1Q224.5 160.1 224.5 156.3Q224.5 154.8 223.7 154.1Q222.9 153.3 221.6 153.3H218.6V148.3H221Q222.2 148.3 223 147.5Q223.8 146.7 223.8 145.3Q223.8 143.9 222.9 143Q221.9 142 220.2 142Q218.5 142 217.5 142.9Q216.5 143.9 216.5 145.2H209.7V144.1Q209.7 142 211 140.2Q212.3 138.5 214.9 137.4Q217.4 136.4 220.9 136.4Q224.3 136.4 226.7 137.4Q229.2 138.5 230.5 140.2Q231.8 142 231.8 144.1ZM235.9 157.1V150.6H246.4V157.1ZM272.5 144.8Q272.5 146.9 271.6 148.2Q270.8 149.5 269 150.7V150.9Q271.3 152.2 272.4 153.6Q273.5 155.1 273.5 157.4Q273.5 161.4 270.3 163.6Q267.1 165.7 261.5 165.7Q256 165.7 252.8 163.6Q249.6 161.4 249.6 157.4Q249.6 155.1 250.7 153.6Q251.8 152.2 254.1 150.9V150.7Q252.4 149.5 251.5 148.2Q250.6 146.9 250.6 144.8Q250.6 142.1 252.1 140.3Q253.5 138.4 256 137.4Q258.5 136.4 261.5 136.4Q264.6 136.4 267.1 137.4Q269.6 138.4 271 140.3Q272.5 142.1 272.5 144.8ZM257.8 145.1Q257.8 146.6 258.8 147.4Q259.8 148.2 261.5 148.2Q263.2 148.2 264.3 147.4Q265.4 146.6 265.4 145.1Q265.4 143.5 264.3 142.7Q263.3 142 261.5 142Q259.8 142 258.8 142.7Q257.8 143.5 257.8 145.1ZM257.8 156.8Q257.8 158.4 258.8 159.3Q259.8 160.1 261.5 160.1Q263.2 160.1 264.3 159.3Q265.4 158.4 265.4 156.8Q265.4 155.2 264.3 154.3Q263.2 153.4 261.5 153.4Q259.9 153.4 258.8 154.3Q257.8 155.2 257.8 156.8ZM299.8 144.8Q299.8 146.9 298.9 148.2Q298 149.5 296.3 150.7V150.9Q298.6 152.2 299.7 153.6Q300.8 155.1 300.8 157.4Q300.8 161.4 297.6 163.6Q294.4 165.7 288.8 165.7Q283.2 165.7 280.1 163.6Q276.9 161.4 276.9 157.4Q276.9 155.1 278 153.6Q279.1 152.2 281.4 150.9V150.7Q279.6 149.5 278.8 148.2Q277.9 146.9 277.9 144.8Q277.9 142.1 279.4 140.3Q280.8 138.4 283.3 137.4Q285.7 136.4 288.8 136.4Q291.9 136.4 294.4 137.4Q296.9 138.4 298.3 140.3Q299.8 142.1 299.8 144.8ZM285 145.1Q285 146.6 286.1 147.4Q287.1 148.2 288.8 148.2Q290.5 148.2 291.6 147.4Q292.7 146.6 292.7 145.1Q292.7 143.5 291.6 142.7Q290.6 142 288.8 142Q287 142 286 142.7Q285 143.5 285 145.1ZM285 156.8Q285 158.4 286.1 159.3Q287.1 160.1 288.8 160.1Q290.5 160.1 291.6 159.3Q292.7 158.4 292.7 156.8Q292.7 155.2 291.6 154.3Q290.4 153.4 288.8 153.4Q287.2 153.4 286.1 154.3Q285 155.2 285 156.8ZM309 153.4H317.1V147.5Q318.4 145.7 319.7 143.2Q321 140.7 321.4 139.1H324.9V153.4H328.8V159.4H324.9V165.2H317.1V159.4H303.4V153.3Q305.6 150.1 307.8 145.5Q310 140.9 311.3 136.4H319.3Q319 138.5 317.3 141.7Q315.7 144.9 313.4 148.1Q311 151.3 309 153.4ZM331.4 157.1V150.6H341.8V157.1ZM368.4 144.9Q368.4 147.3 367.2 149.2Q366 151.2 364.2 152.7Q362.4 154.1 359.3 156.3Q357.5 157.4 356.4 158.2H368.7V165.2H345.4V163.2Q345.4 161 346.4 159.3Q347.4 157.6 349.3 155.9Q351.3 154.2 355 151.2Q357.9 148.9 359.1 147.6Q360.3 146.4 360.3 145.2Q360.3 143.9 359.4 143.1Q358.5 142.2 356.8 142.2Q354.9 142.2 353.9 143.3Q352.8 144.3 352.8 146.1V146.9H345.5Q345.5 146.6 345.5 146Q345.5 141.5 348.6 139Q351.7 136.4 357.5 136.4Q360.9 136.4 363.3 137.5Q365.7 138.5 367.1 140.4Q368.4 142.4 368.4 144.9ZM396.3 150.4Q396.3 158.5 393.3 162.1Q390.3 165.7 384.1 165.7Q379 165.7 375.9 163.2Q372.8 160.7 372.8 156.2H380.1V156.4Q380.1 158 381.1 159.1Q382.1 160.1 384 160.1Q385.9 160.1 387 158.8Q388.1 157.5 388.1 155.2V152.8Q386.9 153.9 385.2 154.4Q383.6 155 382.1 155Q379.3 155 377 153.9Q374.8 152.9 373.5 151Q372.1 149 372.1 146.3Q372.1 141.6 375.4 139Q378.6 136.4 384.1 136.4Q390.3 136.4 393.3 139.8Q396.3 143.2 396.3 150.4ZM380 146Q380 147.9 381.1 149Q382.1 150 384 150Q386 150 387 149Q388.1 148 388.1 146.1Q388.1 144.1 387 143Q386 142 384 142Q382.1 142 381.1 143Q380 144.1 380 146ZM423.5 150.4Q423.5 158.5 420.6 162.1Q417.6 165.7 411.4 165.7Q406.2 165.7 403.2 163.2Q400.1 160.7 400.1 156.2H407.4V156.4Q407.4 158 408.4 159.1Q409.4 160.1 411.2 160.1Q413.2 160.1 414.2 158.8Q415.3 157.5 415.3 155.2V152.8Q414.1 153.9 412.5 154.4Q410.9 155 409.4 155Q406.6 155 404.3 153.9Q402 152.9 400.7 151Q399.4 149 399.4 146.3Q399.4 141.6 402.6 139Q405.8 136.4 411.4 136.4Q417.5 136.4 420.5 139.8Q423.5 143.2 423.5 150.4ZM407.3 146Q407.3 147.9 408.3 149Q409.4 150 411.3 150Q413.2 150 414.3 149Q415.3 148 415.3 146.1Q415.3 144.1 414.3 143Q413.2 142 411.3 142Q409.4 142 408.4 143Q407.3 144.1 407.3 146ZM449.8 144.8Q449.8 146.9 448.9 148.2Q448 149.5 446.3 150.7V150.9Q448.6 152.2 449.7 153.6Q450.8 155.1 450.8 157.4Q450.8 161.4 447.6 163.6Q444.4 165.7 438.8 165.7Q433.2 165.7 430.1 163.6Q426.9 161.4 426.9 157.4Q426.9 155.1 428 153.6Q429.1 152.2 431.4 150.9V150.7Q429.6 149.5 428.8 148.2Q427.9 146.9 427.9 144.8Q427.9 142.1 429.4 140.3Q430.8 138.4 433.3 137.4Q435.7 136.4 438.8 136.4Q441.9 136.4 444.4 137.4Q446.9 138.4 448.3 140.3Q449.8 142.1 449.8 144.8ZM435 145.1Q435 146.6 436.1 147.4Q437.1 148.2 438.8 148.2Q440.5 148.2 441.6 147.4Q442.7 146.6 442.7 145.1Q442.7 143.5 441.6 142.7Q440.6 142 438.8 142Q437 142 436 142.7Q435 143.5 435 145.1ZM435 156.8Q435 158.4 436.1 159.3Q437.1 160.1 438.8 160.1Q440.5 160.1 441.6 159.3Q442.7 158.4 442.7 156.8Q442.7 155.2 441.6 154.3Q440.4 153.4 438.8 153.4Q437.2 153.4 436.1 154.3Q435 155.2 435 156.8Z"/>
 </svg>
       <!-- CONFIRM WITH OWNER before launch: state license and insurance -->
-      <div class="trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span data-i="trust">Licensed &amp; insured</span></div>
+      <div class="trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span data-i="trust">Licensed &amp; insured</span></div>
       <div class="copy"><p data-i="lede">Gel, acrylic, dip powder, nail art and spa pedicures on Archer Ave — next to Subway and Rosati's.</p></div>
       <div class="ctas">
         <a class="btn solid" href="tel:+17738842998"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>773-884-2998</a>
@@ -181,12 +179,12 @@ footer .es em{font-style:normal;color:var(--red)}
   </section>
 
   <!-- 02 -->
-  <section data-n="02" data-k="t2" class="red">
+  <section data-n="02" data-k="t2">
     <div class="wrap">
-      <div class="label"><span data-i="t2">The prep</span><i></i></div>
+      <div class="label"><b>02</b><span data-i="t2">The prep</span><i></i></div>
       <div class="stage">
         <div class="frame arch"><img src="/hand-bare.jpg" alt="" loading="lazy" width="928" height="1152"></div>
-        <div class="big" style="--img:url(/hand-paint.jpg)" data-i="h2">Clean &amp; shaped</div>
+        <div class="big" data-i="h2">Clean &amp; shaped</div>
       </div>
       <div class="copy rv"><p data-i="p2">Every visit starts with clean, shaped nails and neat cuticles, so your color lasts.</p></div>
     </div>
@@ -195,19 +193,19 @@ footer .es em{font-style:normal;color:var(--red)}
   <!-- 03 -->
   <section data-n="03" data-k="t3">
     <div class="wrap">
-      <div class="label"><span data-i="t3">The color</span><i></i></div>
+      <div class="label"><b>03</b><span data-i="t3">The color</span><i></i></div>
       <div class="stage">
         <div class="frame pill"><img src="/hand-paint.jpg" alt="A hand with glossy red nails and one blue nail with white dots" loading="lazy" width="928" height="1152"></div>
-        <div class="big" style="--img:url(/hand-paint.jpg)" data-i="h3">Red, white &amp; you</div>
+        <div class="big photo" data-i="h3">Red, white &amp; you</div>
       </div>
       <div class="copy rv"><p data-i="p3">Gel, acrylic and dip powder in every shade — from classic red to custom nail art.</p></div>
     </div>
   </section>
 
   <!-- 04 -->
-  <section data-n="04" data-k="t4" class="red">
+  <section data-n="04" data-k="t4">
     <div class="wrap">
-      <div class="label"><span data-i="t4">The finish</span><i></i></div>
+      <div class="label"><b>04</b><span data-i="t4">The finish</span><i></i></div>
       <ul class="list rv">
         <li><span data-i="s1">Gel manicure</span><small>01</small></li>
         <li><span data-i="s2">Acrylic — full set &amp; fills</span><small>02</small></li>
@@ -225,19 +223,19 @@ footer .es em{font-style:normal;color:var(--red)}
   <!-- 05. CONFIRM WITH OWNER before launch: the spa pedicure steps named below -->
   <section data-n="05" data-k="t5">
     <div class="wrap">
-      <div class="label"><span data-i="t5">Spa details</span><i></i></div>
+      <div class="label"><b>05</b><span data-i="t5">Spa details</span><i></i></div>
       <div class="stage">
         <div class="frame arch"><img src="/spa.jpg" alt="Rolled white towels and eucalyptus in a calm spa room" loading="lazy" width="780" height="622"></div>
-        <div class="big" style="--img:url(/hand-paint.jpg)" data-i="h5">Rest your hands</div>
+        <div class="big" data-i="h5">Rest your hands</div>
       </div>
       <div class="copy rv"><p data-i="p5">Spa pedicure: a warm soak, scrub, massage and polish. Sit back — we take it from here.</p></div>
     </div>
   </section>
 
   <!-- 06 -->
-  <section data-n="06" data-k="t6" class="red">
+  <section data-n="06" data-k="t6">
     <div class="wrap">
-      <div class="label"><span data-i="t6">Hablamos español</span><i></i></div>
+      <div class="label"><b>06</b><span data-i="t6">Hablamos español</span><i></i></div>
       <div class="habla rv">
         <div class="h" data-i="hablaH">¡Hablamos español!</div>
         <p data-i="hablaP">Llámanos o ven directo — te atendemos en español, de la cita al diseño.</p>
@@ -249,7 +247,7 @@ footer .es em{font-style:normal;color:var(--red)}
   <!-- 07. CONFIRM WITH OWNER before launch: sanitation practices -->
   <section data-n="07" data-k="t7">
     <div class="wrap">
-      <div class="label"><span data-i="t7">Clean &amp; safe</span><i></i></div>
+      <div class="label"><b>07</b><span data-i="t7">Clean &amp; safe</span><i></i></div>
       <div class="rows rv">
         <div><h3 data-i="c1h">Sterilized tools</h3><p data-i="c1p">Metal instruments go through an autoclave between clients.</p></div>
         <div><h3 data-i="c2h">Fresh files &amp; buffers</h3><p data-i="c2p">Single-use files and buffers for every service.</p></div>
@@ -259,9 +257,9 @@ footer .es em{font-style:normal;color:var(--red)}
   </section>
 
   <!-- 08 -->
-  <section data-n="08" data-k="t8" class="red">
+  <section data-n="08" data-k="t8">
     <div class="wrap">
-      <div class="label"><span data-i="t8">Visit</span><i></i></div>
+      <div class="label"><b>08</b><span data-i="t8">Visit</span><i></i></div>
       <div class="facts rv">
         <div class="fact"><span class="k" data-i="kToday">Today</span><span class="v"><span class="dot" id="statusDot"></span><span id="status">—</span></span></div>
         <div class="fact"><span class="k" data-i="kBook">Appointments</span><span class="v" data-i="vBook">Call or walk in</span></div>
@@ -276,7 +274,6 @@ footer .es em{font-style:normal;color:var(--red)}
 
 <footer>
   <div class="wrap">
-    <span class="es" data-i="footer">¡Hablamos <em>español!</em></span>
     Sexy Nails · <a href="tel:+17738842998">773-884-2998</a> · <span data-i="trust2">Licensed &amp; insured</span>
   </div>
 </footer>
@@ -301,7 +298,7 @@ var T = {
     c1h:"Sterilized tools", c1p:"Metal instruments go through an autoclave between clients.",
     c2h:"Fresh files &amp; buffers", c2p:"Single-use files and buffers for every service.",
     c3h:"Not happy? Tell us", c3p:"If something isn't right, let us know before you leave and we'll fix it.",
-    kToday:"Today", kBook:"Appointments", vBook:"Call or walk in", landmark:"Next to Subway and Rosati's", footer:"¡Hablamos <em>español!</em>",
+    kToday:"Today", kBook:"Appointments", vBook:"Call or walk in", landmark:"Next to Subway and Rosati's",
     open:"Open now · until ", closed:"Closed · opens ", tomorrow:"tomorrow ",
     days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"] },
   es:{ t1:"Bienvenida", t2:"La preparación", t3:"El color", t4:"El acabado", t5:"Detalles de spa", t6:"We speak English", t7:"Limpio y seguro", t8:"Visítanos",
@@ -317,7 +314,7 @@ var T = {
     c1h:"Herramientas esterilizadas", c1p:"Los instrumentos de metal pasan por autoclave entre cada cliente.",
     c2h:"Limas nuevas", c2p:"Limas y pulidores de un solo uso en cada servicio.",
     c3h:"¿No quedaste feliz? Dinos", c3p:"Si algo no está bien, avísanos antes de irte y lo arreglamos.",
-    kToday:"Hoy", kBook:"Citas", vBook:"Llama o ven sin cita", landmark:"Al lado de Subway y Rosati's", footer:"We speak <em>English!</em>",
+    kToday:"Hoy", kBook:"Citas", vBook:"Llama o ven sin cita", landmark:"Al lado de Subway y Rosati's",
     open:"Abierto · hasta las ", closed:"Cerrado · abre ", tomorrow:"mañana ",
     days:["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"] }
 };
@@ -376,7 +373,7 @@ function tick(){
     }
   });
   var t = T[lang], key = current.getAttribute("data-k");
-  nowText.innerHTML = current.getAttribute("data-n") + " / " + (t[key] || "");
+  nowText.innerHTML = current.getAttribute("data-n") + " · " + (t[key] || "");
 }
 function onScroll(){ if (!queued){ queued = true; requestAnimationFrame(tick); } }
 window.addEventListener("scroll", onScroll, { passive:true });
