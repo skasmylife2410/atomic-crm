@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Killer Design · Websites for Chicago small businesses</title>
+<meta name="description" content="Bilingual websites for local businesses on the South Side of Chicago. See your website before you pay. Plans from $29 a month.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFFFF; --wash:#F4F4F2; --ink:#111111; --muted:#5C5C5C; --line:#E3E3E0;
+  --mark:#C8102E; --ok:#1E7A3E;
+  --sans:"Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-weight:900;font-size:20px;letter-spacing:-.01em;text-decoration:none}
+.logo b{color:var(--mark)}
+.lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;font-size:14px;font-weight:700;padding:7px 13px}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+
+.hero{padding:56px 0 40px}
+.hero h1{font-weight:900;font-size:clamp(40px,10vw,84px);line-height:.98;letter-spacing:-.025em;max-width:13ch}
+.hero h1 em{font-style:normal;color:var(--mark)}
+.hero p{margin-top:18px;font-size:clamp(18px,4.4vw,22px);color:var(--muted);max-width:34ch}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:#fff;cursor:pointer}
+.btn.solid{background:var(--ink);color:#fff}
+.proof{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:28px;font-size:15px;font-weight:600}
+.proof span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mark);margin-right:8px;vertical-align:1px}
+
+section{padding:56px 0;border-top:1px solid var(--line)}
+.kicker{font-size:14px;font-weight:800;letter-spacing:.02em;color:var(--mark);margin-bottom:8px}
+h2{font-weight:900;font-size:clamp(30px,7vw,48px);line-height:1.04;letter-spacing:-.02em;margin-bottom:12px}
+.lead{color:var(--muted);max-width:52ch;margin-bottom:28px}
+
+/* Work */
+.work{display:grid;gap:18px}
+.card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.shot{background:var(--wash);display:flex;justify-content:center;padding:22px 0}
+.phone{width:216px;height:432px;border:8px solid var(--ink);border-radius:30px;overflow:hidden;background:#fff;position:relative}
+.phone iframe{width:390px;height:780px;border:0;transform:scale(.5128);transform-origin:0 0;pointer-events:none}
+.card .body{padding:16px 18px 18px;display:grid;gap:6px}
+.card h3{font-size:20px;font-weight:800}
+.card p{color:var(--muted);font-size:15px}
+.tag{font-size:13px;font-weight:700;color:var(--muted)}
+.card .btn{margin-top:8px;justify-self:start}
+
+/* Pricing */
+.toggle{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;margin-bottom:24px}
+.toggle button{all:unset;cursor:pointer;font-weight:800;font-size:15px;padding:10px 16px}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.plans{display:grid;gap:14px}
+.plan{border:1.5px solid var(--line);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:12px;background:#fff;position:relative}
+.plan.star{border-color:var(--ink);box-shadow:0 18px 40px -28px rgba(0,0,0,.45)}
+.plan .pop{position:absolute;top:-12px;left:20px;background:var(--mark);color:#fff;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px}
+.plan h3{font-size:22px;font-weight:900}
+.plan .tagline{color:var(--muted);font-size:15px;margin-top:-8px}
+.price{display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
+.price .big{font-size:44px;font-weight:900;letter-spacing:-.02em}
+.price .per{color:var(--muted);font-weight:600}
+.setup{font-size:15px;font-weight:600;min-height:1.5em}
+.plan ul{list-style:none;display:grid;gap:8px;font-size:15px}
+.plan li{display:grid;grid-template-columns:18px 1fr;gap:8px;align-items:start}
+.plan li svg{width:18px;height:18px;margin-top:3px}
+.plan .btn{width:100%;margin-top:auto}
+.terms{margin-top:22px;font-size:14px;color:var(--muted);max-width:70ch}
+.terms a{font-weight:700;color:var(--ink)}
+.addon{margin-top:14px;font-size:15px}
+
+/* How it works */
+.steps{display:grid;gap:12px;counter-reset:s}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:16px;background:var(--wash);border-radius:16px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;font-size:18px}
+.step h3{font-size:18px;font-weight:800}
+.step p{color:var(--muted);font-size:15px}
+
+/* FAQ */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:800;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-weight:900}
+details[open] summary::after{content:"–"}
+details p{margin-top:8px;color:var(--muted)}
+
+footer{background:var(--ink);color:#DDD;padding:36px 0;font-size:15px}
+footer .wrap{display:grid;gap:6px}
+footer strong{color:#fff;font-size:20px;font-weight:900}
+footer a{color:#fff}
+
+@media (min-width:760px){
+  .work{grid-template-columns:repeat(2,1fr)}
+  .plans{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .step{grid-template-columns:1fr}
+}
+@media (min-width:1040px){
+  .plans{grid-template-columns:repeat(4,1fr)}
+  .work{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Killer<b>Design</b></a>
+    <div class="lang" role="group" aria-label="Language / Idioma">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1 data-i="h1">Websites that bring customers <em>to your door.</em></h1>
+      <p data-i="heroP">Bilingual websites for local businesses on the South Side of Chicago. We build it first — you see it before you pay.</p>
+      <div class="ctas">
+        <a class="btn solid" href="#plans" data-i="ctaPlans">See plans</a>
+        <a class="btn" href="#work" data-i="ctaWork">See our work</a>
+      </div>
+      <div class="proof"><span data-i="p1">English &amp; Spanish</span><span data-i="p2">Your own domain</span><span data-i="p3">From $29/month</span></div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="kicker" data-i="workK">Our work</div>
+      <h2 data-i="workH">Made for businesses like yours</h2>
+      <p class="lead" data-i="workP">Tap a site to open it. Scroll it on your phone — that's how your customers will see yours.</p>
+      <div class="work">
+        <article class="card">
+          <div class="shot"><div class="phone"><iframe src="https://sexy-nails-v4.skasmylife2410.workers.dev/" title="Nail salon website preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></div>
+          <div class="body">
+            <span class="tag" data-i="tag1">Nail salon · Archer Ave · sample concept</span>
+            <h3>Sexy Nails</h3>
+            <p data-i="desc1">A manicure that paints itself as you scroll, a spa scene, and a big ¡Hablamos español!</p>
+            <a class="btn" href="https://sexy-nails-v4.skasmylife2410.workers.dev/" target="_blank" rel="noopener" data-i="open">Open the site</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="wrap">
+      <div class="kicker" data-i="plansK">Plans</div>
+      <h2 data-i="plansH">Pick your plan</h2>
+      <p class="lead" data-i="plansP">Every plan includes your own domain, hosting and security. Pay the setup once, or start with $0 down.</p>
+      <div class="toggle" role="group" aria-label="Payment option">
+        <button type="button" data-mode="setup" aria-pressed="true" data-i="tSetup">Pay setup</button>
+        <button type="button" data-mode="zero" aria-pressed="false" data-i="tZero">$0 down</button>
+      </div>
+      <div class="plans" id="plansGrid"></div>
+      <p class="addon" data-i="addon">Add-on: monthly social media graphics, $99/month.</p>
+      <p class="terms" data-i="terms">All plans are a 12-month agreement that renews automatically while your payments continue. Cancel any time with 30 days' notice; on $0-down plans, cancelling in the first 12 months means paying the rest of the setup fee. <a href="/agreement">Read the agreement</a>.</p>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="kicker" data-i="howK">How it works</div>
+      <h2 data-i="howH">Live in about a week</h2>
+      <div class="steps">
+        <div class="step"><div><h3 data-i="s1h">We build a free sample</h3><p data-i="s1p">From your sign, your photos and your reviews.</p></div></div>
+        <div class="step"><div><h3 data-i="s2h">You pick a plan</h3><p data-i="s2p">Pay securely with Stripe, right from your phone.</p></div></div>
+        <div class="step"><div><h3 data-i="s3h">We launch it</h3><p data-i="s3p">On your own domain, and we keep it up to date.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="kicker">FAQ</div>
+      <h2 data-i="faqH">Questions</h2>
+      <details><summary data-i="q1">Who owns the domain?</summary><p data-i="a1">You do. We register it in your business's name, and you can take it with you whenever you want.</p></details>
+      <details><summary data-i="q2">What if I want to cancel?</summary><p data-i="a2">Text or email us 30 days before. If you chose $0 down and cancel in the first year, you pay the part of the setup fee you haven't paid yet — never more than the setup fee.</p></details>
+      <details><summary data-i="q3">Do you speak Spanish?</summary><p data-i="a3">Sí. Every site we build is in English and Spanish, and we work with you in either language.</p></details>
+      <details><summary data-i="q4">How do changes work?</summary><p data-i="a4">Send us a text with what you want changed. Bare Bones includes 1 change a year, Esencial 1 a month, Negocio 2 a month, and Premium gets same-week changes.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Killer Design</strong>
+    <span data-i="foot">Websites for Chicago small businesses · A CoverSmart LLC company</span>
+    <span><a href="/agreement" data-i="footAgr">Service agreement</a></span>
+  </div>
+</footer>
+
+<script>
+var CHECK = '<svg viewBox="0 0 18 18" fill="none" stroke="#C8102E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>';
+var PLANS = [
+  { id:"bare", name:"Bare Bones", star:false,
+    setup:{ month:29, fee:0, link:"https://buy.stripe.com/3cIcMZdbLgVD0Q3ewx1Jm00" },
+    zero:{ month:29, fee:0, link:"https://buy.stripe.com/3cIcMZdbLgVD0Q3ewx1Jm00" },
+    en:{ tag:"Just be online.", items:["1-page website from our template","Your own domain, hosting and security","Tap-to-call, map and hours","1 change a year"] },
+    es:{ tag:"Solo estar en línea.", items:["Página de 1 sección con nuestra plantilla","Su propio dominio, hosting y seguridad","Llamar con un toque, mapa y horario","1 cambio al año"] } },
+  { id:"esencial", name:"Esencial", star:false,
+    setup:{ month:49, fee:499, link:"https://buy.stripe.com/6oU3cp8Vv6gZ42f2NP1Jm03" },
+    zero:{ month:95, fee:0, link:"https://buy.stripe.com/8x2cMZdbL20JgP1fAB1Jm02" },
+    en:{ tag:"Get found.", items:["Custom 1-page site in English & Spanish","Your own domain","Email forwarding (info@yourbusiness.com)","1 change a month"] },
+    es:{ tag:"Que lo encuentren.", items:["Página a su medida en inglés y español","Su propio dominio","Reenvío de correo (info@sunegocio.com)","1 cambio al mes"] } },
+  { id:"negocio", name:"Negocio", star:true,
+    setup:{ month:79, fee:999, link:"https://buy.stripe.com/9B68wJ3Bb6gZaqDagh1Jm01" },
+    zero:{ month:169, fee:0, link:"https://buy.stripe.com/3cI00d1t3cFnfKXdst1Jm05" },
+    en:{ tag:"Get chosen.", items:["Everything in Esencial, up to 5 sections","Scroll animations like our samples","10-second video at the top","1 email inbox","Google Business Profile + review QR card"] },
+    es:{ tag:"Que lo escojan.", items:["Todo lo de Esencial, hasta 5 secciones","Animaciones al deslizar como nuestras muestras","Video de 10 segundos al inicio","1 buzón de correo","Perfil de Google + tarjeta QR para reseñas"] } },
+  { id:"premium", name:"Premium", star:false,
+    setup:{ month:129, fee:1799, link:"https://buy.stripe.com/7sY28l1t3dJr8iv6011Jm04" },
+    zero:{ month:289, fee:0, link:"https://buy.stripe.com/aFa28l3Bb6gZ42fdst1Jm06" },
+    en:{ tag:"Get booked.", items:["Everything in Negocio","30-second promo video for site & social","Online booking or ordering","Up to 3 email inboxes + logo cleanup","Same-week changes"] },
+    es:{ tag:"Que le reserven.", items:["Todo lo de Negocio","Video promocional de 30 segundos","Reservas o pedidos en línea","Hasta 3 buzones de correo + logo limpio","Cambios en la misma semana"] } }
+];
+var T = {
+  en:{ h1:"Websites that bring customers <em>to your door.</em>", heroP:"Bilingual websites for local businesses on the South Side of Chicago. We build it first — you see it before you pay.",
+    ctaPlans:"See plans", ctaWork:"See our work", p1:"English &amp; Spanish", p2:"Your own domain", p3:"From $29/month",
+    workK:"Our work", workH:"Made for businesses like yours", workP:"Tap a site to open it. Scroll it on your phone — that's how your customers will see yours.",
+    tag1:"Nail salon · Archer Ave · sample concept", desc1:"A manicure that paints itself as you scroll, a spa scene, and a big ¡Hablamos español!", open:"Open the site",
+    plansK:"Plans", plansH:"Pick your plan", plansP:"Every plan includes your own domain, hosting and security. Pay the setup once, or start with $0 down.",
+    tSetup:"Pay setup", tZero:"$0 down", per:"/mo", setupFee:"+ ${fee} one-time setup", noSetup:"No setup fee", pop:"Most popular", choose:"Choose ",
+    addon:"Add-on: monthly social media graphics, $99/month.",
+    terms:"All plans are a 12-month agreement that renews automatically while your payments continue. Cancel any time with 30 days' notice; on $0-down plans, cancelling in the first 12 months means paying the rest of the setup fee. <a href=\"/agreement\">Read the agreement</a>.",
+    howK:"How it works", howH:"Live in about a week", s1h:"We build a free sample", s1p:"From your sign, your photos and your reviews.", s2h:"You pick a plan", s2p:"Pay securely with Stripe, right from your phone.", s3h:"We launch it", s3p:"On your own domain, and we keep it up to date.",
+    faqH:"Questions", q1:"Who owns the domain?", a1:"You do. We register it in your business's name, and you can take it with you whenever you want.",
+    q2:"What if I want to cancel?", a2:"Text or email us 30 days before. If you chose $0 down and cancel in the first year, you pay the part of the setup fee you haven't paid yet — never more than the setup fee.",
+    q3:"Do you speak Spanish?", a3:"Sí. Every site we build is in English and Spanish, and we work with you in either language.",
+    q4:"How do changes work?", a4:"Send us a text with what you want changed. Bare Bones includes 1 change a year, Esencial 1 a month, Negocio 2 a month, and Premium gets same-week changes.",
+    foot:"Websites for Chicago small businesses · A CoverSmart LLC company", footAgr:"Service agreement" },
+  es:{ h1:"Páginas web que traen clientes <em>a su puerta.</em>", heroP:"Páginas bilingües para negocios del South Side de Chicago. Primero la construimos — usted la ve antes de pagar.",
+    ctaPlans:"Ver planes", ctaWork:"Ver trabajos", p1:"Inglés y español", p2:"Su propio dominio", p3:"Desde $29/mes",
+    workK:"Trabajos", workH:"Hechas para negocios como el suyo", workP:"Toque una página para abrirla. Deslícela en su celular — así verán sus clientes la suya.",
+    tag1:"Salón de uñas · Archer Ave · muestra de concepto", desc1:"Una manicure que se pinta sola al deslizar, una escena de spa y un gran ¡Hablamos español!", open:"Abrir la página",
+    plansK:"Planes", plansH:"Escoja su plan", plansP:"Todos los planes incluyen su propio dominio, hosting y seguridad. Pague la instalación una vez, o empiece con $0 de entrada.",
+    tSetup:"Pagar instalación", tZero:"$0 de entrada", per:"/mes", setupFee:"+ ${fee} de instalación (una vez)", noSetup:"Sin costo de instalación", pop:"El más popular", choose:"Escoger ",
+    addon:"Extra: diseños mensuales para redes sociales, $99/mes.",
+    terms:"Todos los planes son un contrato de 12 meses que se renueva automáticamente mientras sus pagos continúen. Cancele cuando quiera con 30 días de aviso; en planes de $0 de entrada, cancelar en los primeros 12 meses significa pagar el resto de la instalación. <a href=\"/agreement\">Leer el contrato</a>.",
+    howK:"Cómo funciona", howH:"Lista en una semana, más o menos", s1h:"Hacemos una muestra gratis", s1p:"Con su letrero, sus fotos y sus reseñas.", s2h:"Usted escoge un plan", s2p:"Paga seguro con Stripe, desde su celular.", s3h:"La publicamos", s3p:"En su propio dominio, y la mantenemos al día.",
+    faqH:"Preguntas", q1:"¿De quién es el dominio?", a1:"Suyo. Lo registramos a nombre de su negocio y se lo puede llevar cuando quiera.",
+    q2:"¿Y si quiero cancelar?", a2:"Escríbanos 30 días antes. Si escogió $0 de entrada y cancela en el primer año, paga la parte de la instalación que falta — nunca más que la instalación.",
+    q3:"¿Hablan español?", a3:"Sí. Todas nuestras páginas son en inglés y español, y trabajamos con usted en cualquiera de los dos.",
+    q4:"¿Cómo funcionan los cambios?", a4:"Mándenos un texto con lo que quiere cambiar. Bare Bones incluye 1 cambio al año, Esencial 1 al mes, Negocio 2 al mes y Premium cambios en la misma semana.",
+    foot:"Páginas web para pequeños negocios de Chicago · Una empresa de CoverSmart LLC", footAgr:"Contrato de servicio" }
+};
+var lang = "en", mode = "setup";
+function renderPlans(){
+  var t = T[lang], html = "";
+  PLANS.forEach(function(p){
+    var o = p[mode], c = p[lang];
+    html += '<article class="plan' + (p.star ? " star" : "") + '">' + (p.star ? '<span class="pop">' + t.pop + '</span>' : "") +
+      '<h3>' + p.name + '</h3><div class="tagline">' + c.tag + '</div>' +
+      '<div class="price"><span class="big">$' + o.month + '</span><span class="per">' + t.per + '</span></div>' +
+      '<div class="setup">' + (o.fee ? t.setupFee.replace("{fee}", o.fee.toLocaleString("en-US")) : t.noSetup) + '</div>' +
+      '<ul>' + c.items.map(function(i){ return "<li>" + CHECK + "<span>" + i + "</span></li>"; }).join("") + '</ul>' +
+      '<a class="btn' + (p.star ? " solid" : "") + '" href="' + o.link + '" rel="noopener">' + t.choose + p.name + '</a></article>';
+  });
+  document.getElementById("plansGrid").innerHTML = html;
+}
+function render(){
+  var t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i]").forEach(function(e){ var k = e.getAttribute("data-i"); if (t[k] != null) e.innerHTML = t[k]; });
+  document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false"); });
+  document.querySelectorAll(".toggle button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-mode") === mode ? "true" : "false"); });
+  renderPlans();
+}
+document.querySelectorAll(".lang button").forEach(function(b){ b.addEventListener("click", function(){ lang = b.getAttribute("data-lang"); try{ localStorage.setItem("lang", lang); }catch(e){} render(); }); });
+document.querySelectorAll(".toggle button").forEach(function(b){ b.addEventListener("click", function(){ mode = b.getAttribute("data-mode"); render(); }); });
+try{ var s = localStorage.getItem("lang"); if (s === "en" || s === "es") lang = s; else if ((navigator.language || "").slice(0,2) === "es") lang = "es"; }catch(e){}
+render();
+</script>
+</body>
+</html>
