@@ -14,7 +14,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { Pencil } from "lucide-react";
+import { Paperclip, Pencil } from "lucide-react";
 import { Link, useSearchParams } from "react-router";
 
 import MobileHeader from "../layout/MobileHeader";
@@ -28,6 +28,7 @@ import { ContactStatusSelector } from "./ContactInputs";
 import { ContactPersonalInfo } from "./ContactPersonalInfo";
 import { ContactBackgroundInfo } from "./ContactBackgroundInfo";
 import { ContactTasksList } from "./ContactTasksList";
+import { ContactFilesTab } from "./files/ContactFiles";
 import type { Contact } from "../types";
 import { Avatar } from "./Avatar";
 import { ContactAside } from "./ContactAside";
@@ -71,7 +72,7 @@ const ContactShowErrorMobile = () => {
   );
 };
 
-const MOBILE_TABS = ["notes", "tasks", "details"];
+const MOBILE_TABS = ["notes", "files", "tasks", "details"];
 
 const ContactShowContentMobile = () => {
   const translate = useTranslate();
@@ -93,8 +94,7 @@ const ContactShowContentMobile = () => {
 
   return (
     <>
-      {/* We need to repeat the note creation sheet here to support the note 
-      create button that is rendered when there are no notes. */}
+      {/* Opened by the "Add a note" button above the notes. */}
       <NoteCreateSheet
         open={noteCreateOpen}
         onOpenChange={setNoteCreateOpen}
@@ -166,9 +166,12 @@ const ContactShowContentMobile = () => {
           onValueChange={(tab) => setSearchParams({ tab }, { replace: true })}
           className="w-full"
         >
-          <TabsList className="grid w-full grid-cols-3 h-10">
+          <TabsList className="grid w-full grid-cols-4 h-10">
             <TabsTrigger value="notes">
               {translate("resources.notes.name", { smart_count: 2 })}
+            </TabsTrigger>
+            <TabsTrigger value="files">
+              {translate("resources.contacts.files.title")}
             </TabsTrigger>
             <TabsTrigger value="tasks">
               {translate("crm.common.task_count", {
@@ -180,7 +183,17 @@ const ContactShowContentMobile = () => {
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="notes" className="mt-2">
+          <TabsContent value="notes" className="mt-3">
+            <button
+              type="button"
+              onClick={() => setNoteCreateOpen(true)}
+              className="mb-1 flex h-11 w-full items-center gap-3 rounded-lg border px-3 text-left text-muted-foreground"
+            >
+              <span className="flex-1">
+                {translate("resources.notes.inputs.add_note")}
+              </span>
+              <Paperclip className="size-4" aria-hidden="true" />
+            </button>
             <InfiniteListBase
               resource="contact_notes"
               filter={{ contact_id: record.id }}
@@ -189,17 +202,9 @@ const ContactShowContentMobile = () => {
               disableSyncWithLocation
               storeKey={false}
               empty={
-                <div className="flex flex-col items-center justify-center py-8 text-center">
-                  <p className="text-muted-foreground mb-4">
-                    {translate("resources.notes.empty")}
-                  </p>
-                  <Button
-                    variant="outline"
-                    onClick={() => setNoteCreateOpen(true)}
-                  >
-                    {translate("resources.notes.action.add")}
-                  </Button>
-                </div>
+                <p className="py-8 text-center text-sm text-muted-foreground">
+                  {translate("resources.notes.empty")}
+                </p>
               }
               loading={false}
               error={false}
@@ -211,6 +216,10 @@ const ContactShowContentMobile = () => {
             >
               <NotesIteratorMobile contactId={record.id} showStatus />
             </InfiniteListBase>
+          </TabsContent>
+
+          <TabsContent value="files" className="mt-3">
+            <ContactFilesTab contact={record} />
           </TabsContent>
 
           <TabsContent value="tasks" className="mt-4">

@@ -37,6 +37,20 @@ describe("NoteInputs", () => {
     await expect.element(screen.getByText("Attachments")).toBeVisible();
   });
 
+  it("attaches files straight from the note box and lists them", async () => {
+    // Arrange
+    const screen = await render(<Default />);
+
+    // Act
+    await screen
+      .getByLabelText("Attach files")
+      .upload(new File(["quote"], "quote.pdf", { type: "application/pdf" }));
+
+    // Assert
+    await expect.element(screen.getByText("quote.pdf")).toBeVisible();
+    await expect.element(screen.getByText("Attachments")).toBeVisible();
+  });
+
   it("renders the status selector when showStatus is true", async () => {
     const screen = await render(<NoteInputsStory showStatus />);
 

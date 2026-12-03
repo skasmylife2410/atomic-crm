@@ -63,6 +63,25 @@ export const englishCrmMessages = {
     },
     contacts: {
       name: "Contact |||| Contacts",
+      files: {
+        title: "Files",
+        add: "Add files",
+        uploading: "Uploading…",
+        empty: "No files yet",
+        added: "File added |||| %{smart_count} files added",
+        upload_error: "Could not upload the files. Try again.",
+        too_large: "%{name} is over %{max} MB. Pick a smaller file.",
+        error_loading: "Could not load the files",
+        remove: "Remove %{name}",
+        remove_title: "Remove this file?",
+        remove_content:
+          "%{name} will be deleted from %{contact}'s files and from the note it came with.",
+        remove_confirm: "Remove",
+        removed: "File removed",
+        remove_error: "Could not remove the file. Try again.",
+        show_all: "Show all %{count} files",
+        show_less: "Show fewer",
+      },
       forcedCaseName: "Contact",
       field_categories: {
         background_info: "Background info",
@@ -273,10 +292,11 @@ export const englishCrmMessages = {
       added: "Note added",
       inputs: {
         add_note: "Add a note",
-        options_hint: "(attach files, or change details)",
+        options_hint: "(change details)",
         show_options: "Show options",
       },
       actions: {
+        attach_files: "Attach files",
         attach_document: "Attach document",
       },
       validation: {

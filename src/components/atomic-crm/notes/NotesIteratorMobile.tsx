@@ -10,7 +10,7 @@ import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
-import { RotateCcw } from "lucide-react";
+import { Paperclip, RotateCcw } from "lucide-react";
 
 import { RelativeDate } from "../misc/RelativeDate";
 import { Status } from "../misc/Status";
@@ -142,6 +142,14 @@ export const NoteMobile = ({
           {note.text.replace(/\s+/g, " ").trim()}
         </p>
       )}
+      {note.attachments?.length ? (
+        <p className="flex items-center gap-1.5 pt-1.5 text-sm text-muted-foreground">
+          <Paperclip className="size-3.5 shrink-0" aria-hidden="true" />
+          <span className="truncate">
+            {note.attachments.map((attachment) => attachment.title).join(", ")}
+          </span>
+        </p>
+      ) : null}
     </Link>
   );
 };

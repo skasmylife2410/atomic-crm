@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { Paperclip } from "lucide-react";
+import { filesToAttachments } from "./attachmentFiles";
 import {
   required,
   useInput,
@@ -78,11 +79,7 @@ const AttachButton = () => {
     const fileList = e.target.files;
     if (!fileList || fileList.length === 0) return;
 
-    const newFiles = Array.from(fileList).map((file) => ({
-      rawFile: file,
-      src: URL.createObjectURL(file),
-      title: file.name,
-    }));
+    const newFiles = filesToAttachments(Array.from(fileList));
 
     const existing = getValues("attachments") || [];
     const currentFiles = Array.isArray(existing) ? existing : [existing];

@@ -6,6 +6,7 @@ import { SelectInput } from "@/components/admin/select-input";
 import { DateTimeInput } from "@/components/admin/date-time-input";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { Paperclip } from "lucide-react";
 import { useFormContext, useWatch } from "react-hook-form";
 
 import type { ContactNote, DealNote } from "../types";
@@ -17,6 +18,7 @@ import { foreignKeyMapping } from "./foreignKeyMapping";
 import { AutocompleteInput, ReferenceInput } from "@/components/admin";
 import { contactOptionText } from "../misc/ContactOption";
 import { validateNoteOrAttachmentRequired } from "./noteModel";
+import { filesToAttachments } from "./attachmentFiles";
 
 export const NoteInputs = ({
   defaultStatus,
@@ -132,7 +134,9 @@ export const NoteInputs = ({
       )}
 
       {!displayMore && (
-        <div className="flex justify-end items-center gap-2">
+        <div className="flex items-center gap-2">
+          <AttachFilesButton onAttached={() => setDisplayMore(true)} />
+          <span className="flex-1" />
           <Button
             variant="link"
             size="sm"
@@ -196,5 +200,51 @@ const optionRenderer = (choice: any) => {
     <div>
       <Status status={choice.value} /> {choice.name}
     </div>
+  );
+};
+
+/**
+ * Opens the file picker straight away and adds the files to the note, then
+ * shows the options, where the attached files are listed.
+ */
+const AttachFilesButton = ({ onAttached }: { onAttached: () => void }) => {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const translate = useTranslate();
+  const { getValues, setValue } = useFormContext();
+  return (
+    <>
+      <Button
+        type="button"
+        variant="ghost"
+        size="sm"
+        className="-ml-2 h-7 text-muted-foreground"
+        onClick={() => inputRef.current?.click()}
+      >
+        <Paperclip className="size-4" />
+        {translate("resources.notes.actions.attach_files")}
+      </Button>
+      <input
+        ref={inputRef}
+        type="file"
+        multiple
+        hidden
+        aria-label={translate("resources.notes.actions.attach_files")}
+        onChange={(event) => {
+          const picked = Array.from(event.target.files ?? []);
+          event.target.value = "";
+          if (picked.length === 0) return;
+          const existing = getValues("attachments");
+          setValue(
+            "attachments",
+            [
+              ...(Array.isArray(existing) ? existing : []),
+              ...filesToAttachments(picked),
+            ],
+            { shouldDirty: true },
+          );
+          onAttached();
+        }}
+      />
+    </>
   );
 };

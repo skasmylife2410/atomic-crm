@@ -66,6 +66,26 @@ export const frenchCrmMessages = {
     },
     contacts: {
       name: "Contact |||| Contacts",
+      files: {
+        title: "Fichiers",
+        add: "Ajouter des fichiers",
+        uploading: "Envoi…",
+        empty: "Aucun fichier pour l'instant",
+        added: "Fichier ajouté |||| %{smart_count} fichiers ajoutés",
+        upload_error: "Impossible d'envoyer les fichiers. Réessayez.",
+        too_large:
+          "%{name} dépasse %{max} Mo. Choisissez un fichier plus petit.",
+        error_loading: "Impossible de charger les fichiers",
+        remove: "Supprimer %{name}",
+        remove_title: "Supprimer ce fichier ?",
+        remove_content:
+          "%{name} sera supprimé des fichiers de %{contact} et de la note qui l'accompagne.",
+        remove_confirm: "Supprimer",
+        removed: "Fichier supprimé",
+        remove_error: "Impossible de supprimer le fichier. Réessayez.",
+        show_all: "Afficher les %{count} fichiers",
+        show_less: "Afficher moins",
+      },
       forcedCaseName: "Contact",
       field_categories: {
         background_info: "Informations complémentaires",
@@ -277,10 +297,11 @@ export const frenchCrmMessages = {
       added: "Note ajoutée",
       inputs: {
         add_note: "Ajouter une note",
-        options_hint: "(joindre des fichiers ou modifier les détails)",
+        options_hint: "(modifier les détails)",
         show_options: "Afficher les options",
       },
       actions: {
+        attach_files: "Joindre des fichiers",
         attach_document: "Joindre un document",
       },
       validation: {
