@@ -82,6 +82,14 @@
     onScroll();
   });
 
+  // The photos come from Google's image servers. If one can't load, hide the broken-image icon
+  // and leave the tinted frame showing instead.
+  [].forEach.call(document.querySelectorAll("img"), function (img) {
+    function hide() { img.style.visibility = "hidden"; }
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) hide();
+    else img.addEventListener("error", hide);
+  });
+
   /* ---------- 2. Ritual folder ---------- */
   var activeDesc = document.getElementById("active-ritual-desc");
   var folderTextLink = document.getElementById("ritual-text-link");
