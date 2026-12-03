@@ -59,7 +59,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 @keyframes cue{0%,100%{transform:translateY(0);opacity:1}60%{transform:translateY(8px);opacity:.2}}
 
 /* Pinned scroll scenes */
-.scene{position:relative;height:340vh}
+.scene{position:relative;height:var(--len,200vh)}
+#spa{--len:170vh}
 .stage{position:sticky;top:var(--hdr);height:calc(100vh - var(--hdr) - var(--bar));height:calc(100svh - var(--hdr) - var(--bar));overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
 
 /* Manicure scene */
@@ -146,7 +147,7 @@ footer .es em{font-style:normal;color:var(--red)}
 .bar .btn{width:100%}
 
 /* Reveal on scroll */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 .rack li.rv{transform:translateX(40px)}
 .rack li.rv.in{transform:none}
@@ -452,9 +453,9 @@ var sparks = el("g", {opacity:"0"}, hand);
 });
 var caps = document.querySelectorAll("#mani .cap span");
 var stepBars = document.querySelectorAll("#mani .steps b");
-var WIN = [[.22,.32],[.32,.42],[.42,.52],[.52,.62],[.68,.8]];
+var WIN = [[.14,.24],[.24,.34],[.34,.44],[.44,.54],[.58,.7]];
 function drawHand(p){
-  rise.setAttribute("transform", "translate(0 " + (420 * (1 - ease(seg(p, 0, .18)))) + ")");
+  rise.setAttribute("transform", "translate(0 " + (420 * (1 - ease(seg(p, 0, .12)))) + ")");
   var active = -1, by = 0, bx = 0;
   nails.forEach(function(n, i){
     var k = ease(seg(p, WIN[i][0], WIN[i][1]));
@@ -467,13 +468,13 @@ function drawHand(p){
     bristle.setAttribute("fill", active === 4 ? "#3F5FA8" : "#C8102E");
     brush.setAttribute("transform", "translate(" + bx + " " + by + ") rotate(32)");
   } else brush.setAttribute("opacity", "0");
-  var g = seg(p, .82, .95);
+  var g = seg(p, .72, .86);
   streak.setAttribute("opacity", g > 0 && g < 1 ? 1 : 0);
   streak.setAttribute("x", -200 + g * 1300);
-  sparks.setAttribute("opacity", seg(p, .88, .96));
-  var phase = p < .22 ? 0 : p < .66 ? 1 : p < .81 ? 2 : 3;
+  sparks.setAttribute("opacity", seg(p, .78, .88));
+  var phase = p < .14 ? 0 : p < .57 ? 1 : p < .71 ? 2 : 3;
   caps.forEach(function(c, i){ c.classList.toggle("on", i === phase); });
-  var bounds = [[0,.22],[.22,.66],[.66,.81],[.81,.96]];
+  var bounds = [[0,.14],[.14,.57],[.57,.71],[.71,.88]];
   stepBars.forEach(function(b, i){ b.style.transform = "scaleX(" + seg(p, bounds[i][0], bounds[i][1]) + ")"; });
 }
 
@@ -550,14 +551,14 @@ var spaWords = document.querySelectorAll("#spaWords span");
 var tWater = 0;
 function drawStones(p){
   stack.forEach(function(s){
-    var k = ease(seg(p, .06 + s.i * .13, .2 + s.i * .13));
+    var k = ease(seg(p, .02 + s.i * .12, .16 + s.i * .12));
     var dy = -460 * (1 - k), rot = (1 - k) * (s.i % 2 ? 14 : -14);
     s.g.setAttribute("transform", "translate(0 " + dy + ") rotate(" + rot + " 200 " + s.y + ")");
     s.g.setAttribute("opacity", k > 0 ? 1 : 0);
   });
-  petal.setAttribute("opacity", seg(p, .8, .9));
-  var w = Math.floor(seg(p, .15, .95) * 4.999);
-  spaWords.forEach(function(e, i){ e.classList.toggle("on", i < w || p >= .95); });
+  petal.setAttribute("opacity", seg(p, .68, .78));
+  var w = Math.floor(seg(p, .08, .8) * 4.999);
+  spaWords.forEach(function(e, i){ e.classList.toggle("on", i < w || p >= .8); });
 }
 function drawWater(){
   tWater += .02;
@@ -598,7 +599,8 @@ function steamLoop(){
 var mani = document.getElementById("mani"), spa = document.getElementById("spa"), habla = document.getElementById("habla");
 var marqs = document.querySelectorAll(".marq");
 var bar = document.querySelector(".progress i");
-function pinP(sec){ var r = sec.getBoundingClientRect(), tot = sec.offsetHeight - (window.innerHeight - 60); return clamp(-r.top / (tot > 1 ? tot : 1)); }
+/* 0 when the stage pins under the header, 1 when it unpins */
+function pinP(sec){ var st = sec.firstElementChild, r = sec.getBoundingClientRect(), tot = sec.offsetHeight - st.offsetHeight; return clamp(((parseFloat(getComputedStyle(st).top) || 0) - r.top) / (tot > 1 ? tot : 1)); }
 function passP(sec){ var r = sec.getBoundingClientRect(), vh = window.innerHeight; return clamp((vh - r.top) / (vh + r.height)); }
 var queued = false;
 function tick(){
@@ -619,7 +621,7 @@ window.addEventListener("resize", function(){ sizeCanvas(); onScroll(); });
 
 /* reveal + steam visibility */
 var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); }, {threshold:.15, rootMargin:"0px 0px -6% 0px"});
-document.querySelectorAll(".rv").forEach(function(e, i){ e.style.transitionDelay = ((i % 4) * 70) + "ms"; io.observe(e); });
+document.querySelectorAll(".rv").forEach(function(e, i){ e.style.transitionDelay = ((i % 4) * 50) + "ms"; io.observe(e); });
 var so = new IntersectionObserver(function(es){ es.forEach(function(e){ var was = steamOn; steamOn = e.isIntersecting; if (steamOn && !was){ sizeCanvas(); requestAnimationFrame(steamLoop); } }); });
 so.observe(document.querySelector(".spa"));
 
