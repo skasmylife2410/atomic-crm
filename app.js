@@ -204,7 +204,34 @@
   var saved = readConsent();
   if (saved) apply(saved);
   else if (navigator.globalPrivacyControl) writeConsent("essential");
-  else if (bar) bar.hidden = false;
+  var needsCookieChoice = !saved && !navigator.globalPrivacyControl;
+
+  /* ---------- 5. Text club welcome ----------
+     Shown once per visit (remembered only in this tab's session storage), before the page.
+     The cookie box waits until it is closed, so the two never stack. */
+  var offer = document.getElementById("offer");
+  var seen = false;
+  try { seen = sessionStorage.getItem("sn_offer_seen") === "1"; } catch (e) {}
+
+  function afterOffer() {
+    document.documentElement.style.overflow = "";
+    try { sessionStorage.setItem("sn_offer_seen", "1"); } catch (e) {}
+    if (needsCookieChoice && bar) { bar.hidden = false; needsCookieChoice = false; }
+  }
+  if (offer && typeof offer.showModal === "function" && !seen) {
+    [].forEach.call(offer.querySelectorAll("[data-offer-close]"), function (b) {
+      b.addEventListener("click", function () { offer.close(); });
+    });
+    var join = offer.querySelector("[data-offer-join]");
+    if (join) join.addEventListener("click", function () { setTimeout(function () { offer.close(); }, 0); });
+    offer.addEventListener("click", function (e) { if (e.target === offer) offer.close(); }); // tap outside the card
+    offer.addEventListener("close", afterOffer);
+    document.documentElement.style.overflow = "hidden";
+    offer.showModal();
+  } else if (needsCookieChoice && bar) {
+    bar.hidden = false;
+    needsCookieChoice = false;
+  }
 
   paint();
 })();
