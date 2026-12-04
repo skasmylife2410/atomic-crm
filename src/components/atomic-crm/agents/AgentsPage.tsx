@@ -64,7 +64,7 @@ export const AgentsPage = () => {
       </section>
 
       <section aria-labelledby="doing" className="flex flex-col gap-3">
-        <div className="flex items-baseline justify-between gap-3">
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
           <h2 id="doing" className="text-sm font-semibold">
             What they are doing
           </h2>
@@ -128,7 +128,7 @@ const WorkerLine = ({
   return (
     <Link
       to={isMobile ? "/settings" : "/settings/integrations"}
-      className="inline-flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground underline-offset-4 hover:underline"
+      className="inline-flex items-center gap-1.5 self-start text-xs text-muted-foreground underline-offset-4 hover:underline sm:shrink-0"
     >
       <StateDot state={health.isStale ? "idle" : "good"} />
       {words}

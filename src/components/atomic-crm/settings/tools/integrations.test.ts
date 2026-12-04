@@ -11,7 +11,7 @@ const facts: IntegrationFacts = {
     checked: 0,
     listed: 0,
     unchecked: 40,
-    lastCheckedAt: null,
+    lastCheckedAt: undefined,
   },
   dnc: { configured: false, scheduled: false, vendor: "x", pending: 40 },
   dncError: false,

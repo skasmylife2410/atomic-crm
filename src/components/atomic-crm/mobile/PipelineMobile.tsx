@@ -32,7 +32,10 @@ export const PipelineMobile = () => {
       Boolean(x.company),
     )
     .sort((a, b) => byPriorityThenName(a.company, b.company));
-  const stageCompanies = inStage.map((x) => x.company);
+  // A business with two deals in the stage is still one number and one address.
+  const stageCompanies = [
+    ...new Map(inStage.map((x) => [x.company.id, x.company])).values(),
+  ];
 
   return (
     <>

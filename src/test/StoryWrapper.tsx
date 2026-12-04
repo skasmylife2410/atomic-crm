@@ -47,12 +47,14 @@ const baseSale: Sale = {
 // that matter for each scenario.
 export const createCrmDb = (overrides: Partial<Db> = {}): Db =>
   ({
+    agent_requests: [],
     companies: [],
     configuration: [{ config: {}, id: 1 }],
     contact_notes: [],
     contacts: [],
     deal_notes: [],
     deals: [],
+    interactions: [],
     payments: [],
     sales: [baseSale],
     tags: [],

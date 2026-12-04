@@ -29,7 +29,8 @@ export const IntegrationsTool = () => {
     retry: false,
   });
 
-  if (companies.isPending || plans.isPending || requests.isPending) {
+  // Plans and payments are optional: a workspace without billing still has a list.
+  if (companies.isPending || requests.isPending) {
     return <Skeleton className="h-96 rounded-xl" />;
   }
 

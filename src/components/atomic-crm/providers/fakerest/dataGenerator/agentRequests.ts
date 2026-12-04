@@ -24,7 +24,7 @@ export const generateAgentRequests = (db: Db): AgentRequest[] => {
     {
       id: 2,
       created_at: hoursAgo(26),
-      agent: "demo",
+      agent: "builder",
       request: `Build a sample site for ${first?.name ?? "the first business"}.`,
       status: "done",
       result: "Sample is live and saved under Websites with a short link.",
