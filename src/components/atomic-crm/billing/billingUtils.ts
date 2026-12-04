@@ -1,6 +1,6 @@
 import type { Identifier } from "ra-core";
 
-import type { BillingPlan } from "./types";
+import type { BillingPlan, Payment } from "./types";
 
 export const formatCents = (cents: number, currency = "usd") =>
   (cents / 100).toLocaleString("en-US", {
@@ -26,4 +26,24 @@ export const paymentLinkFor = (
   const url = new URL(plan.payment_link_url);
   url.searchParams.set("client_reference_id", `deal-${dealId}`);
   return url.toString();
+};
+
+// Subscription checkouts are stored with a $0 amount (the money arrives on the invoice), so they are left out.
+export const PAYMENT_QUERY = {
+  pagination: { page: 1, perPage: 200 },
+  sort: { field: "paid_at", order: "DESC" as const },
+  filter: { "amount_cents@gt": 0 },
+};
+
+/** Cents received this calendar month and in total; failed and refunded payments do not count. */
+export const paidTotals = (payments: Payment[], now: Date = new Date()) => {
+  const paid = payments.filter((p) => p.status === "paid");
+  const isThisMonth = (p: Payment) => {
+    const d = new Date(p.paid_at ?? p.created_at);
+    return (
+      d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth()
+    );
+  };
+  const sum = (list: Payment[]) => list.reduce((t, p) => t + p.amount_cents, 0);
+  return { thisMonth: sum(paid.filter(isThisMonth)), allTime: sum(paid) };
 };

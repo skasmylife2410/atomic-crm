@@ -65,6 +65,9 @@ export const DataHealthTool = ({ isMobile }: { isMobile: boolean }) => {
   const contactsById = new Map(
     records.contacts.map((contact) => [contact.id, contact]),
   );
+  const companiesById = new Map(
+    records.companies.map((company) => [company.id, company]),
+  );
 
   const checks: Check[] = [
     {
@@ -102,7 +105,11 @@ export const DataHealthTool = ({ isMobile }: { isMobile: boolean }) => {
       title: "Overdue tasks",
       why: "Open tasks whose due date has passed.",
       findings: overdueTasks(records.tasks, now).map((task) => {
-        const contact = contactsById.get(task.contact_id);
+        // A task is about a contact, a business, or both: link the contact first.
+        const contact =
+          task.contact_id != null ? contactsById.get(task.contact_id) : null;
+        const company =
+          task.company_id != null ? companiesById.get(task.company_id) : null;
         return {
           key: task.id,
           label: contact
@@ -111,7 +118,9 @@ export const DataHealthTool = ({ isMobile }: { isMobile: boolean }) => {
                 contact.id,
                 `${task.text} · ${contactName(contact)}`,
               )
-            : task.text,
+            : company
+              ? show("companies", company.id, `${task.text} · ${company.name}`)
+              : task.text,
           detail: `Due ${formatDate(task.due_date)}`,
         };
       }),

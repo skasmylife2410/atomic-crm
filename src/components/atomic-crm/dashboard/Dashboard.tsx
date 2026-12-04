@@ -1,67 +1,27 @@
-import { useGetList } from "ra-core";
-
-import { config } from "../root/config";
-import type { Contact, ContactNote } from "../types";
 import { DashboardActivityLog } from "./DashboardActivityLog";
-import { DashboardStepper } from "./DashboardStepper";
-import { DealsChart } from "./DealsChart";
-import { HotContacts } from "./HotContacts";
-import { TasksList } from "./TasksList";
-import { Welcome } from "./Welcome";
+import { todayLabel } from "./dashboardData";
+import { DashboardStats } from "./DashboardStats";
+import { FollowUpsPanel } from "./FollowUpsPanel";
+import { PipelineSummary } from "./PipelineSummary";
+import { SmartLists } from "./SmartLists";
 
-export const Dashboard = () => {
-  const {
-    data: dataContact,
-    total: totalContact,
-    isPending: isPendingContact,
-  } = useGetList<Contact>("contacts", {
-    pagination: { page: 1, perPage: 1 },
-  });
-
-  const { total: totalContactNotes, isPending: isPendingContactNotes } =
-    useGetList<ContactNote>("contact_notes", {
-      pagination: { page: 1, perPage: 1 },
-    });
-
-  const { total: totalDeal, isPending: isPendingDeal } = useGetList<Contact>(
-    "deals",
-    {
-      pagination: { page: 1, perPage: 1 },
-    },
-  );
-
-  const isPending = isPendingContact || isPendingContactNotes || isPendingDeal;
-
-  if (isPending) {
-    return null;
-  }
-
-  if (!totalContact) {
-    return <DashboardStepper step={1} />;
-  }
-
-  if (!totalContactNotes) {
-    return <DashboardStepper step={2} contactId={dataContact?.[0]?.id} />;
-  }
-
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-12 gap-6 mt-1">
-      <div className="md:col-span-3">
-        <div className="flex flex-col gap-4">
-          {config.isDemo ? <Welcome /> : null}
-          <HotContacts />
-        </div>
+/** Home screen: what is due, who to work next, where deals stand, what happened. */
+export const Dashboard = () => (
+  <div className="mt-4 mb-12 flex flex-col gap-6">
+    <div className="flex flex-col gap-0.5">
+      <h1 className="text-2xl font-semibold tracking-tight">Today</h1>
+      <p className="text-sm text-muted-foreground">{todayLabel()}</p>
+    </div>
+    <DashboardStats />
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
+        <FollowUpsPanel />
+        <SmartLists />
       </div>
-      <div className="md:col-span-6">
-        <div className="flex flex-col gap-6">
-          {totalDeal ? <DealsChart /> : null}
-          <DashboardActivityLog />
-        </div>
-      </div>
-
-      <div className="md:col-span-3">
-        <TasksList />
+      <div className="flex min-w-0 flex-col gap-6 lg:col-span-5">
+        <PipelineSummary />
+        <DashboardActivityLog />
       </div>
     </div>
-  );
-};
+  </div>
+);

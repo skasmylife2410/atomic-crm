@@ -3,40 +3,25 @@ import { Card, CardContent } from "@/components/ui/card";
 
 import { MobileContent } from "../layout/MobileContent";
 import MobileHeader from "../layout/MobileHeader";
-import { formatCents } from "./billingUtils";
+import { formatCents, PAYMENT_QUERY, paidTotals } from "./billingUtils";
 import { PaymentRows } from "./PaymentRows";
 import { PlanCards } from "./PlanCards";
 import type { Payment } from "./types";
 
-// Subscription checkouts are stored with a $0 amount (the money arrives on the invoice), so they are left out.
-const PAYMENT_QUERY = {
-  pagination: { page: 1, perPage: 200 },
-  sort: { field: "paid_at", order: "DESC" as const },
-  filter: { "amount_cents@gt": 0 },
-};
-
 const Totals = ({ payments }: { payments: Payment[] }) => {
-  const paid = payments.filter((p) => p.status === "paid");
-  const now = new Date();
-  const thisMonth = paid.filter((p) => {
-    const d = new Date(p.paid_at ?? p.created_at);
-    return (
-      d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth()
-    );
-  });
-  const sum = (list: Payment[]) => list.reduce((t, p) => t + p.amount_cents, 0);
+  const { thisMonth, allTime } = paidTotals(payments);
   return (
     <div className="grid grid-cols-2 gap-3">
       <div className="rounded-lg border border-border p-3">
         <div className="text-xs text-muted-foreground">This month</div>
         <div className="text-2xl font-semibold tabular-nums">
-          {formatCents(sum(thisMonth))}
+          {formatCents(thisMonth)}
         </div>
       </div>
       <div className="rounded-lg border border-border p-3">
         <div className="text-xs text-muted-foreground">All time</div>
         <div className="text-2xl font-semibold tabular-nums">
-          {formatCents(sum(paid))}
+          {formatCents(allTime)}
         </div>
       </div>
     </div>

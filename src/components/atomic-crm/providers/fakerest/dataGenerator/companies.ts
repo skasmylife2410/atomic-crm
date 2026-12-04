@@ -8,9 +8,9 @@ import {
   random,
 } from "faker/locale/en_US";
 
-import { randomDate } from "./utils";
+import { randomDate, weightedArrayElement } from "./utils";
 import { defaultCompanySectors } from "../../../root/defaultConfiguration";
-import type { Company, RAFile } from "../../../types";
+import type { Company, LeadStatus, RAFile } from "../../../types";
 import type { Db } from "./types";
 
 const sizes = [1, 10, 50, 250, 500];
@@ -20,6 +20,11 @@ const regex = /\W+/;
 export const generateCompanies = (db: Db, size = 55): Required<Company>[] => {
   return Array.from(Array(size).keys()).map((id) => {
     const name = company.companyName();
+    // About half the businesses have been visited and rated.
+    const leadStatus = weightedArrayElement(
+      [null, "yellow", "warm", "green"],
+      [10, 4, 4, 2],
+    ) as LeadStatus | null;
     return {
       id,
       name: name,
@@ -40,8 +45,12 @@ export const generateCompanies = (db: Db, size = 55): Required<Company>[] => {
       state_abbr: address.stateAbbr(),
       nb_contacts: 0,
       nb_deals: 0,
-      lead_status: null,
-      lead_status_at: null,
+      lead_status: leadStatus,
+      lead_status_at: leadStatus
+        ? randomDate(
+            new Date(Date.now() - 30 * 24 * 60 * 60 * 1000),
+          ).toISOString()
+        : null,
       // at least 1/3rd of companies for Jane Doe
       sales_id: datatype.number(2) === 0 ? 0 : random.arrayElement(db.sales).id,
       created_at: randomDate().toISOString(),
