@@ -7,6 +7,8 @@ import { SortButton } from "@/components/admin/sort-button";
 
 import { DataImportButton } from "../dataImport/DataImportButton";
 import { TopToolbar } from "../layout/TopToolbar";
+import { AddToPipelineButton } from "./AddToPipelineButton";
+import { EmailListButton } from "./EmailListButton";
 import { CompanyEmpty } from "./CompanyEmpty";
 import { CompanyListFilter } from "./CompanyListFilter";
 import { ImageList } from "./GridList";
@@ -49,6 +51,8 @@ const CompanyListActions = () => {
   return (
     <TopToolbar>
       <SortButton fields={["name", "created_at", "nb_contacts"]} />
+      <AddToPipelineButton />
+      <EmailListButton />
       <DataImportButton resource="companies" />
       <ExportButton />
       <CreateButton

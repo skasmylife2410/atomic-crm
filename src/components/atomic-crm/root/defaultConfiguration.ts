@@ -12,6 +12,8 @@ export const defaultCurrency = "USD";
 
 export const defaultTitle = "Atomic CRM";
 
+export const defaultHomeZipcode = "60638";
+
 export const defaultCompanySectors = [
   { value: "communication-services", label: "Communication Services" },
   { value: "consumer-discretionary", label: "Consumer Discretionary" },
@@ -77,4 +79,5 @@ export const defaultConfiguration: ConfigurationContextValue = {
   title: defaultTitle,
   darkModeLogo: defaultDarkModeLogo,
   lightModeLogo: defaultLightModeLogo,
+  homeZipcode: defaultHomeZipcode,
 };

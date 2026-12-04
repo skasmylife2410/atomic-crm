@@ -90,6 +90,7 @@ const CompanyContactInputs = () => {
         validate={isLinkedinUrl}
       />
       <TextInput source="phone_number" helperText={false} />
+      <TextInput source="email" type="email" helperText={false} />
     </div>
   );
 };

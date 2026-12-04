@@ -3,6 +3,10 @@ import { useNotify, useUpdate } from "ra-core";
 import type { Website, WebsiteStatus } from "../types";
 import { websiteStatusLabel } from "./websiteStatuses";
 
+/** The link to hand out: the short one when the site has it. */
+export const shareableLink = (website: Pick<Website, "url" | "short_url">) =>
+  website.short_url || website.url;
+
 const canShare = () =>
   typeof navigator !== "undefined" && typeof navigator.share === "function";
 
@@ -13,7 +17,7 @@ export const useWebsiteActions = () => {
 
   const copyLink = async (website: Website) => {
     try {
-      await navigator.clipboard.writeText(website.url);
+      await navigator.clipboard.writeText(shareableLink(website));
       notify("Link copied", { type: "success" });
     } catch {
       notify("Could not copy the link. Press and hold it to copy instead.", {
@@ -24,7 +28,10 @@ export const useWebsiteActions = () => {
 
   const shareLink = async (website: Website) => {
     try {
-      await navigator.share({ title: website.name, url: website.url });
+      await navigator.share({
+        title: website.name,
+        url: shareableLink(website),
+      });
     } catch (error) {
       // Closing the share sheet is not an error worth reporting.
       if (error instanceof DOMException && error.name === "AbortError") return;

@@ -26,6 +26,7 @@ import {
 import { WebsiteShowcase } from "./WebsiteShowcase";
 import { WebsiteEditSheet } from "./WebsiteSheets";
 import { WebsiteToolbar } from "./WebsiteToolbar";
+import { useShortLinks } from "./useShortLinks";
 
 const GRID =
   "grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
@@ -55,6 +56,7 @@ export const WebsitePortfolio = ({
   header: (tools: PortfolioHeaderTools) => ReactNode;
 }) => {
   const { data, isPending, error } = useListContext<Website>();
+  useShortLinks(data);
   const websites = useMemo(() => data ?? [], [data]);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useStore<WebsiteStatusFilter>(

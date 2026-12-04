@@ -28,6 +28,7 @@ export function useCompanyImport(): ProcessImportBatch {
               linkedin_url: toText(row.linkedin_url),
               website: toText(row.website),
               phone_number: toText(row.phone_number),
+              email: toText(row.email),
               address: toText(row.address),
               zipcode: toText(row.zipcode),
               city: toText(row.city),

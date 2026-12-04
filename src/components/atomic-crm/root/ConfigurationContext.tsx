@@ -17,6 +17,8 @@ export interface ConfigurationContextValue {
   title: string;
   darkModeLogo: string;
   lightModeLogo: string;
+  /** ZIP code of home base; "within N miles" filters measure from here. */
+  homeZipcode: string;
 }
 
 export const useConfigurationContext = () => {

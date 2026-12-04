@@ -23,6 +23,7 @@ import type {
   Task,
 } from "../../types";
 import type { ConfigurationContextValue } from "../../root/ConfigurationContext";
+import { websiteShortLinkCallbacks } from "../commons/websiteShortLinks";
 import { getActivityLog } from "../commons/activity";
 import { getCompanyAvatar } from "../commons/getCompanyAvatar";
 import { getContactAvatar } from "../commons/getContactAvatar";
@@ -331,6 +332,16 @@ export const createDataProvider = ({
         maxResults,
       );
     },
+    /** The demo has no shortener: a stable made-up short link stands in. */
+    shortenUrl: async (url: string, alias?: string): Promise<string> => {
+      const code = Math.abs(
+        [...url].reduce(
+          (hash, char) => (hash * 31 + char.charCodeAt(0)) | 0,
+          7,
+        ),
+      ).toString(36);
+      return `https://tinyurl.com/${alias ?? `kd-${code}`}`;
+    },
     mergeContacts: async (sourceId: Identifier, targetId: Identifier) => {
       return mergeContacts(sourceId, targetId, baseDataProvider);
     },
@@ -358,6 +369,7 @@ export const createDataProvider = ({
   const dataProvider = withLifecycleCallbacks(
     withSupabaseFilterAdapter(dataProviderWithCustomMethod),
     [
+      websiteShortLinkCallbacks,
       {
         resource: "configuration",
         beforeUpdate: async (params) => {

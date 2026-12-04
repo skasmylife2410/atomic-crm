@@ -20,6 +20,7 @@ create table public.companies (
     linkedin_url text,
     website extensions.citext,
     phone_number text,
+    email text,
     address text,
     zipcode text,
     city text,
@@ -155,9 +156,11 @@ create table public.websites (
     description text,
     sales_id bigint,
     status text not null default 'preview',
+    short_url text,
     constraint websites_kind_check check (kind in ('sample', 'client', 'own')),
     constraint websites_status_check check (status in ('live', 'preview', 'draft', 'archived')),
-    constraint websites_url_check check (url ~* '^https?://')
+    constraint websites_url_check check (url ~* '^https?://'),
+    constraint websites_short_url_check check (short_url is null or short_url ~* '^https?://')
 );
 
 --

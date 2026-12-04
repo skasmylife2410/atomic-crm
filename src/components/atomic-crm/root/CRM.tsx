@@ -51,6 +51,7 @@ import {
   defaultDealCategories,
   defaultDealPipelineStatuses,
   defaultDealStages,
+  defaultHomeZipcode,
   defaultLightModeLogo,
   defaultNoteStatuses,
   defaultTaskTypes,
@@ -134,6 +135,7 @@ export const CRM = ({
   noteStatuses = defaultNoteStatuses,
   taskTypes = defaultTaskTypes,
   title = defaultTitle,
+  homeZipcode = defaultHomeZipcode,
   dataProvider = defaultDataProviderBuilder(),
   authProvider = defaultAuthProviderBuilder(),
   i18nProvider = defaulti18nProvider,
@@ -170,6 +172,7 @@ export const CRM = ({
         title,
         darkModeLogo,
         lightModeLogo,
+        homeZipcode,
       } satisfies ConfigurationContextValue);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -81,6 +81,7 @@ select
     c.linkedin_url,
     c.website,
     c.phone_number,
+    c.email,
     c.address,
     c.zipcode,
     c.city,

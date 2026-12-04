@@ -132,7 +132,10 @@ const appendedIndexes = async (
 };
 
 /** Highest index currently used in a stage, or -1 when it holds no deal. */
-const lastIndexOf = async (stage: string, dataProvider: DataProvider) => {
+export const lastIndexOf = async (
+  stage: string,
+  dataProvider: DataProvider,
+) => {
   const { data } = await dataProvider.getList("deals", {
     filter: { stage },
     pagination: { page: 1, perPage: 1 },

@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import type { Website } from "../types";
 import { WebsiteActionsMenu } from "./WebsiteActionsMenu";
 import { websiteKindLabel } from "./websiteKinds";
+import { shareableLink } from "./useWebsiteActions";
 import { websiteHost } from "./websitePortfolio";
 import { websiteStatus } from "./websiteStatuses";
 import { WebsitePreview } from "./WebsitePreview";
@@ -83,12 +84,14 @@ export const WebsiteCard = ({
           ) : null}
         </div>
         <a
-          href={website.url}
+          href={shareableLink(website)}
           target="_blank"
           rel="noopener noreferrer"
           className="truncate text-xs text-muted-foreground underline-offset-2 hover:underline"
         >
-          {websiteHost(website.url)}
+          {website.short_url
+            ? website.short_url.replace(/^https?:\/\//, "")
+            : websiteHost(website.url)}
         </a>
         {website.description ? (
           <p

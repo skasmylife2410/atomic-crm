@@ -62,6 +62,8 @@ export type Company = {
   linkedin_url: string;
   website: string;
   phone_number: string;
+  /** A general address for the business, e.g. info@...; contacts carry their own. */
+  email?: string | null;
   address: string;
   zipcode: string;
   city: string;
@@ -91,6 +93,8 @@ export type Website = {
   url: string;
   kind: WebsiteKind;
   status: WebsiteStatus;
+  /** Short link to the site, easier to show or text from a phone. */
+  short_url?: string | null;
   company_id?: Identifier | null;
   description?: string | null;
   sales_id?: Identifier;

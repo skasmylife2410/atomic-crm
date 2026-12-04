@@ -1,15 +1,25 @@
-import { ChevronRight, Phone, Search } from "lucide-react";
+import { ChevronRight, Phone, Search, SlidersHorizontal } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
+import { Confirm } from "@/components/admin/confirm";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import { MobileContent } from "../layout/MobileContent";
 import MobileHeader from "../layout/MobileHeader";
+import { EmailBusinessesDialog } from "../companies/EmailBusinessesDialog";
+import { ProspectFilters } from "../companies/ProspectFilters";
+import {
+  matchesProspectFilter,
+  type ProspectFilter,
+} from "../companies/prospectFilters";
+import { useAddToPipeline } from "../deals/useAddToPipeline";
 import { LEAD_STATUSES, byLeadStatus } from "../leads/leadStatus";
 import { LeadDot } from "../leads/LeadStatusPicker";
 import type { Company, LeadStatus } from "../types";
 import { PriorityMark } from "./PriorityMark";
 import { priorityOf, summaryOf } from "./priority";
+import { useConfigurationContext } from "../root/ConfigurationContext";
 import { useStageLabel } from "./StageLabel";
 import { useProspects } from "./useProspects";
 
@@ -26,17 +36,27 @@ const matches = (c: Company, f: Filter): boolean =>
 export const ProspectListMobile = () => {
   const { companies, dealByCompany, isPending } = useProspects();
   const stageLabel = useStageLabel();
+  const { homeZipcode } = useConfigurationContext();
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
+  const [more, setMore] = useState<ProspectFilter>({});
+  const [showMore, setShowMore] = useState(false);
+  const moreCount = Object.values(more).filter((v) => v !== undefined).length;
+  const { addToPipeline, isPending: isAdding, firstStage } = useAddToPipeline();
+  const [confirmAdd, setConfirmAdd] = useState(false);
+  const [emailing, setEmailing] = useState(false);
 
+  const inRange = companies.filter((c) =>
+    matchesProspectFilter(c, more, homeZipcode),
+  );
   const counts = Object.fromEntries(
     FILTERS.map((f) => [
       f.value,
-      companies.filter((c) => matches(c, f.value)).length,
+      inRange.filter((c) => matches(c, f.value)).length,
     ]),
   );
   const q = query.trim().toLowerCase();
-  const visible = companies.filter(
+  const visible = inRange.filter(
     (c) =>
       matches(c, filter) &&
       (!q ||
@@ -46,6 +66,7 @@ export const ProspectListMobile = () => {
   );
   // Stable sort keeps the research priority order inside each lead status.
   visible.sort(byLeadStatus);
+  const newcomers = visible.filter((c) => !dealByCompany.has(c.id));
 
   return (
     <>
@@ -65,6 +86,21 @@ export const ProspectListMobile = () => {
           />
         </label>
         <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1">
+          <button
+            type="button"
+            onClick={() => setShowMore((value) => !value)}
+            aria-expanded={showMore}
+            aria-label="More filters"
+            className={cn(
+              "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium",
+              moreCount > 0 ? "border-foreground" : "border-border",
+            )}
+          >
+            <SlidersHorizontal className="size-4" aria-hidden="true" />
+            {moreCount > 0 ? (
+              <span className="tabular-nums">{moreCount}</span>
+            ) : null}
+          </button>
           {FILTERS.map((f) => (
             <button
               key={f.value}
@@ -83,6 +119,49 @@ export const ProspectListMobile = () => {
             </button>
           ))}
         </div>
+        {showMore ? (
+          <div className="mb-3">
+            <ProspectFilters filter={more} onChange={setMore} />
+          </div>
+        ) : null}
+        {visible.length > 0 ? (
+          <div className="mb-3 grid grid-cols-2 gap-2">
+            <Button
+              variant="outline"
+              className="h-11"
+              disabled={newcomers.length === 0}
+              onClick={() => setConfirmAdd(true)}
+            >
+              {newcomers.length > 0
+                ? `Add ${newcomers.length} to pipeline`
+                : "All in pipeline"}
+            </Button>
+            <Button
+              variant="outline"
+              className="h-11"
+              onClick={() => setEmailing(true)}
+            >
+              Email {visible.length}
+            </Button>
+          </div>
+        ) : null}
+        <EmailBusinessesDialog
+          companies={visible}
+          open={emailing}
+          onClose={() => setEmailing(false)}
+        />
+        <Confirm
+          isOpen={confirmAdd}
+          loading={isAdding}
+          title={`Add ${newcomers.length} to the pipeline?`}
+          content={`Each business in this list that is not in the pipeline yet gets a card in "${firstStage}".`}
+          confirm="Add to pipeline"
+          onConfirm={async () => {
+            await addToPipeline(newcomers);
+            setConfirmAdd(false);
+          }}
+          onClose={() => setConfirmAdd(false)}
+        />
         {isPending ? null : visible.length === 0 ? (
           <p className="py-10 text-center text-sm text-muted-foreground">
             No prospects match.

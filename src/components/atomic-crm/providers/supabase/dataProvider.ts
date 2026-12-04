@@ -19,6 +19,7 @@ import type {
   SignUpData,
 } from "../../types";
 import type { ConfigurationContextValue } from "../../root/ConfigurationContext";
+import { websiteShortLinkCallbacks } from "../commons/websiteShortLinks";
 import { ATTACHMENTS_BUCKET } from "../commons/attachments";
 import { config } from "../../root/config";
 import { getIsInitialized } from "./authProvider";
@@ -117,6 +118,17 @@ const getDataProviderWithCustomMethods = () => {
         email,
         password,
       };
+    },
+    /** Short link for a website, from the shorten_url edge function. */
+    async shortenUrl(url: string, alias?: string): Promise<string> {
+      const { data, error } = await getSupabaseClient().functions.invoke<{
+        short_url: string;
+      }>("shorten_url", { method: "POST", body: { url, alias } });
+      if (!data?.short_url || error) {
+        console.error("shortenUrl.error", error);
+        throw new Error("Could not shorten the link");
+      }
+      return data.short_url;
     },
     async salesCreate(body: SalesFormData) {
       const { data, error } = await getSupabaseClient().functions.invoke<{
@@ -353,6 +365,7 @@ const processConfigLogo = async (logo: any): Promise<string> => {
 };
 
 const lifeCycleCallbacks: ResourceCallbacks[] = [
+  websiteShortLinkCallbacks as ResourceCallbacks,
   {
     resource: "configuration",
     beforeUpdate: async (params) => {
@@ -418,6 +431,7 @@ const lifeCycleCallbacks: ResourceCallbacks[] = [
       return applyFullTextSearch([
         "name",
         "phone_number",
+        "email",
         "website",
         "zipcode",
         "city",

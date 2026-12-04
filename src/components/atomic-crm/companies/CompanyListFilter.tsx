@@ -1,17 +1,19 @@
-import { Building, Truck, Users } from "lucide-react";
+import { Building, CalendarPlus, MapPin, Truck, Users } from "lucide-react";
 import { FilterLiveForm, useGetIdentity, useTranslate } from "ra-core";
 import { ToggleFilterButton } from "@/components/admin/toggle-filter-button";
 import { SearchInput } from "@/components/admin/search-input";
 
 import { FilterCategory } from "../filters/FilterCategory";
+import { DISTANCE_PRESETS, zipsWithinFilter } from "../geo/distance";
 import { useConfigurationContext } from "../root/ConfigurationContext";
 import { AccountManagerFilter } from "../sales/AccountManagerInput";
 import { getTranslatedCompanySizeLabel } from "./getTranslatedCompanySizeLabel";
+import { ADDED_PRESETS, addedSince } from "./prospectFilters";
 import { sizes } from "./sizes";
 
 export const CompanyListFilter = () => {
   const { identity } = useGetIdentity();
-  const { companySectors } = useConfigurationContext();
+  const { companySectors, homeZipcode } = useConfigurationContext();
   const translate = useTranslate();
   const translatedSizes = sizes.map((size) => ({
     ...size,
@@ -24,15 +26,15 @@ export const CompanyListFilter = () => {
       </FilterLiveForm>
 
       <FilterCategory
-        icon={<Building className="h-4 w-4" />}
-        label="resources.companies.fields.size"
+        icon={<MapPin className="h-4 w-4" />}
+        label={`Distance from ${homeZipcode}`}
       >
-        {translatedSizes.map((size) => (
+        {DISTANCE_PRESETS.map((miles) => (
           <ToggleFilterButton
             className="w-full justify-between"
-            label={size.name}
-            key={size.name}
-            value={{ size: size.id }}
+            label={`Within ${miles} mi`}
+            key={miles}
+            value={{ "zipcode@in": zipsWithinFilter(miles, homeZipcode) }}
           />
         ))}
       </FilterCategory>
@@ -47,6 +49,31 @@ export const CompanyListFilter = () => {
             label={sector.label}
             key={sector.value}
             value={{ sector: sector.value }}
+          />
+        ))}
+      </FilterCategory>
+
+      <FilterCategory icon={<CalendarPlus className="h-4 w-4" />} label="Added">
+        {ADDED_PRESETS.map((preset) => (
+          <ToggleFilterButton
+            className="w-full justify-between"
+            label={preset.label}
+            key={preset.days}
+            value={{ "created_at@gte": addedSince(preset.days) }}
+          />
+        ))}
+      </FilterCategory>
+
+      <FilterCategory
+        icon={<Building className="h-4 w-4" />}
+        label="resources.companies.fields.size"
+      >
+        {translatedSizes.map((size) => (
+          <ToggleFilterButton
+            className="w-full justify-between"
+            label={size.name}
+            key={size.name}
+            value={{ size: size.id }}
           />
         ))}
       </FilterCategory>

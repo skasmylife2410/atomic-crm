@@ -174,3 +174,5 @@ verify_jwt = false
 verify_jwt = false
 [functions.stripe_webhook]
 verify_jwt = false
+[functions.shorten_url]
+verify_jwt = false
