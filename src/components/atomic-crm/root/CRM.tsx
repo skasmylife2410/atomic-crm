@@ -32,6 +32,7 @@ import {
 } from "../providers/supabase";
 import sales from "../sales";
 import { SalesCreate } from "../sales/SalesCreate";
+import { OptionsPage, OptionsPageMobile } from "../options/OptionsPage";
 import websites from "../websites";
 import { BillingPage, BillingPageMobile } from "../billing/BillingPage";
 import { WebsiteListMobile } from "../websites/WebsiteList";
@@ -272,6 +273,10 @@ const DesktopAdmin = (
         />
         <Route path={ImportPage.path} element={<ImportPage />} />
         <Route path={ChangelogPage.path} element={<ChangelogPage />} />
+        <Route
+          path={`${OptionsPage.path}/:category?`}
+          element={<OptionsPage />}
+        />
       </CustomRoutes>
       <Resource name="deals" {...deals} />
       <Resource name="contacts" {...contacts} />
@@ -351,6 +356,10 @@ const MobileAdmin = (
           />
           <Route path={ChangelogPage.path} element={<ChangelogPage />} />
           <Route path={MoreMenuMobile.path} element={<MoreMenuMobile />} />
+          <Route
+            path={`${OptionsPageMobile.path}/:category?`}
+            element={<OptionsPageMobile />}
+          />
         </CustomRoutes>
         <Resource
           name="contacts"

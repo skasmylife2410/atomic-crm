@@ -42,6 +42,7 @@ export const MobileNavigation = () => {
       "/contacts/*",
       "/tasks/*",
       "/websites/*",
+      "/options/*",
       "/payments/*",
       "/settings",
       "/sales/*",

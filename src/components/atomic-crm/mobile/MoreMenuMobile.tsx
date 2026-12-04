@@ -2,6 +2,7 @@ import {
   ChevronRight,
   CreditCard,
   Globe,
+  LayoutTemplate,
   ListTodo,
   Settings,
   UserPlus,
@@ -19,6 +20,12 @@ const ITEMS = [
     label: "Websites",
     hint: "Your sites and samples",
     Icon: Globe,
+  },
+  {
+    to: "/options",
+    label: "Options",
+    hint: "Design ideas by type of business",
+    Icon: LayoutTemplate,
   },
   {
     to: "/payments",
