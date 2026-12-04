@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   ChevronRight,
   CreditCard,
   Globe,
@@ -26,6 +27,12 @@ const ITEMS = [
     label: "Options",
     hint: "Design ideas by type of business",
     Icon: LayoutTemplate,
+  },
+  {
+    to: "/playbook",
+    label: "Playbook",
+    hint: "Close the sale, move the domain, hand off",
+    Icon: BookOpen,
   },
   {
     to: "/payments",
