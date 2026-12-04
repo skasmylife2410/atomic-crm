@@ -2,11 +2,25 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/mulish";
+@import "@fontsource-variable/source-code-pro";
 
 @custom-variant dark (&:is(.dark *));
 
+/* Fonts stay as variables (not inlined) so the classic look can swap them. */
+@theme {
+  --font-sans:
+    "Instrument Sans Variable", "Inter Variable", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-heading:
+    "Mulish Variable", "Instrument Sans Variable", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-mono:
+    "Source Code Pro Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 @theme inline {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -42,9 +56,118 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-success-container: var(--success-container);
+  --color-warning: var(--warning);
+  --color-warning-container: var(--warning-container);
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-container: var(--tertiary-container);
 }
 
+/* Keystone look: the design system exported from Stitch (cobalt actions on slate surfaces). */
 :root {
+  --radius: 0.625rem;
+  --background: #f3f3fe;
+  --foreground: #191b23;
+  --card: #ffffff;
+  --card-foreground: #191b23;
+  --popover: #ffffff;
+  --popover-foreground: #191b23;
+  --primary: #003fb1;
+  --primary-foreground: #ffffff;
+  --secondary: #ededf8;
+  --secondary-foreground: #191b23;
+  --muted: #ededf8;
+  --muted-foreground: #434654;
+  --accent: #e7e7f3;
+  --accent-foreground: #191b23;
+  --destructive: #ba1a1a;
+  --border: #c3c5d7;
+  --input: #c3c5d7;
+  --ring: #003fb1;
+  --chart-1: #003fb1;
+  --chart-2: #1a56db;
+  --chart-3: #4b5c92;
+  --chart-4: #ad3b00;
+  --chart-5: #15803d;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #191b23;
+  --sidebar-primary: #003fb1;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ededf8;
+  --sidebar-accent-foreground: #003fb1;
+  --sidebar-border: #c3c5d7;
+  --sidebar-ring: #003fb1;
+  --success: #15803d;
+  --success-container: #dcfce7;
+  --warning: #b45309;
+  --warning-container: #fef3c7;
+  --tertiary: #852b00;
+  --tertiary-container: #ffd4c5;
+  --avatar-0: oklch(0.85 0.08 240);
+  --avatar-1: oklch(0.88 0.1 340);
+  --avatar-2: oklch(0.85 0.07 180);
+  --avatar-3: oklch(0.9 0.09 40);
+  --avatar-4: oklch(0.87 0.08 300);
+  --avatar-5: oklch(0.85 0.08 150);
+  --avatar-6: oklch(0.87 0.08 200);
+  --avatar-7: oklch(0.88 0.09 10);
+  --avatar-8: oklch(0.92 0.08 80);
+  --avatar-9: oklch(0.86 0.09 270);
+}
+
+.dark {
+  --background: #11131b;
+  --foreground: #e2e1ed;
+  --card: #1d1f27;
+  --card-foreground: #e2e1ed;
+  --popover: #282a32;
+  --popover-foreground: #e2e1ed;
+  --primary: #b5c4ff;
+  --primary-foreground: #00297a;
+  --secondary: #282a32;
+  --secondary-foreground: #e2e1ed;
+  --muted: #282a32;
+  --muted-foreground: #c3c5d7;
+  --accent: #33343d;
+  --accent-foreground: #e2e1ed;
+  --destructive: #ffb4ab;
+  --border: #434654;
+  --input: #434654;
+  --ring: #b5c4ff;
+  --chart-1: #b5c4ff;
+  --chart-2: #1a56db;
+  --chart-3: #a2b3ef;
+  --chart-4: #ffb59a;
+  --chart-5: #4ade80;
+  --sidebar: #191b23;
+  --sidebar-foreground: #e2e1ed;
+  --sidebar-primary: #b5c4ff;
+  --sidebar-primary-foreground: #00297a;
+  --sidebar-accent: #282a32;
+  --sidebar-accent-foreground: #b5c4ff;
+  --sidebar-border: #434654;
+  --sidebar-ring: #b5c4ff;
+  --success: #4ade80;
+  --success-container: #14532d;
+  --warning: #fbbf24;
+  --warning-container: #78350f;
+  --tertiary: #ffb59a;
+  --tertiary-container: #5b1b00;
+  --avatar-0: oklch(0.35 0.12 240);
+  --avatar-1: oklch(0.38 0.14 340);
+  --avatar-2: oklch(0.35 0.11 180);
+  --avatar-3: oklch(0.38 0.13 40);
+  --avatar-4: oklch(0.36 0.12 300);
+  --avatar-5: oklch(0.35 0.11 150);
+  --avatar-6: oklch(0.37 0.12 200);
+  --avatar-7: oklch(0.38 0.14 10);
+  --avatar-8: oklch(0.4 0.11 80);
+  --avatar-9: oklch(0.36 0.13 270);
+}
+
+/* The look before the Keystone redesign, kept as an option (Settings: Look). */
+:root[data-look="classic"] {
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -89,7 +212,7 @@
   --avatar-9: oklch(0.86 0.09 270);
 }
 
-.dark {
+.dark[data-look="classic"] {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -131,6 +254,18 @@
   --avatar-7: oklch(0.38 0.14 10);
   --avatar-8: oklch(0.4 0.11 80);
   --avatar-9: oklch(0.36 0.13 270);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+  }
+  :root[data-look="classic"] {
+    --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-heading: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  }
 }
 
 a,
@@ -185,7 +320,7 @@ input[type="time"] {
 }
 
 body {
-  font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 /* The mobile pull-to-refresh (see layout/PullToRefresh.tsx) owns the overscroll

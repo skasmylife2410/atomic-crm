@@ -20,12 +20,17 @@ export const DealColumn = ({
   const totalAmount = deals.reduce((sum, deal) => sum + deal.amount, 0);
   const { dealStages, currency } = useConfigurationContext();
   return (
-    <div className="flex-1 pb-8">
-      <div className="flex flex-col items-center">
-        <h3 className="text-base font-medium">
-          {findDealLabel(dealStages, stage)}
-        </h3>
-        <p className="text-sm text-muted-foreground">
+    <div className="flex min-w-56 flex-1 flex-col pb-8">
+      <div className="flex items-center justify-between gap-2 border-b border-border pb-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <h3 className="truncate font-heading text-sm font-semibold">
+            {findDealLabel(dealStages, stage)}
+          </h3>
+          <span className="shrink-0 rounded-sm bg-muted px-1.5 text-xs font-semibold tabular-nums text-muted-foreground">
+            {deals.length}
+          </span>
+        </div>
+        <p className="shrink-0 text-xs tabular-nums text-muted-foreground">
           {totalAmount.toLocaleString("en-US", {
             notation: "compact",
             style: "currency",
@@ -34,15 +39,15 @@ export const DealColumn = ({
             minimumSignificantDigits: 3,
           })}
         </p>
-        <EmailStageButton deals={deals} />
       </div>
+      <EmailStageButton deals={deals} />
       <Droppable droppableId={stage}>
         {(droppableProvided, snapshot) => (
           <div
             ref={droppableProvided.innerRef}
             {...droppableProvided.droppableProps}
-            className={`flex flex-col rounded-2xl mt-2 gap-2 ${
-              snapshot.isDraggingOver ? "bg-muted" : ""
+            className={`mt-2 flex min-h-24 flex-1 flex-col gap-2 rounded-xl p-2 transition-colors ${
+              snapshot.isDraggingOver ? "bg-accent" : "bg-muted/50"
             }`}
           >
             {deals.map((deal, index) => (
@@ -71,7 +76,7 @@ const EmailStageButton = ({ deals }: { deals: Deal[] }) => {
       <Button
         variant="ghost"
         size="sm"
-        className="mt-1 h-7 text-xs text-muted-foreground"
+        className="mt-1 h-7 self-start text-xs text-muted-foreground"
         onClick={() => setOpen(true)}
       >
         <Mail className="size-3.5" />

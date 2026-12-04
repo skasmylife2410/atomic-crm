@@ -3,10 +3,14 @@ import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { useLook } from "@/components/admin/use-look";
 import { useTheme } from "@/components/admin/use-theme";
 
 /**
@@ -19,6 +23,7 @@ import { useTheme } from "@/components/admin/use-theme";
  */
 export function ThemeModeToggle() {
   const { theme, setTheme } = useTheme();
+  const [look, setLook] = useLook();
 
   return (
     <DropdownMenu modal={false}>
@@ -48,6 +53,20 @@ export function ThemeModeToggle() {
           System
           <Check className={cn("ml-auto", theme !== "system" && "hidden")} />
         </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="text-xs text-muted-foreground">
+            Look
+          </DropdownMenuLabel>
+          <DropdownMenuItem onClick={() => setLook("keystone")}>
+            Keystone
+            <Check className={cn("ml-auto", look !== "keystone" && "hidden")} />
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => setLook("classic")}>
+            Classic
+            <Check className={cn("ml-auto", look !== "classic" && "hidden")} />
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );

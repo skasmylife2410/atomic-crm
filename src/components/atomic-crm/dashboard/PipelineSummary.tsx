@@ -46,7 +46,7 @@ export const PipelineSummary = () => {
                 </div>
                 <div aria-hidden="true" className="h-1 rounded-full bg-muted">
                   <div
-                    className="h-full rounded-full bg-foreground"
+                    className="h-full rounded-full bg-primary"
                     style={{ width: `${(stage.count / most) * 100}%` }}
                   />
                 </div>

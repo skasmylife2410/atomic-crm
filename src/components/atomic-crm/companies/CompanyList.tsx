@@ -18,7 +18,7 @@ export const CompanyList = () => {
   if (!identity) return null;
   return (
     <List
-      title={false}
+      title="Prospects"
       perPage={25}
       sort={{ field: "name", order: "ASC" }}
       actions={<CompanyListActions />}

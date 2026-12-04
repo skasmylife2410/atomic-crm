@@ -42,7 +42,7 @@ export const ContactList = () => {
 
   return (
     <List
-      title={false}
+      title="Contacts"
       actions={<ContactListActions />}
       perPage={25}
       sort={{ field: "last_seen", order: "DESC" }}

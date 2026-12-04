@@ -1,5 +1,6 @@
+import { CalendarCheck, Flame, Globe, Wallet } from "lucide-react";
 import { useGetIdentity, useGetList } from "ra-core";
-import type { ReactNode } from "react";
+import type { ComponentType, ReactNode, SVGProps } from "react";
 import { Link } from "react-router";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -15,25 +16,28 @@ import { countDue } from "./dashboardData";
 import { useOpenTasks } from "./useOpenTasks";
 
 const TILE =
-  "flex min-w-0 flex-col gap-1 rounded-xl border border-border bg-card p-4";
+  "flex min-w-0 flex-col gap-1 rounded-lg border border-border bg-card p-4";
 
 const Stat = ({
   label,
   value,
   detail,
   to,
+  Icon,
 }: {
   label: string;
   value: ReactNode;
   detail: ReactNode;
   to?: string;
+  Icon: ComponentType<SVGProps<SVGSVGElement>>;
 }) => {
   const body = (
     <>
-      <span className="truncate text-xs font-medium text-muted-foreground">
-        {label}
+      <span className="flex items-center justify-between gap-2 text-xs font-semibold text-muted-foreground">
+        <span className="truncate">{label}</span>
+        <Icon aria-hidden="true" className="size-4 shrink-0 text-primary" />
       </span>
-      <span className="text-3xl font-semibold tracking-tight tabular-nums">
+      <span className="font-heading text-[28px] font-bold leading-9 tracking-tight tabular-nums">
         {value}
       </span>
       <span className="truncate text-xs text-muted-foreground">{detail}</span>
@@ -42,7 +46,7 @@ const Stat = ({
   return to ? (
     <Link
       to={to}
-      className={`${TILE} outline-none hover:border-foreground/40 focus-visible:ring-3 focus-visible:ring-ring/50`}
+      className={`${TILE} no-underline outline-none hover:border-primary/60 focus-visible:ring-3 focus-visible:ring-ring/50`}
     >
       {body}
     </Link>
@@ -77,6 +81,7 @@ export const DashboardStats = () => {
     <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
       <Stat
         label="Follow-ups due"
+        Icon={CalendarCheck}
         value={due}
         detail={overdue > 0 ? `${overdue} overdue` : "Nothing overdue"}
         // Phones have a tasks screen; on desktop the list is right below.
@@ -84,17 +89,20 @@ export const DashboardStats = () => {
       />
       <Stat
         label="Hot leads"
+        Icon={Flame}
         value={green + warm}
         detail={`${green} green · ${warm} warm`}
       />
       <Stat
         label="Websites live"
+        Icon={Globe}
         value={live}
         detail={`${preview} in preview`}
         to="/websites"
       />
       <Stat
         label="Paid this month"
+        Icon={Wallet}
         value={paymentsFailed ? "–" : formatCents(thisMonth)}
         detail={
           paymentsFailed

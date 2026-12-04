@@ -61,7 +61,7 @@ export const MobileNavigation = () => {
   return (
     <nav
       aria-label={translate("crm.navigation.label")}
-      className="fixed bottom-0 left-0 right-0 z-50 bg-secondary h-14"
+      className="fixed bottom-0 left-0 right-0 z-50 h-14 border-t border-border bg-card"
       style={
         isPwa && isWebiOS
           ? {
@@ -128,7 +128,7 @@ const NavigationButton = ({
     className={cn(
       buttonVariants({ variant: "ghost" }),
       "flex-col gap-1 h-auto w-full min-w-0 px-0 py-2 rounded-md",
-      isActive ? null : "text-muted-foreground",
+      isActive ? "text-primary" : "text-muted-foreground",
     )}
   >
     <Icon className="size-6" />

@@ -59,3 +59,7 @@ node_modules/
 
 *.lock
  
+
+# local vitest scratch (browser-mode attachments and the local launcher config)
+.vitest/
+vitest.local.config.ts

@@ -49,10 +49,10 @@ export const DealCardContent = ({
     >
       <RecordContextProvider value={deal}>
         <Card
-          className={`py-3 transition-all duration-200 ${
+          className={`gap-0 py-3 transition-all duration-200 ${
             snapshot?.isDragging
-              ? "opacity-90 transform rotate-1 shadow-lg"
-              : "shadow-sm hover:shadow-md"
+              ? "rotate-1 opacity-90 shadow-lg"
+              : "hover:ring-primary/50"
           }`}
         >
           <CardContent className="px-3 flex flex-col">
