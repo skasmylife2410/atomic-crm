@@ -1,4 +1,5 @@
 import type {
+  AgentRequest,
   Company,
   Contact,
   ContactNote,
@@ -20,6 +21,7 @@ export interface Db {
   deals: Deal[];
   deal_notes: DealNote[];
   interactions: Interaction[];
+  agent_requests: AgentRequest[];
   sales: Sale[];
   tags: Tag[];
   tasks: Task[];

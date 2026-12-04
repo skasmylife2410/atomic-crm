@@ -4,6 +4,7 @@ import {
   Globe,
   HeartPulse,
   PhoneOff,
+  Plug,
   ShieldCheck,
   Users,
   type LucideIcon,
@@ -13,6 +14,7 @@ import type { ComponentType } from "react";
 import { BackupTool } from "./BackupTool";
 import { DataHealthTool } from "./DataHealthTool";
 import { DoNotCallTool } from "./DoNotCallTool";
+import { IntegrationsTool } from "./IntegrationsTool";
 import { OverviewTool } from "./OverviewTool";
 import { SecurityTool } from "./SecurityTool";
 import { TeamTool } from "./TeamTool";
@@ -52,6 +54,13 @@ export const SETTINGS_TOOLS: SettingsTool[] = [
     description: "Check that every site answers",
     Icon: Globe,
     Component: WebsiteMonitorTool,
+  },
+  {
+    id: "integrations",
+    title: "Integrations",
+    description: "What is connected, what to connect",
+    Icon: Plug,
+    Component: IntegrationsTool,
   },
   {
     id: "dnc",

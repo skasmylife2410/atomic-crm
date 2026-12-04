@@ -122,6 +122,21 @@ export type Interaction = {
   date: string;
 } & Pick<RaRecord, "id">;
 
+export type AgentRequestStatus = "queued" | "running" | "done" | "failed";
+
+/** A job handed to one of the agents; the worker picks it up and writes the result back. */
+export type AgentRequest = {
+  created_at: string;
+  agent: string;
+  request: string;
+  status: AgentRequestStatus;
+  result?: string | null;
+  sales_id?: Identifier | null;
+  company_id?: Identifier | null;
+  started_at?: string | null;
+  finished_at?: string | null;
+} & Pick<RaRecord, "id">;
+
 export type EmailAndType = {
   email: string;
   type: "Work" | "Home" | "Other";

@@ -101,6 +101,11 @@ const Header = () => {
                     isActive={currentPath === "/playbook"}
                   />
                   <NavigationTab
+                    label="Agents"
+                    to="/agents"
+                    isActive={currentPath === "/agents"}
+                  />
+                  <NavigationTab
                     label="Billing"
                     to="/payments"
                     isActive={currentPath === "/payments"}

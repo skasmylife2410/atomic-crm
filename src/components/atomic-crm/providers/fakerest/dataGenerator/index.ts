@@ -1,3 +1,4 @@
+import { generateAgentRequests } from "./agentRequests";
 import { generateCompanies } from "./companies";
 import { generateContactNotes } from "./contactNotes";
 import { generateContacts } from "./contacts";
@@ -22,6 +23,7 @@ export default (): Db => {
   db.deals = generateDeals(db);
   db.deal_notes = generateDealNotes(db);
   db.interactions = generateInteractions(db);
+  db.agent_requests = generateAgentRequests(db);
   db.tasks = generateTasks(db);
   db.websites = generateWebsites(db);
   db.payments = generatePayments(db);

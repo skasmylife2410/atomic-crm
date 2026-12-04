@@ -27,6 +27,7 @@ import { ConfirmationRequired } from "../login/ConfirmationRequired";
 import { ImportPage } from "../misc/ImportPage";
 import { ChangelogPage } from "../misc/ChangelogPage";
 import { PlaybookPage } from "../misc/PlaybookPage";
+import { AgentsPage } from "../agents/AgentsPage";
 import {
   getAuthProvider as defaultAuthProviderBuilder,
   getDataProvider as defaultDataProviderBuilder,
@@ -278,6 +279,7 @@ const DesktopAdmin = (
         <Route path={ImportPage.path} element={<ImportPage />} />
         <Route path={ChangelogPage.path} element={<ChangelogPage />} />
         <Route path={PlaybookPage.path} element={<PlaybookPage />} />
+        <Route path={AgentsPage.path} element={<AgentsPage />} />
         <Route
           path={`${OptionsPage.path}/:category?`}
           element={<OptionsPage />}
@@ -361,6 +363,7 @@ const MobileAdmin = (
           />
           <Route path={ChangelogPage.path} element={<ChangelogPage />} />
           <Route path={PlaybookPage.path} element={<PlaybookPage />} />
+          <Route path={AgentsPage.path} element={<AgentsPage />} />
           <Route path={MoreMenuMobile.path} element={<MoreMenuMobile />} />
           <Route
             path={`${OptionsPageMobile.path}/:category?`}

@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  Bot,
   ChevronRight,
   CreditCard,
   Globe,
@@ -33,6 +34,12 @@ const ITEMS = [
     label: "Playbook",
     hint: "Close the sale, move the domain, hand off",
     Icon: BookOpen,
+  },
+  {
+    to: "/agents",
+    label: "Agents",
+    hint: "Who does what, and what they are doing",
+    Icon: Bot,
   },
   {
     to: "/payments",

@@ -1,9 +1,9 @@
-import { useQueryClient } from "@tanstack/react-query";
-import { Upload } from "lucide-react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { RefreshCw, Upload } from "lucide-react";
 import { useDataProvider, useGetList, useNotify } from "ra-core";
 import { useState } from "react";
 import { Link } from "react-router";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
@@ -13,6 +13,8 @@ import {
   scrubSummary,
   wantedNumbers,
 } from "../../calling/registryScrub";
+import { runSummary } from "../../calling/dncLookup";
+import type { CrmDataProvider } from "../../providers/types";
 import type { Company } from "../../types";
 import { StateDot, ToolMessage, ToolPanel } from "./ToolLayout";
 
@@ -36,7 +38,7 @@ export const DoNotCallTool = () => {
     pagination: { page: 1, perPage: 1000 },
     sort: { field: "name", order: "ASC" },
   });
-  const dataProvider = useDataProvider();
+  const dataProvider = useDataProvider<CrmDataProvider>();
   const queryClient = useQueryClient();
   const notify = useNotify();
   const [progress, setProgress] = useState<string | null>(null);
@@ -157,6 +159,8 @@ export const DoNotCallTool = () => {
         </p>
       </ToolPanel>
 
+      <AutomaticCheck />
+
       <ToolPanel title="How to get the list">
         <ol className="list-decimal space-y-2 px-4 py-3 pl-9 text-sm">
           {STEPS.map((step, index) => (
@@ -225,3 +229,88 @@ const Stat = ({ label, value }: { label: string; value: number }) => (
     <dd className="text-2xl font-semibold tabular-nums">{value}</dd>
   </div>
 );
+
+const CONNECT_STEPS = [
+  "Open an account with a Do Not Call lookup service that sells checks one number at a time (RealPhoneValidation's DNC Lookup is the one this is built for; a few cents per number, no subscription).",
+  "Copy its API token into the CRM's secrets as DNC_API_TOKEN, and a long random value as DNC_CRON_SECRET for the nightly job.",
+  "Turn on the nightly job with the SQL in docs/automatic-do-not-call.md. From then on every number is re-checked within 31 days, as the rules ask.",
+];
+
+/** Automatic lookups through a vendor, instead of the registry files: status, Check now, and how to connect. */
+const AutomaticCheck = () => {
+  const dataProvider = useDataProvider<CrmDataProvider>();
+  const queryClient = useQueryClient();
+  const notify = useNotify();
+  const status = useQuery({
+    queryKey: ["dnc_lookup", "status"],
+    queryFn: () => dataProvider.getDncLookupStatus(),
+    retry: false,
+  });
+  const check = useMutation({
+    mutationFn: () => dataProvider.runDncLookup(),
+    onSuccess: async (run) => {
+      await queryClient.invalidateQueries({ queryKey: ["companies"] });
+      await queryClient.invalidateQueries({ queryKey: ["dnc_lookup"] });
+      notify(runSummary(run), { type: run.errors > 0 ? "warning" : "info" });
+    },
+    onError: () =>
+      notify("The check could not run. Try again in a minute.", {
+        type: "error",
+      }),
+  });
+  const configured = status.data?.configured ?? false;
+  const scheduled = status.data?.scheduled ?? false;
+  const pending = status.data?.pending;
+  const state = status.isError
+    ? "bad"
+    : configured && scheduled
+      ? "good"
+      : configured
+        ? "warning"
+        : "idle";
+  const words = status.isPending
+    ? "Checking…"
+    : status.isError
+      ? "Could not reach the check."
+      : !configured
+        ? "Not connected. Numbers are checked only when you load a registry file."
+        : scheduled
+          ? "Connected. Runs every night; nothing to do."
+          : "Connected. Check now works; the nightly job is not turned on yet.";
+
+  return (
+    <ToolPanel
+      title="Automatic check"
+      description={
+        pending != null && configured
+          ? `${pending} ${pending === 1 ? "number" : "numbers"} waiting for a check`
+          : "Each number checked by a lookup service, every 31 days, by itself"
+      }
+      actions={
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={!configured || check.isPending}
+          onClick={() => check.mutate()}
+        >
+          <RefreshCw className={check.isPending ? "animate-spin" : undefined} />
+          {check.isPending ? "Checking…" : "Check now"}
+        </Button>
+      }
+    >
+      <p className="flex items-center gap-2 px-4 py-3 text-sm">
+        <StateDot state={state} />
+        <span className={configured ? undefined : "text-muted-foreground"}>
+          {words}
+        </span>
+      </p>
+      {!configured && !status.isPending ? (
+        <ol className="list-decimal space-y-2 border-t px-4 py-3 pl-9 text-sm text-muted-foreground">
+          {CONNECT_STEPS.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+      ) : null}
+    </ToolPanel>
+  );
+};

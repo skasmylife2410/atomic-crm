@@ -22,6 +22,7 @@ import type {
   Tag,
   Task,
 } from "../../types";
+import type { DncLookupRun, DncLookupStatus } from "../../calling/dncLookup";
 import type { ConfigurationContextValue } from "../../root/ConfigurationContext";
 import { websiteShortLinkCallbacks } from "../commons/websiteShortLinks";
 import { getActivityLog } from "../commons/activity";
@@ -333,6 +334,26 @@ export const createDataProvider = ({
       );
     },
     /** The demo has no shortener: a stable made-up short link stands in. */
+    // The demo has no lookup vendor: the tool shows the "not connected" state.
+    getDncLookupStatus: async (): Promise<DncLookupStatus> => {
+      const { data } = await baseDataProvider.getList<Company>("companies", {
+        pagination: { page: 1, perPage: 1000 },
+        sort: { field: "id", order: "ASC" },
+        filter: {},
+      });
+      const pending = data.filter(
+        (c) => (c.phone_number ?? "").trim() && c.on_dnc_registry == null,
+      ).length;
+      return {
+        configured: false,
+        scheduled: false,
+        vendor: "RealPhoneValidation DNC Lookup",
+        pending,
+      };
+    },
+    runDncLookup: async (): Promise<DncLookupRun> => {
+      throw new Error("No lookup vendor configured in the demo");
+    },
     shortenUrl: async (url: string, alias?: string): Promise<string> => {
       const code = Math.abs(
         [...url].reduce(

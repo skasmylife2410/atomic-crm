@@ -18,6 +18,7 @@ import type {
   SearchResult,
   SignUpData,
 } from "../../types";
+import type { DncLookupRun, DncLookupStatus } from "../../calling/dncLookup";
 import type { ConfigurationContextValue } from "../../root/ConfigurationContext";
 import { websiteShortLinkCallbacks } from "../commons/websiteShortLinks";
 import { ATTACHMENTS_BUCKET } from "../commons/attachments";
@@ -129,6 +130,32 @@ const getDataProviderWithCustomMethods = () => {
         throw new Error("Could not shorten the link");
       }
       return data.short_url;
+    },
+    /** Whether the automatic Do Not Call check is set up, and how many numbers wait. */
+    async getDncLookupStatus(): Promise<DncLookupStatus> {
+      const { data, error } =
+        await getSupabaseClient().functions.invoke<DncLookupStatus>(
+          "dnc_lookup",
+          { method: "GET" },
+        );
+      if (!data || error) {
+        console.error("getDncLookupStatus.error", error);
+        throw new Error("Could not reach the Do Not Call check");
+      }
+      return data;
+    },
+    /** Check the waiting numbers now, one batch; the nightly job does the rest. */
+    async runDncLookup(limit = 200): Promise<DncLookupRun> {
+      const { data, error } =
+        await getSupabaseClient().functions.invoke<DncLookupRun>("dnc_lookup", {
+          method: "POST",
+          body: { limit },
+        });
+      if (!data || error) {
+        console.error("runDncLookup.error", error);
+        throw new Error("The check could not run");
+      }
+      return data;
     },
     async salesCreate(body: SalesFormData) {
       const { data, error } = await getSupabaseClient().functions.invoke<{
