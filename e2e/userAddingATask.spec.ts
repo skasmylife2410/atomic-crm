@@ -46,7 +46,7 @@ test.describe("user adding a task", () => {
     await page.getByRole("button", { name: "Sign in" }).click();
 
     await expect(page).toHaveTitle(/Atomic CRM/);
-    await expect(page.getByText("Latest Activity")).toBeVisible();
+    await expect(page.getByText("Latest activity")).toBeVisible();
 
     await menu.goToContacts();
     await page.waitForLoadState("networkidle");
@@ -78,7 +78,7 @@ test.describe("user adding a task", () => {
       await page.getByText("1 task").click();
 
       await expect(page.getByText("Follow up with Jane")).toBeVisible();
-      await expect(page.getByText("due 4/11/2026, 9:00:00 PM")).toBeVisible();
+      await expect(page.getByText("due Apr 11, 2026, 9:00 PM")).toBeVisible();
     } else {
       await expect(page.getByText("Tasks")).toBeVisible();
 
@@ -87,14 +87,18 @@ test.describe("user adding a task", () => {
       );
       await menu.goToDashboard();
 
-      await expect(page.getByText("Upcoming Tasks")).toBeVisible();
-      await expect(
-        page.getByText("Upcoming Tasks").locator("../.."),
-      ).toHaveText(/Follow up with Jane/);
+      const followUps = page.getByRole("heading", {
+        name: "Follow-ups",
+        exact: true,
+      });
+      await expect(followUps).toBeVisible();
+      await expect(followUps.locator("../..")).toHaveText(
+        /Follow up with Jane/,
+      );
       await expect(
         page.getByText("Follow up with Jane").locator(".."),
       ).toHaveText(
-        "Call Follow up with Janedue 4/11/2026, 9:00:00 PM (Re: Jane Smith)",
+        "Call Follow up with Janedue Apr 11, 2026, 9:00 PM (Re: Jane Smith)",
       );
     }
   });

@@ -8,12 +8,20 @@ import {
   random,
 } from "faker/locale/en_US";
 
-import { randomDate, weightedArrayElement } from "./utils";
-import { defaultCompanySectors } from "../../../root/defaultConfiguration";
+import { randomDate, weightedArrayElement, weightedBoolean } from "./utils";
+import {
+  defaultCompanySectors,
+  defaultHomeZipcode,
+} from "../../../root/defaultConfiguration";
+import { zipsWithin } from "../../../geo/distance";
 import type { Company, LeadStatus, RAFile } from "../../../types";
 import type { Db } from "./types";
 
 const sizes = [1, 10, 50, 250, 500];
+
+// Most demo businesses sit within 10 miles of home base, so the distance
+// filter has something to show; the rest are scattered across the country.
+const nearbyZips = zipsWithin(10, defaultHomeZipcode);
 
 const regex = /\W+/;
 
@@ -25,6 +33,7 @@ export const generateCompanies = (db: Db, size = 55): Required<Company>[] => {
       [null, "yellow", "warm", "green"],
       [10, 4, 4, 2],
     ) as LeadStatus | null;
+    const isNearby = weightedBoolean(80);
     return {
       id,
       name: name,
@@ -44,9 +53,9 @@ export const generateCompanies = (db: Db, size = 55): Required<Company>[] => {
         ? `info@${name.toLowerCase().replace(regex, "")}.example.com`
         : null,
       address: address.streetAddress(),
-      zipcode: address.zipCode(),
-      city: address.city(),
-      state_abbr: address.stateAbbr(),
+      zipcode: isNearby ? random.arrayElement(nearbyZips) : address.zipCode(),
+      city: isNearby ? "Chicago" : address.city(),
+      state_abbr: isNearby ? "IL" : address.stateAbbr(),
       nb_contacts: 0,
       nb_deals: 0,
       lead_status: leadStatus,

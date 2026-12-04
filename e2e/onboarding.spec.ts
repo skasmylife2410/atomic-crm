@@ -13,16 +13,17 @@ test("user onboarding", async ({ page, isMobile, menu, dismissToast }) => {
   await page.getByLabel("Password").fill("password");
   await page.getByRole("button", { name: "Create account" }).click();
 
-  await expect(page.getByText("What's next?")).toBeVisible();
-  await expect(page.getByText("1/3 done")).toBeVisible();
-  await expect(page.getByText("Install Atomic CRM")).toBeVisible();
-  await expect(page.getByText("Add your first contact")).toBeVisible();
-  await expect(page.getByText("Add your first note")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Import data" })).toBeVisible();
+  // The first user lands on the Today dashboard, empty until there is data.
+  await expect(page.getByText("Follow-ups due", { exact: true })).toBeVisible();
 
-  await page
-    .getByRole(isMobile ? "button" : "link", { name: "Add contact" })
-    .click();
+  await menu.goToContacts();
+  await page.waitForLoadState("networkidle");
+  if (isMobile) {
+    await page.getByRole("button", { name: "Create" }).click();
+    await page.getByRole("menuitem", { name: "Contact" }).click();
+  } else {
+    await page.getByRole("link", { name: "Create contact" }).first().click();
+  }
   await page.waitForLoadState("networkidle");
   await page.getByRole("radio", { name: "She/Her" }).click();
   await page.getByLabel("First name").fill("Jane");
@@ -71,16 +72,10 @@ test("user onboarding", async ({ page, isMobile, menu, dismissToast }) => {
   await expect(page.locator(isMobile ? "h2" : "h5")).toHaveText("Jane Smith");
   await expect(page.getByText("CEO at Smith Corp")).toBeVisible();
 
-  await menu.goToDashboard();
-  await page.waitForLoadState("networkidle");
-
-  await expect(page.getByText("2/3 done")).toBeVisible();
-
-  await page
-    .getByRole(isMobile ? "button" : "link", { name: "Add note" })
-    .click();
-
-  await page.waitForLoadState("networkidle");
+  // The note form sits under the contact on desktop; a phone opens it from the notes tab.
+  if (isMobile) {
+    await page.getByRole("button", { name: "Add a note" }).click();
+  }
 
   await page.getByPlaceholder("Add a note").fill("This is a note about Jane.");
   await page
@@ -101,16 +96,16 @@ test("user onboarding", async ({ page, isMobile, menu, dismissToast }) => {
 
   await page.waitForLoadState("networkidle");
 
-  await expect(page.getByText("Latest Activity")).toBeVisible();
+  await expect(page.getByText("Latest activity")).toBeVisible();
   await expect(
-    page.getByText("Latest Activity").locator("xpath=../.."),
+    page.getByText("Latest activity").locator("xpath=../.."),
   ).toHaveText(/You added company Smith Corp today at/);
 
   await expect(
-    page.getByText("Latest Activity").locator("xpath=../.."),
+    page.getByText("Latest activity").locator("xpath=../.."),
   ).toHaveText(/You added Jane Smith to Smith Corp today at/);
 
   await expect(
-    page.getByText("Latest Activity").locator("xpath=../.."),
+    page.getByText("Latest activity").locator("xpath=../.."),
   ).toHaveText(/You added a note about Jane Smith today at/);
 });

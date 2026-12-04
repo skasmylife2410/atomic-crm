@@ -62,7 +62,7 @@ describe("Prospects on a phone", () => {
 
     // Act: within 5 miles of 60638
     await screen.getByRole("button", { name: "More filters" }).click();
-    await screen.getByRole("button", { name: "≤ 5 mi" }).click();
+    await screen.getByRole("button", { name: "5 mi" }).click();
 
     // Assert
     await expect.element(screen.getByText("Glam Nails")).toBeVisible();
@@ -113,7 +113,7 @@ describe("Prospects on a phone", () => {
     await expect
       .element(
         screen.getByText(
-          "1 in this list have no email address and are left out.",
+          "1 in this list has no email address and is left out.",
         ),
       )
       .toBeVisible();

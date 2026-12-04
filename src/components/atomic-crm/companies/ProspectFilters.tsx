@@ -4,8 +4,9 @@ import { DISTANCE_PRESETS } from "../geo/distance";
 import { useConfigurationContext } from "../root/ConfigurationContext";
 import { ADDED_PRESETS, type ProspectFilter } from "./prospectFilters";
 
+// Same height as the search field and the two list actions above the rows.
 const SELECT =
-  "h-10 min-w-0 flex-1 rounded-lg border border-input bg-background px-3 text-sm";
+  "h-11 min-w-0 flex-1 rounded-lg border border-input bg-background px-3 text-sm";
 
 /** Phone filters for the prospect list: distance from home base, type of business, date added. */
 export const ProspectFilters = ({
@@ -37,7 +38,7 @@ export const ProspectFilters = ({
                 : "border-border",
             )}
           >
-            {value === undefined ? "Any distance" : `≤ ${value} mi`}
+            {value === undefined ? "Any distance" : `${value} mi`}
           </button>
         ))}
       </div>

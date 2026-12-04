@@ -12,7 +12,7 @@ export function DashboardActivityLog() {
     <Panel
       id="latest-activity"
       title={translate("crm.dashboard.latest_activity", {
-        _: "Latest Activity",
+        _: "Latest activity",
       })}
     >
       {isMobile ? (

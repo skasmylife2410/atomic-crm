@@ -25,6 +25,12 @@ import { TaskEdit } from "./TaskEdit";
 import { TaskEditSheet } from "./TaskEditSheet";
 import { useIsMobile } from "@/hooks/use-mobile";
 
+// Short enough for a phone row: "Apr 11, 2026, 9:00 PM", no seconds.
+const DUE_FORMAT: Intl.DateTimeFormatOptions = {
+  dateStyle: "medium",
+  timeStyle: "short",
+};
+
 export const Task = ({
   task,
   showContact,
@@ -124,7 +130,13 @@ export const Task = ({
             <div className="text-sm text-muted-foreground">
               {translate("resources.tasks.fields.due_short")}
               &nbsp;
-              <DateField source="due_date" record={task} showDate showTime />
+              <DateField
+                source="due_date"
+                record={task}
+                showDate
+                showTime
+                options={DUE_FORMAT}
+              />
               {showContact && task.company_id ? (
                 <ReferenceField<TData, Company>
                   source="company_id"

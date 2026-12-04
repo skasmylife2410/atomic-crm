@@ -21,7 +21,14 @@ const PAGE = 6;
 const placeOf = (c: Company) =>
   summaryOf(c) || [c.address, c.city].filter(Boolean).join(", ");
 
-const CompanyRow = ({ company }: { company: Company }) => (
+const CompanyRow = ({
+  company,
+  showStatus,
+}: {
+  company: Company;
+  // Only where the list mixes statuses; in the Green list every row would say Green.
+  showStatus: boolean;
+}) => (
   <li className="flex items-center gap-2 px-3 py-2.5">
     <Link
       to={`/companies/${company.id}/show`}
@@ -33,7 +40,7 @@ const CompanyRow = ({ company }: { company: Company }) => (
           {placeOf(company)}
         </div>
       </div>
-      <LeadDot status={company.lead_status} />
+      {showStatus ? <LeadDot status={company.lead_status} /> : null}
       <ChevronRight
         className="size-4 shrink-0 text-muted-foreground"
         aria-hidden="true"
@@ -127,7 +134,11 @@ export const SmartLists = () => {
             className="divide-y divide-border rounded-xl border border-border bg-card"
           >
             {shown.map((company) => (
-              <CompanyRow key={company.id} company={company} />
+              <CompanyRow
+                key={company.id}
+                company={company}
+                showStatus={current.id === "no-next-step"}
+              />
             ))}
           </ul>
           {current.companies.length > PAGE ? (

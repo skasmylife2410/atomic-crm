@@ -1,16 +1,9 @@
-import { ExternalLink, Hammer, PencilRuler, Store } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
-import {
-  OPTION_ORIGINS,
-  optionImageUrl,
-  type DesignOption,
-  type OptionOrigin,
-} from "./optionCatalog";
-
-const ORIGIN_ICONS = { ours: Hammer, real: Store, concept: PencilRuler };
+import { optionImageUrl, type DesignOption } from "./optionCatalog";
 
 const OPEN_LABELS = {
   ours: "Open site",
@@ -18,17 +11,10 @@ const OPEN_LABELS = {
   concept: "Open on Dribbble",
 };
 
-export const OriginLabel = ({ origin }: { origin: OptionOrigin }) => {
-  const Icon = ORIGIN_ICONS[origin];
-  const label = OPTION_ORIGINS.find(({ id }) => id === origin)?.label;
-  return (
-    <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-      <Icon className="size-3.5" aria-hidden="true" />
-      {label}
-    </span>
-  );
-};
-
+/**
+ * One design. The section it sits in and the credit line already say where it
+ * comes from, so the card itself only carries the name, the note and the credit.
+ */
 export const OptionCard = ({ option }: { option: DesignOption }) => (
   <Card className="gap-0 overflow-hidden p-0">
     {/* The picture opens the design too; the button below is the one in tab order. */}
@@ -64,15 +50,15 @@ export const OptionCard = ({ option }: { option: DesignOption }) => (
       )}
     </a>
     <div className="flex flex-1 flex-col gap-1.5 p-3 sm:p-4">
-      <div className="flex min-h-6 flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs">
-        <OriginLabel origin={option.origin} />
+      <div className="flex items-start justify-between gap-2">
+        <h3 className="min-w-0 font-medium leading-snug">{option.name}</h3>
         {option.isTopPick ? (
-          <span className="rounded-full border border-foreground px-2 py-0.5 font-medium">
+          <span className="shrink-0 rounded-full border border-foreground px-2 py-0.5 text-xs font-medium">
             Top pick
           </span>
         ) : null}
       </div>
-      <h3 className="font-medium leading-snug">{option.name}</h3>
+      <p className="text-sm text-muted-foreground">{option.note}</p>
       <p className="text-xs text-muted-foreground">
         {option.creditUrl ? (
           <a
@@ -87,13 +73,15 @@ export const OptionCard = ({ option }: { option: DesignOption }) => (
           option.credit
         )}
       </p>
-      <p className="text-sm text-muted-foreground">{option.note}</p>
       <div className="mt-auto pt-2">
         <a
           href={option.url}
           target="_blank"
           rel="noopener noreferrer"
-          className={cn(buttonVariants({ size: "sm" }), "w-full")}
+          className={cn(
+            buttonVariants({ variant: "outline", size: "sm" }),
+            "w-full",
+          )}
         >
           <ExternalLink />
           {OPEN_LABELS[option.origin]}

@@ -2,11 +2,12 @@ import { cn } from "@/lib/utils";
 
 import type { Priority } from "./priority";
 
-// Colour is a marker only; the word always carries the meaning.
+// Colour is a marker only; the word always carries the meaning. Every shade
+// meets 3:1 on white and on the dark surfaces; Warm matches the Warm lead dot.
 const DOT: Record<Priority, string> = {
   Hot: "bg-red-600",
-  Warm: "bg-amber-500",
-  Low: "bg-muted-foreground/50",
+  Warm: "bg-orange-600",
+  Low: "bg-muted-foreground",
   Unrated: "border border-muted-foreground bg-transparent",
 };
 

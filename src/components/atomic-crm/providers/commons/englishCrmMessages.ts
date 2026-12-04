@@ -451,7 +451,7 @@ export const englishCrmMessages = {
     dashboard: {
       deals_chart: "Upcoming Deal Revenue",
       deals_pipeline: "Deals Pipeline",
-      latest_activity: "Latest Activity",
+      latest_activity: "Latest activity",
       latest_activity_error: "Error loading latest activity",
       latest_notes: "My Latest Notes",
       latest_notes_added_ago: "added %{timeAgo}",
