@@ -3,6 +3,7 @@ import {
   Gauge,
   Globe,
   HeartPulse,
+  PhoneOff,
   ShieldCheck,
   Users,
   type LucideIcon,
@@ -11,6 +12,7 @@ import type { ComponentType } from "react";
 
 import { BackupTool } from "./BackupTool";
 import { DataHealthTool } from "./DataHealthTool";
+import { DoNotCallTool } from "./DoNotCallTool";
 import { OverviewTool } from "./OverviewTool";
 import { SecurityTool } from "./SecurityTool";
 import { TeamTool } from "./TeamTool";
@@ -50,6 +52,13 @@ export const SETTINGS_TOOLS: SettingsTool[] = [
     description: "Check that every site answers",
     Icon: Globe,
     Component: WebsiteMonitorTool,
+  },
+  {
+    id: "dnc",
+    title: "Do Not Call",
+    description: "Check your numbers against the national list",
+    Icon: PhoneOff,
+    Component: DoNotCallTool,
   },
   {
     id: "backup",

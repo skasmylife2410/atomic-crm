@@ -15,6 +15,8 @@ const data = {
       zipcode: "60638",
       email: "hi@glamnails.example",
       created_at: lastWeek,
+      phone_number: "773-555-0001",
+      website: "https://glamnails.example",
     }),
     buildCompany({
       id: 2,
@@ -23,6 +25,8 @@ const data = {
       zipcode: "60632",
       email: "",
       created_at: lastWeek,
+      phone_number: "773-555-0002",
+      do_not_call: true,
     }),
     buildCompany({
       id: 3,
@@ -31,6 +35,8 @@ const data = {
       zipcode: "60611",
       email: "cut@loopbarbers.example",
       created_at: "2025-01-01T09:00:00.000Z",
+      phone_number: "773-555-0003",
+      on_dnc_registry: false,
     }),
   ],
   deals: [
@@ -80,6 +86,36 @@ describe("Prospects on a phone", () => {
     // Assert
     await expect.element(screen.getByText("Rosa's Bakery")).toBeVisible();
     expect(screen.getByText("Glam Nails").query()).toBeNull();
+  });
+
+  it("shows who has no website and keeps you from dialing a do-not-call number", async () => {
+    // Arrange
+    const screen = await renderProspects();
+    await expect.element(screen.getByText("Rosa's Bakery")).toBeVisible();
+
+    // Assert: the bakery has no site and must not be called; the salon has a site.
+    expect(screen.getByText("No website").all()).toHaveLength(2);
+    await expect
+      .element(screen.getByRole("img", { name: "Do not call Rosa's Bakery" }))
+      .toBeVisible();
+    expect(
+      screen.getByRole("link", { name: "Call Rosa's Bakery" }).query(),
+    ).toBeNull();
+    await expect
+      .element(screen.getByRole("link", { name: "Call Loop Barbers" }))
+      .toHaveAttribute("href", "tel:7735550003");
+
+    // Act: only businesses with no website that are OK to call
+    await screen.getByRole("button", { name: "More filters" }).click();
+    await screen
+      .getByRole("combobox", { name: "Website" })
+      .selectOptions("none");
+    await screen.getByRole("combobox", { name: "Calling" }).selectOptions("ok");
+
+    // Assert
+    await expect.element(screen.getByText("Loop Barbers")).toBeVisible();
+    expect(screen.getByText("Glam Nails").query()).toBeNull();
+    expect(screen.getByText("Rosa's Bakery").query()).toBeNull();
   });
 
   it("adds every listed business that is not in the pipeline yet", async () => {

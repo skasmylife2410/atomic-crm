@@ -25,6 +25,7 @@ import {
 import { useIsMobile } from "@/hooks/use-mobile";
 import { CompanyDealPanel } from "../mobile/CompanyDealPanel";
 import { FollowUps } from "../leads/FollowUps";
+import { CallingSection } from "../calling/CallingSection";
 import { LeadStatusPicker } from "../leads/LeadStatusPicker";
 import { cn } from "@/lib/utils";
 import { ActivityLog } from "../activity/ActivityLog";
@@ -120,6 +121,7 @@ const CompanyShowContent = () => {
           <CardContent className="grid gap-6 lg:grid-cols-2">
             <LeadStatusPicker company={record} />
             <FollowUps company={record} />
+            <CallingSection company={record} />
           </CardContent>
         </Card>
         <Card>

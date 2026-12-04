@@ -97,7 +97,11 @@ select
     c.lead_status,
     c.lead_status_at,
     -- Last so the view can be replaced in place: Postgres only appends view columns.
-    c.email
+    c.email,
+    c.do_not_call,
+    c.do_not_email,
+    c.on_dnc_registry,
+    c.dnc_checked_at
 from public.companies c
     left join public.deals d on c.id = d.company_id
     left join public.contacts co on c.id = co.company_id

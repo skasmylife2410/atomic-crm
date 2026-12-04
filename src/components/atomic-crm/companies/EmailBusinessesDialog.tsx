@@ -27,6 +27,11 @@ const leftOutNote = (count: number) =>
     ? "1 in this list has no email address and is left out."
     : `${count} in this list have no email address and are left out.`;
 
+const optedOutNote = (count: number) =>
+  count === 1
+    ? "1 asked not to be emailed and is left out."
+    : `${count} asked not to be emailed and are left out.`;
+
 /**
  * Write one email to every business in a list. It opens in the mail app with
  * the addresses in BCC, in batches, so it goes out from the owner's own
@@ -37,16 +42,22 @@ export const EmailBusinessesDialog = ({
   open,
   onClose,
 }: {
-  companies: Pick<Company, "name" | "email">[];
+  companies: Pick<Company, "name" | "email" | "do_not_email">[];
   open: boolean;
   onClose: () => void;
 }) => {
   const notify = useNotify();
   const [subject, setSubject] = useState("");
   const [body, setBody] = useState("");
-  const recipients = recipientsOf(companies);
+  const allowed = companies.filter((company) => !company.do_not_email);
+  const recipients = recipientsOf(allowed);
   const batches = batchesOf(recipients, BATCH_SIZE);
-  const withoutEmail = companies.length - recipients.length;
+  const withoutEmail = allowed.length - recipients.length;
+  const optedOut = companies.length - allowed.length;
+  const notes = [
+    withoutEmail > 0 ? leftOutNote(withoutEmail) : null,
+    optedOut > 0 ? optedOutNote(optedOut) : null,
+  ].filter(Boolean);
 
   const copyAddresses = async () => {
     try {
@@ -68,8 +79,8 @@ export const EmailBusinessesDialog = ({
             {recipients.length === 1 ? "business" : "businesses"}
           </DialogTitle>
           <DialogDescription>
-            {withoutEmail > 0
-              ? leftOutNote(withoutEmail)
+            {notes.length > 0
+              ? notes.join(" ")
               : "Everyone in this list has an email address."}
           </DialogDescription>
         </DialogHeader>

@@ -1,4 +1,4 @@
-import { Globe, MapPin, Phone } from "lucide-react";
+import { Globe, MapPin, Phone, PhoneOff } from "lucide-react";
 import {
   useCreate,
   useGetIdentity,
@@ -11,6 +11,13 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import { PlanCards } from "../billing/PlanCards";
+import {
+  CALL_LABELS,
+  callVerdict,
+  canCall,
+  telHref,
+} from "../calling/callCheck";
+import { CallingSection } from "../calling/CallingSection";
 import { FollowUps } from "../leads/FollowUps";
 import { LeadStatusPicker } from "../leads/LeadStatusPicker";
 import { useConfigurationContext } from "../root/ConfigurationContext";
@@ -25,19 +32,38 @@ const mapsUrl = (c: Company) =>
       .join(", "),
   )}`;
 
+const CallAction = ({ company }: { company: Company }) => {
+  const verdict = callVerdict(company);
+  if (verdict === "no-number") return <span />;
+  if (!canCall(company)) {
+    return (
+      <span
+        role="img"
+        aria-label={CALL_LABELS[verdict]}
+        className={cn(
+          buttonVariants({ variant: "outline" }),
+          "h-11 border-dashed text-muted-foreground",
+        )}
+      >
+        <PhoneOff />
+        Do not call
+      </span>
+    );
+  }
+  return (
+    <a
+      className={cn(buttonVariants(), "h-11")}
+      href={telHref(company.phone_number)}
+    >
+      <Phone />
+      Call
+    </a>
+  );
+};
+
 const QuickActions = ({ company }: { company: Company }) => (
   <div className="grid grid-cols-3 gap-2">
-    {company.phone_number ? (
-      <a
-        className={cn(buttonVariants(), "h-11")}
-        href={`tel:${company.phone_number.replace(/[^\d+]/g, "")}`}
-      >
-        <Phone />
-        Call
-      </a>
-    ) : (
-      <span />
-    )}
+    <CallAction company={company} />
     <a
       className={cn(buttonVariants({ variant: "outline" }), "h-11")}
       href={mapsUrl(company)}
@@ -181,6 +207,7 @@ export const CompanyDealPanel = ({ company }: { company: Company }) => {
       <PriorityMark priority={priorityOf(company)} />
       <QuickActions company={company} />
       <LeadStatusPicker company={company} />
+      <CallingSection company={company} />
       <FollowUps company={company} />
       {deal ? (
         <>

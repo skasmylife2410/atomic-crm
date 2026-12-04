@@ -1,8 +1,10 @@
-import { ChevronRight, Phone } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { cn } from "@/lib/utils";
 
+import { CallButton } from "../calling/CallButton";
+import { WebsiteMark } from "../calling/CallMarks";
 import { leadStatusOption } from "../leads/leadStatus";
 import { LeadDot } from "../leads/LeadStatusPicker";
 import { summaryOf } from "../mobile/priority";
@@ -24,10 +26,13 @@ const placeOf = (c: Company) =>
 const CompanyRow = ({
   company,
   showStatus,
+  showWebsite,
 }: {
   company: Company;
   // Only where the list mixes statuses; in the Green list every row would say Green.
   showStatus: boolean;
+  // Likewise, every row of Call next has no website.
+  showWebsite: boolean;
 }) => (
   <li className="flex items-center gap-2 px-3 py-2.5">
     <Link
@@ -41,20 +46,13 @@ const CompanyRow = ({
         </div>
       </div>
       {showStatus ? <LeadDot status={company.lead_status} /> : null}
+      {showWebsite ? <WebsiteMark company={company} /> : null}
       <ChevronRight
         className="size-4 shrink-0 text-muted-foreground"
         aria-hidden="true"
       />
     </Link>
-    {company.phone_number ? (
-      <a
-        href={`tel:${company.phone_number.replace(/[^\d+]/g, "")}`}
-        aria-label={`Call ${company.name}`}
-        className="grid size-9 shrink-0 place-items-center rounded-full border border-border hover:bg-muted"
-      >
-        <Phone className="size-4" />
-      </a>
-    ) : null}
+    <CallButton company={company} className="size-9" />
   </li>
 );
 
@@ -84,11 +82,7 @@ export const SmartLists = () => {
     >
       <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
         {lists.map((list) => {
-          const dot = leadStatusOption(
-            list.id === "no-next-step" || list.id === "unrated"
-              ? null
-              : list.id,
-          )?.dot;
+          const dot = leadStatusOption(list.id)?.dot;
           return (
             <button
               key={list.id}
@@ -138,6 +132,7 @@ export const SmartLists = () => {
                 key={company.id}
                 company={company}
                 showStatus={current.id === "no-next-step"}
+                showWebsite={current.id !== "call-next"}
               />
             ))}
           </ul>

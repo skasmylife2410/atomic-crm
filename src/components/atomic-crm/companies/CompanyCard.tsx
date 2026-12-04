@@ -9,6 +9,7 @@ import {
 import { ReferenceManyField } from "@/components/admin/reference-many-field";
 import { Card } from "@/components/ui/card";
 
+import { CallMark, WebsiteMark } from "../calling/CallMarks";
 import { Avatar as ContactAvatar } from "../contacts/Avatar";
 import { useConfigurationContext } from "../root/ConfigurationContext";
 import type { Company } from "../types";
@@ -39,6 +40,10 @@ export const CompanyCard = (props: { record?: Company }) => {
           <div className="text-center mt-1">
             <h6 className="text-sm font-medium">{record.name}</h6>
             <p className="text-xs text-muted-foreground">{sectorLabel}</p>
+            <p className="mt-1 flex justify-center gap-3">
+              <WebsiteMark company={record} />
+              <CallMark company={record} />
+            </p>
           </div>
         </div>
         <div className="flex flex-row w-full justify-between gap-2">

@@ -34,6 +34,10 @@ create table public.companies (
     logo jsonb,
     lead_status text,
     lead_status_at timestamp with time zone,
+    do_not_call boolean not null default false,
+    do_not_email boolean not null default false,
+    on_dnc_registry boolean,
+    dnc_checked_at timestamp with time zone,
     constraint companies_lead_status_check check (lead_status in ('yellow', 'warm', 'green'))
 );
 

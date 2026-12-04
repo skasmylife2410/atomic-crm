@@ -33,7 +33,7 @@ export const LEAD_STATUSES: LeadStatusOption[] = [
 const RANK: Record<LeadStatus, number> = { green: 0, warm: 1, yellow: 2 };
 
 export const leadStatusOption = (
-  value: LeadStatus | null | undefined,
+  value: string | null | undefined,
 ): LeadStatusOption | undefined =>
   LEAD_STATUSES.find((option) => option.value === value);
 

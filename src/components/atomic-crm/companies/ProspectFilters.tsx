@@ -2,13 +2,20 @@ import { cn } from "@/lib/utils";
 
 import { DISTANCE_PRESETS } from "../geo/distance";
 import { useConfigurationContext } from "../root/ConfigurationContext";
-import { ADDED_PRESETS, type ProspectFilter } from "./prospectFilters";
+import {
+  ADDED_PRESETS,
+  CALLING_OPTIONS,
+  WEBSITE_OPTIONS,
+  type CallingFilter,
+  type ProspectFilter,
+  type WebsiteFilter,
+} from "./prospectFilters";
 
 // Same height as the search field and the two list actions above the rows.
 const SELECT =
   "h-11 min-w-0 flex-1 rounded-lg border border-input bg-background px-3 text-sm";
 
-/** Phone filters for the prospect list: distance from home base, type of business, date added. */
+/** Phone filters for the prospect list: distance, type of business, date added, website, calling. */
 export const ProspectFilters = ({
   filter,
   onChange,
@@ -73,6 +80,46 @@ export const ProspectFilters = ({
           {ADDED_PRESETS.map((preset) => (
             <option key={preset.days} value={preset.days}>
               {preset.label}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="flex gap-2">
+        <select
+          aria-label="Website"
+          value={filter.website ?? ""}
+          onChange={(e) =>
+            onChange({
+              ...filter,
+              website: (e.target.value || undefined) as
+                WebsiteFilter | undefined,
+            })
+          }
+          className={SELECT}
+        >
+          <option value="">Website or not</option>
+          {WEBSITE_OPTIONS.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+        <select
+          aria-label="Calling"
+          value={filter.calling ?? ""}
+          onChange={(e) =>
+            onChange({
+              ...filter,
+              calling: (e.target.value || undefined) as
+                CallingFilter | undefined,
+            })
+          }
+          className={SELECT}
+        >
+          <option value="">Any number</option>
+          {CALLING_OPTIONS.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
             </option>
           ))}
         </select>

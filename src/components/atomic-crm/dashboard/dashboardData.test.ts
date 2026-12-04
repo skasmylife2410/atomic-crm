@@ -29,6 +29,7 @@ describe("dashboard data", () => {
     expect(lists.map((list) => list.id)).toEqual([
       "green",
       "warm",
+      "call-next",
       "no-next-step",
       "yellow",
       "unrated",
@@ -36,6 +37,28 @@ describe("dashboard data", () => {
     expect(ids("green")).toEqual([1]);
     expect(ids("no-next-step")).toEqual([2, 3]);
     expect(ids("unrated")).toEqual([4]);
+  });
+
+  it("puts businesses with no website and a clear number in Call next", () => {
+    // Arrange
+    const companies = [
+      { ...company(1, null), phone_number: "773-555-0001" },
+      { ...company(2, null), phone_number: "773-555-0002", do_not_call: true },
+      {
+        ...company(3, "warm"),
+        phone_number: "773-555-0003",
+        website: "https://three.example",
+      },
+      { ...company(4, null), phone_number: "" },
+    ];
+
+    // Act
+    const lists = buildSmartLists(companies, []);
+
+    // Assert
+    expect(
+      lists.find((list) => list.id === "call-next")!.companies.map((c) => c.id),
+    ).toEqual([1]);
   });
 
   it("counts follow-ups due by tonight, including late ones, but not tomorrow's", () => {

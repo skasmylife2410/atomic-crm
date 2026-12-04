@@ -60,7 +60,7 @@ export type Company = {
   sector: string;
   size: 1 | 10 | 50 | 250 | 500;
   linkedin_url: string;
-  website: string;
+  website?: string | null;
   phone_number: string;
   /** A general address for the business, e.g. info@...; contacts carry their own. */
   email?: string | null;
@@ -79,6 +79,13 @@ export type Company = {
   nb_deals?: number;
   lead_status?: LeadStatus | null;
   lead_status_at?: string | null;
+  /** You or the owner decided this number is not to be called. */
+  do_not_call?: boolean;
+  /** The business asked not to get emails. */
+  do_not_email?: boolean;
+  /** Whether the number is on the National Do Not Call Registry; null until checked. */
+  on_dnc_registry?: boolean | null;
+  dnc_checked_at?: string | null;
 } & Pick<RaRecord, "id">;
 
 /** Where a walk-in lead stands after you talk to them: yellow (talked, not ready), warm, green (ready). */

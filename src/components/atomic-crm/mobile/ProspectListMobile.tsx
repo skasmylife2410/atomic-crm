@@ -1,10 +1,12 @@
-import { ChevronRight, Phone, Search, SlidersHorizontal } from "lucide-react";
+import { ChevronRight, Search, SlidersHorizontal } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
 import { Confirm } from "@/components/admin/confirm";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+import { CallButton } from "../calling/CallButton";
+import { CallMark, WebsiteMark } from "../calling/CallMarks";
 import { MobileContent } from "../layout/MobileContent";
 import MobileHeader from "../layout/MobileHeader";
 import { EmailBusinessesDialog } from "../companies/EmailBusinessesDialog";
@@ -185,11 +187,13 @@ export const ProspectListMobile = () => {
                       <div className="truncate text-xs text-muted-foreground">
                         {summaryOf(company) || company.city}
                       </div>
-                      <div className="mt-1 flex items-center gap-3">
+                      <div className="mt-1 flex items-center gap-3 overflow-hidden whitespace-nowrap">
                         <LeadDot status={company.lead_status} />
                         <PriorityMark priority={priorityOf(company)} />
+                        <WebsiteMark company={company} />
+                        <CallMark company={company} />
                         {deal ? (
-                          <span className="text-xs text-muted-foreground">
+                          <span className="truncate text-xs text-muted-foreground">
                             {stageLabel(deal.stage)}
                           </span>
                         ) : null}
@@ -197,15 +201,7 @@ export const ProspectListMobile = () => {
                     </div>
                     <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
                   </Link>
-                  {company.phone_number ? (
-                    <a
-                      href={`tel:${company.phone_number.replace(/[^\d+]/g, "")}`}
-                      aria-label={`Call ${company.name}`}
-                      className="grid size-10 shrink-0 place-items-center rounded-full border border-border"
-                    >
-                      <Phone className="size-4" />
-                    </a>
-                  ) : null}
+                  <CallButton company={company} />
                 </li>
               );
             })}

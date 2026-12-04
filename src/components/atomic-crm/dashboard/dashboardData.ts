@@ -1,10 +1,11 @@
 import type { Identifier } from "ra-core";
 
+import { isCallNext } from "../calling/callCheck";
 import { LEAD_STATUSES } from "../leads/leadStatus";
 import { isDueToday, isOverdue } from "../tasks/tasksPredicate";
 import type { Company, Deal, LeadStatus, Task } from "../types";
 
-export type SmartListId = LeadStatus | "no-next-step" | "unrated";
+export type SmartListId = LeadStatus | "call-next" | "no-next-step" | "unrated";
 
 export interface SmartList {
   id: SmartListId;
@@ -15,7 +16,8 @@ export interface SmartList {
 
 /**
  * Saved views of the businesses, in the order to work them (Follow Up Boss style):
- * ready to buy, interested, rated but with nothing planned, not ready, not rated.
+ * ready to buy, interested, worth a call, rated but with nothing planned, not
+ * ready, not rated.
  * Companies keep the order they come in.
  */
 export const buildSmartLists = (
@@ -39,6 +41,12 @@ export const buildSmartLists = (
   return [
     byStatus("green"),
     byStatus("warm"),
+    {
+      id: "call-next",
+      label: "Call next",
+      hint: "No website yet, and the number is clear to call",
+      companies: companies.filter(isCallNext),
+    },
     {
       id: "no-next-step",
       label: "No next step",

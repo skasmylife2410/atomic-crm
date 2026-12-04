@@ -34,6 +34,9 @@ export const generateCompanies = (db: Db, size = 55): Required<Company>[] => {
       [10, 4, 4, 2],
     ) as LeadStatus | null;
     const isNearby = weightedBoolean(80);
+    // Most leads have no website yet: that is why they are leads.
+    const hasWebsite = weightedBoolean(40);
+    const isChecked = weightedBoolean(60);
     return {
       id,
       name: name,
@@ -46,7 +49,7 @@ export const generateCompanies = (db: Db, size = 55): Required<Company>[] => {
       linkedin_url: `https://www.linkedin.com/company/${name
         .toLowerCase()
         .replace(regex, "_")}`,
-      website: internet.url(),
+      website: hasWebsite ? internet.url() : null,
       phone_number: phone.phoneNumber(),
       // Most small businesses list a general address; some list none.
       email: datatype.boolean()
@@ -62,6 +65,14 @@ export const generateCompanies = (db: Db, size = 55): Required<Company>[] => {
       lead_status_at: leadStatus
         ? randomDate(
             new Date(Date.now() - 30 * 24 * 60 * 60 * 1000),
+          ).toISOString()
+        : null,
+      do_not_call: weightedBoolean(5),
+      do_not_email: weightedBoolean(5),
+      on_dnc_registry: isChecked ? weightedBoolean(15) : null,
+      dnc_checked_at: isChecked
+        ? randomDate(
+            new Date(Date.now() - 20 * 24 * 60 * 60 * 1000),
           ).toISOString()
         : null,
       // at least 1/3rd of companies for Jane Doe
