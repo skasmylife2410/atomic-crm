@@ -11,6 +11,8 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import { PlanCards } from "../billing/PlanCards";
+import { FollowUps } from "../leads/FollowUps";
+import { LeadStatusPicker } from "../leads/LeadStatusPicker";
 import { useConfigurationContext } from "../root/ConfigurationContext";
 import type { Company, Deal, DealNote } from "../types";
 import { PriorityMark } from "./PriorityMark";
@@ -166,7 +168,7 @@ const DealNotes = ({ deal }: { deal: Deal }) => {
   );
 };
 
-/** Everything you need at the door: call, map, stage, payment link and notes. */
+/** Everything you need at the door: call, map, lead status, follow-ups, stage, payment link and notes. */
 export const CompanyDealPanel = ({ company }: { company: Company }) => {
   const { data: deals = [] } = useGetList<Deal>("deals", {
     pagination: { page: 1, perPage: 5 },
@@ -178,6 +180,8 @@ export const CompanyDealPanel = ({ company }: { company: Company }) => {
     <div className="mb-6 flex flex-col gap-5">
       <PriorityMark priority={priorityOf(company)} />
       <QuickActions company={company} />
+      <LeadStatusPicker company={company} />
+      <FollowUps company={company} />
       {deal ? (
         <>
           <StageSelect deal={deal} />

@@ -75,7 +75,12 @@ export type Company = {
   context_links?: string[];
   nb_contacts?: number;
   nb_deals?: number;
+  lead_status?: LeadStatus | null;
+  lead_status_at?: string | null;
 } & Pick<RaRecord, "id">;
+
+/** Where a walk-in lead stands after you talk to them: yellow (talked, not ready), warm, green (ready). */
+export type LeadStatus = "yellow" | "warm" | "green";
 
 export type WebsiteKind = "sample" | "client" | "own";
 
@@ -166,7 +171,9 @@ export type Tag = {
 };
 
 export type Task = {
-  contact_id: Identifier;
+  /** A task is about a contact, a business, or both. */
+  contact_id?: Identifier | null;
+  company_id?: Identifier | null;
   type: string;
   text: string;
   due_date: string;

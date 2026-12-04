@@ -62,6 +62,8 @@ export const defaultTaskTypes = [
   { value: "thank-you", label: "Thank you" },
   { value: "ship", label: "Ship" },
   { value: "call", label: "Call" },
+  { value: "visit", label: "Visit" },
+  { value: "text", label: "Text" },
 ];
 
 export const defaultConfiguration: ConfigurationContextValue = {

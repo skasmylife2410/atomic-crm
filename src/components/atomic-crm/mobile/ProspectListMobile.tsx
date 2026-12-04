@@ -5,37 +5,47 @@ import { cn } from "@/lib/utils";
 
 import { MobileContent } from "../layout/MobileContent";
 import MobileHeader from "../layout/MobileHeader";
+import { LEAD_STATUSES, byLeadStatus } from "../leads/leadStatus";
+import { LeadDot } from "../leads/LeadStatusPicker";
+import type { Company, LeadStatus } from "../types";
 import { PriorityMark } from "./PriorityMark";
-import { PRIORITIES, priorityOf, summaryOf, type Priority } from "./priority";
+import { priorityOf, summaryOf } from "./priority";
 import { useStageLabel } from "./StageLabel";
 import { useProspects } from "./useProspects";
 
-type Filter = "All" | Priority;
-const FILTERS: Filter[] = ["All", ...PRIORITIES];
+type Filter = "all" | LeadStatus | "unrated";
+const FILTERS: { value: Filter; label: string }[] = [
+  { value: "all", label: "All" },
+  ...LEAD_STATUSES.map((s) => ({ value: s.value, label: s.label })),
+  { value: "unrated", label: "Not rated" },
+];
+
+const matches = (c: Company, f: Filter): boolean =>
+  f === "all" || (f === "unrated" ? !c.lead_status : c.lead_status === f);
 
 export const ProspectListMobile = () => {
   const { companies, dealByCompany, isPending } = useProspects();
   const stageLabel = useStageLabel();
-  const [filter, setFilter] = useState<Filter>("All");
+  const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
 
   const counts = Object.fromEntries(
     FILTERS.map((f) => [
-      f,
-      f === "All"
-        ? companies.length
-        : companies.filter((c) => priorityOf(c) === f).length,
+      f.value,
+      companies.filter((c) => matches(c, f.value)).length,
     ]),
   );
   const q = query.trim().toLowerCase();
   const visible = companies.filter(
     (c) =>
-      (filter === "All" || priorityOf(c) === filter) &&
+      matches(c, filter) &&
       (!q ||
         c.name.toLowerCase().includes(q) ||
         (c.address ?? "").toLowerCase().includes(q) ||
         (c.description ?? "").toLowerCase().includes(q)),
   );
+  // Stable sort keeps the research priority order inside each lead status.
+  visible.sort(byLeadStatus);
 
   return (
     <>
@@ -57,18 +67,19 @@ export const ProspectListMobile = () => {
         <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1">
           {FILTERS.map((f) => (
             <button
-              key={f}
+              key={f.value}
               type="button"
-              onClick={() => setFilter(f)}
-              aria-pressed={filter === f}
+              onClick={() => setFilter(f.value)}
+              aria-pressed={filter === f.value}
               className={cn(
                 "shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium",
-                filter === f
+                filter === f.value
                   ? "border-foreground bg-foreground text-background"
                   : "border-border",
               )}
             >
-              {f} <span className="tabular-nums opacity-70">{counts[f]}</span>
+              {f.label}{" "}
+              <span className="tabular-nums opacity-70">{counts[f.value]}</span>
             </button>
           ))}
         </div>
@@ -96,6 +107,7 @@ export const ProspectListMobile = () => {
                         {summaryOf(company) || company.city}
                       </div>
                       <div className="mt-1 flex items-center gap-3">
+                        <LeadDot status={company.lead_status} />
                         <PriorityMark priority={priorityOf(company)} />
                         {deal ? (
                           <span className="text-xs text-muted-foreground">

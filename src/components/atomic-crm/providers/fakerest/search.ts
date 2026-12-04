@@ -184,8 +184,9 @@ export async function getSearchResults(
               resource: "tasks",
               record_id: task.id,
               title: task.text?.slice(0, TITLE_LENGTH) ?? null,
-              subtitle: contactLabel(task.contact_id),
-              contact_id: task.contact_id,
+              subtitle:
+                task.contact_id != null ? contactLabel(task.contact_id) : null,
+              contact_id: task.contact_id ?? null,
               deal_id: null,
               date: task.created_at ?? null,
               content,

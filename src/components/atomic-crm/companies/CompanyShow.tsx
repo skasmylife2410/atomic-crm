@@ -24,6 +24,8 @@ import {
 
 import { useIsMobile } from "@/hooks/use-mobile";
 import { CompanyDealPanel } from "../mobile/CompanyDealPanel";
+import { FollowUps } from "../leads/FollowUps";
+import { LeadStatusPicker } from "../leads/LeadStatusPicker";
 import { cn } from "@/lib/utils";
 import { ActivityLog } from "../activity/ActivityLog";
 import { Avatar } from "../contacts/Avatar";
@@ -113,7 +115,13 @@ const CompanyShowContent = () => {
 
   return (
     <div className="mt-2 flex pb-2 gap-8">
-      <div className="flex-1">
+      <div className="flex-1 flex flex-col gap-4">
+        <Card>
+          <CardContent className="grid gap-6 lg:grid-cols-2">
+            <LeadStatusPicker company={record} />
+            <FollowUps company={record} />
+          </CardContent>
+        </Card>
         <Card>
           <CardContent>
             <div className="flex mb-3">

@@ -40,6 +40,8 @@ export const generateCompanies = (db: Db, size = 55): Required<Company>[] => {
       state_abbr: address.stateAbbr(),
       nb_contacts: 0,
       nb_deals: 0,
+      lead_status: null,
+      lead_status_at: null,
       // at least 1/3rd of companies for Jane Doe
       sales_id: datatype.number(2) === 0 ? 0 : random.arrayElement(db.sales).id,
       created_at: randomDate().toISOString(),
