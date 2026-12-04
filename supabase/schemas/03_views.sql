@@ -14,7 +14,8 @@ select
     null::json as contact,
     null::json as deal,
     null::json as contact_note,
-    null::json as deal_note
+    null::json as deal_note,
+    null::json as interaction
 from public.companies c
 union all
 select
@@ -27,7 +28,8 @@ select
     (to_jsonb(co.*) - 'fts')::json as contact,
     null::json as deal,
     null::json as contact_note,
-    null::json as deal_note
+    null::json as deal_note,
+    null::json as interaction
 from public.contacts co
 union all
 select
@@ -40,7 +42,8 @@ select
     null::json as contact,
     null::json as deal,
     (to_jsonb(cn.*) - 'fts')::json as contact_note,
-    null::json as deal_note
+    null::json as deal_note,
+    null::json as interaction
 from public.contact_notes cn
     left join public.contacts co on co.id = cn.contact_id
 union all
@@ -54,7 +57,8 @@ select
     null::json as contact,
     (to_jsonb(d.*) - 'fts')::json as deal,
     null::json as contact_note,
-    null::json as deal_note
+    null::json as deal_note,
+    null::json as interaction
 from public.deals d
 union all
 select
@@ -67,9 +71,24 @@ select
     null::json as contact,
     null::json as deal,
     null::json as contact_note,
-    (to_jsonb(dn.*) - 'fts')::json as deal_note
+    (to_jsonb(dn.*) - 'fts')::json as deal_note,
+    null::json as interaction
 from public.deal_notes dn
-    left join public.deals d on d.id = dn.deal_id;
+    left join public.deals d on d.id = dn.deal_id
+union all
+select
+    ('interaction.' || i.id || '.logged') as id,
+    'interaction.logged' as type,
+    i.date,
+    i.company_id,
+    i.sales_id,
+    null::json as company,
+    null::json as contact,
+    null::json as deal,
+    null::json as contact_note,
+    null::json as deal_note,
+    to_jsonb(i.*)::json as interaction
+from public.interactions i;
 
 create or replace view public.companies_summary with (security_invoker = on) as
 select

@@ -1,12 +1,13 @@
 import { Draggable } from "@hello-pangea/dnd";
-import { useRedirect, RecordContextProvider } from "ra-core";
+import { useRedirect, RecordContextProvider, useRecordContext } from "ra-core";
 import { ReferenceField } from "@/components/admin/reference-field";
 import { NumberField } from "@/components/admin/number-field";
 import { Card, CardContent } from "@/components/ui/card";
 
+import { CallMark, WebsiteMark } from "../calling/CallMarks";
 import { CompanyAvatar } from "../companies/CompanyAvatar";
 import { useConfigurationContext } from "../root/ConfigurationContext";
-import type { Deal } from "../types";
+import type { Company, Deal } from "../types";
 import { formatDealCategories } from "./dealUtils";
 
 export const DealCard = ({ deal, index }: { deal: Deal; index: number }) => {
@@ -87,9 +88,30 @@ export const DealCardContent = ({
               {deal.amount != null && deal.categories?.length ? ", " : ""}
               {formatDealCategories(dealCategories, deal.categories)}
             </p>
+            {deal.company_id != null ? (
+              <ReferenceField
+                source="company_id"
+                reference="companies"
+                link={false}
+              >
+                <CompanyMarks />
+              </ReferenceField>
+            ) : null}
           </CardContent>
         </Card>
       </RecordContextProvider>
     </div>
+  );
+};
+
+/** "No website" and "Do not call" under the card, read from the deal's company. */
+const CompanyMarks = () => {
+  const company = useRecordContext<Company>();
+  if (!company) return null;
+  return (
+    <p className="mt-1.5 flex items-center gap-3">
+      <WebsiteMark company={company} />
+      <CallMark company={company} />
+    </p>
   );
 };

@@ -1,8 +1,13 @@
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Mail, MessageSquare } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+import { CallButton } from "../calling/CallButton";
+import { CallMark, WebsiteMark } from "../calling/CallMarks";
+import { EmailBusinessesDialog } from "../companies/EmailBusinessesDialog";
+import { TextBusinessesDialog } from "../interactions/TextBusinessesDialog";
 import { MobileContent } from "../layout/MobileContent";
 import MobileHeader from "../layout/MobileHeader";
 import { useConfigurationContext } from "../root/ConfigurationContext";
@@ -15,6 +20,7 @@ export const PipelineMobile = () => {
   const { dealStages, dealCategories } = useConfigurationContext();
   const { companies, deals, isPending } = useProspects();
   const [stage, setStage] = useState<string>(dealStages[0]?.value ?? "");
+  const [reaching, setReaching] = useState<"email" | "text" | null>(null);
 
   const companyById = new Map(companies.map((c) => [c.id, c]));
   const planLabel = (value?: string) =>
@@ -26,6 +32,7 @@ export const PipelineMobile = () => {
       Boolean(x.company),
     )
     .sort((a, b) => byPriorityThenName(a.company, b.company));
+  const stageCompanies = inStage.map((x) => x.company);
 
   return (
     <>
@@ -55,6 +62,36 @@ export const PipelineMobile = () => {
             );
           })}
         </div>
+        {inStage.length > 0 ? (
+          <div className="mb-3 grid grid-cols-2 gap-2">
+            <Button
+              variant="outline"
+              className="h-11"
+              onClick={() => setReaching("text")}
+            >
+              <MessageSquare />
+              Text {inStage.length}
+            </Button>
+            <Button
+              variant="outline"
+              className="h-11"
+              onClick={() => setReaching("email")}
+            >
+              <Mail />
+              Email {inStage.length}
+            </Button>
+          </div>
+        ) : null}
+        <TextBusinessesDialog
+          companies={stageCompanies}
+          open={reaching === "text"}
+          onClose={() => setReaching(null)}
+        />
+        <EmailBusinessesDialog
+          companies={stageCompanies}
+          open={reaching === "email"}
+          onClose={() => setReaching(null)}
+        />
         {isPending ? null : inStage.length === 0 ? (
           <p className="py-10 text-center text-sm text-muted-foreground">
             Nothing in this stage yet.
@@ -62,15 +99,17 @@ export const PipelineMobile = () => {
         ) : (
           <ul className="divide-y divide-border">
             {inStage.map(({ deal, company }) => (
-              <li key={deal.id}>
+              <li key={deal.id} className="flex items-center gap-2 py-3">
                 <Link
                   to={`/companies/${company.id}/show`}
-                  className="flex items-center gap-2 py-3"
+                  className="flex min-w-0 flex-1 items-center gap-2"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="truncate font-medium">{company.name}</div>
-                    <div className="mt-1 flex items-center gap-3">
+                    <div className="mt-1 flex items-center gap-3 overflow-hidden whitespace-nowrap">
                       <PriorityMark priority={priorityOf(company)} />
+                      <WebsiteMark company={company} />
+                      <CallMark company={company} />
                       <span className="truncate text-xs text-muted-foreground">
                         {planLabel(deal.categories?.[0])}
                       </span>
@@ -78,6 +117,7 @@ export const PipelineMobile = () => {
                   </div>
                   <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
                 </Link>
+                <CallButton company={company} />
               </li>
             ))}
           </ul>

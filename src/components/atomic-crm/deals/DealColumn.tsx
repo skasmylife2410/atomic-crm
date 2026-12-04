@@ -1,7 +1,12 @@
 import { Droppable } from "@hello-pangea/dnd";
+import { Mail } from "lucide-react";
+import { useGetManyAggregate } from "ra-core";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
 
+import { EmailBusinessesDialog } from "../companies/EmailBusinessesDialog";
 import { useConfigurationContext } from "../root/ConfigurationContext";
-import type { Deal } from "../types";
+import type { Company, Deal } from "../types";
 import { findDealLabel } from "./dealUtils";
 import { DealCard } from "./DealCard";
 
@@ -29,6 +34,7 @@ export const DealColumn = ({
             minimumSignificantDigits: 3,
           })}
         </p>
+        <EmailStageButton deals={deals} />
       </div>
       <Droppable droppableId={stage}>
         {(droppableProvided, snapshot) => (
@@ -47,5 +53,35 @@ export const DealColumn = ({
         )}
       </Droppable>
     </div>
+  );
+};
+
+/** Write one email to every business in this stage, from the mail app with everyone in BCC. */
+const EmailStageButton = ({ deals }: { deals: Deal[] }) => {
+  const [open, setOpen] = useState(false);
+  const ids = [...new Set(deals.map((d) => d.company_id).filter(Boolean))];
+  const { data: companies = [] } = useGetManyAggregate<Company>(
+    "companies",
+    { ids },
+    { enabled: ids.length > 0 },
+  );
+  if (ids.length === 0) return null;
+  return (
+    <>
+      <Button
+        variant="ghost"
+        size="sm"
+        className="mt-1 h-7 text-xs text-muted-foreground"
+        onClick={() => setOpen(true)}
+      >
+        <Mail className="size-3.5" />
+        Email {ids.length}
+      </Button>
+      <EmailBusinessesDialog
+        companies={companies}
+        open={open}
+        onClose={() => setOpen(false)}
+      />
+    </>
   );
 };

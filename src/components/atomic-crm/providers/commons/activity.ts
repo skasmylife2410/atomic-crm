@@ -6,6 +6,7 @@ import {
   CONTACT_NOTE_CREATED,
   DEAL_CREATED,
   DEAL_NOTE_CREATED,
+  INTERACTION_LOGGED,
 } from "../../consts";
 import type {
   Activity,
@@ -14,6 +15,7 @@ import type {
   ContactNote,
   Deal,
   DealNote,
+  Interaction,
 } from "../../types";
 
 // FIXME: Requires 5 large queries to get the latest activities.
@@ -37,14 +39,20 @@ export async function getActivityLog(
     filter["sales_id@in"] = `(${salesId})`;
   }
 
-  const [newCompanies, newContactsAndNotes, newDealsAndNotes] =
+  const [newCompanies, newContactsAndNotes, newDealsAndNotes, interactions] =
     await Promise.all([
       getNewCompanies(dataProvider, companyFilter),
       getNewContactsAndNotes(dataProvider, filter),
       getNewDealsAndNotes(dataProvider, filter),
+      getInteractions(dataProvider, filter),
     ]);
   return (
-    [...newCompanies, ...newContactsAndNotes, ...newDealsAndNotes]
+    [
+      ...newCompanies,
+      ...newContactsAndNotes,
+      ...newDealsAndNotes,
+      ...interactions,
+    ]
       // sort by date desc
       .sort(
         (a, b) =>
@@ -181,4 +189,26 @@ async function getNewDealsAndNotes(
   }));
 
   return [...newDeals, ...newDealNotes];
+}
+
+async function getInteractions(
+  dataProvider: DataProvider,
+  filter: any,
+): Promise<Activity[]> {
+  const { data: interactions } = await dataProvider.getList<Interaction>(
+    "interactions",
+    {
+      filter,
+      pagination: { page: 1, perPage: 250 },
+      sort: { field: "date", order: "DESC" },
+    },
+  );
+  return interactions.map((interaction) => ({
+    id: `interaction.${interaction.id}.logged`,
+    type: INTERACTION_LOGGED,
+    company_id: interaction.company_id,
+    sales_id: interaction.sales_id,
+    interaction,
+    date: interaction.date,
+  }));
 }

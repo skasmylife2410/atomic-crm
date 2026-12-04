@@ -26,6 +26,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { CompanyDealPanel } from "../mobile/CompanyDealPanel";
 import { FollowUps } from "../leads/FollowUps";
 import { CallingSection } from "../calling/CallingSection";
+import { ReachOut } from "../interactions/ReachOut";
 import { LeadStatusPicker } from "../leads/LeadStatusPicker";
 import { cn } from "@/lib/utils";
 import { ActivityLog } from "../activity/ActivityLog";
@@ -119,6 +120,15 @@ const CompanyShowContent = () => {
       <div className="flex-1 flex flex-col gap-4">
         <Card>
           <CardContent className="grid gap-6 lg:grid-cols-2">
+            <section
+              className="flex flex-col gap-2"
+              aria-labelledby="reach-out"
+            >
+              <h3 id="reach-out" className="text-sm font-semibold">
+                Reach out
+              </h3>
+              <ReachOut company={record} />
+            </section>
             <LeadStatusPicker company={record} />
             <FollowUps company={record} />
             <CallingSection company={record} />

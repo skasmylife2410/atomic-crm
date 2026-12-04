@@ -7,6 +7,7 @@ import type {
   CONTACT_NOTE_CREATED,
   DEAL_CREATED,
   DEAL_NOTE_CREATED,
+  INTERACTION_LOGGED,
 } from "./consts";
 
 export type SignUpData = {
@@ -106,6 +107,19 @@ export type Website = {
   description?: string | null;
   sales_id?: Identifier;
   created_at: string;
+} & Pick<RaRecord, "id">;
+
+export type InteractionKind = "call" | "text" | "email" | "visit";
+
+/** One touch with a business: a call, a text, an email or a visit, with how it went. */
+export type Interaction = {
+  company_id: Identifier;
+  contact_id?: Identifier | null;
+  sales_id?: Identifier | null;
+  kind: InteractionKind;
+  outcome?: string | null;
+  note?: string | null;
+  date: string;
 } & Pick<RaRecord, "id">;
 
 export type EmailAndType = {
@@ -231,6 +245,14 @@ export type ActivityDealNoteCreated = {
   date: string;
 };
 
+export type ActivityInteractionLogged = {
+  type: typeof INTERACTION_LOGGED;
+  company_id: Identifier;
+  sales_id?: Identifier | null;
+  interaction: Interaction;
+  date: string;
+};
+
 export type Activity = RaRecord &
   (
     | ActivityCompanyCreated
@@ -238,6 +260,7 @@ export type Activity = RaRecord &
     | ActivityContactNoteCreated
     | ActivityDealCreated
     | ActivityDealNoteCreated
+    | ActivityInteractionLogged
   );
 
 export interface RAFile {

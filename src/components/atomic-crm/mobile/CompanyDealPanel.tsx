@@ -1,4 +1,3 @@
-import { Globe, MapPin, Phone, PhoneOff } from "lucide-react";
 import {
   useCreate,
   useGetIdentity,
@@ -7,87 +6,18 @@ import {
   useUpdate,
 } from "ra-core";
 import { useState } from "react";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 import { PlanCards } from "../billing/PlanCards";
-import {
-  CALL_LABELS,
-  callVerdict,
-  canCall,
-  telHref,
-} from "../calling/callCheck";
 import { CallingSection } from "../calling/CallingSection";
+import { InteractionList } from "../interactions/InteractionList";
+import { ReachOut } from "../interactions/ReachOut";
 import { FollowUps } from "../leads/FollowUps";
 import { LeadStatusPicker } from "../leads/LeadStatusPicker";
 import { useConfigurationContext } from "../root/ConfigurationContext";
 import type { Company, Deal, DealNote } from "../types";
 import { PriorityMark } from "./PriorityMark";
 import { priorityOf } from "./priority";
-
-const mapsUrl = (c: Company) =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    [c.name, c.address, c.city, c.state_abbr, c.zipcode]
-      .filter(Boolean)
-      .join(", "),
-  )}`;
-
-const CallAction = ({ company }: { company: Company }) => {
-  const verdict = callVerdict(company);
-  if (verdict === "no-number") return <span />;
-  if (!canCall(company)) {
-    return (
-      <span
-        role="img"
-        aria-label={CALL_LABELS[verdict]}
-        className={cn(
-          buttonVariants({ variant: "outline" }),
-          "h-11 border-dashed text-muted-foreground",
-        )}
-      >
-        <PhoneOff />
-        Do not call
-      </span>
-    );
-  }
-  return (
-    <a
-      className={cn(buttonVariants(), "h-11")}
-      href={telHref(company.phone_number)}
-    >
-      <Phone />
-      Call
-    </a>
-  );
-};
-
-const QuickActions = ({ company }: { company: Company }) => (
-  <div className="grid grid-cols-3 gap-2">
-    <CallAction company={company} />
-    <a
-      className={cn(buttonVariants({ variant: "outline" }), "h-11")}
-      href={mapsUrl(company)}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <MapPin />
-      Map
-    </a>
-    {company.website ? (
-      <a
-        className={cn(buttonVariants({ variant: "outline" }), "h-11")}
-        href={company.website}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <Globe />
-        Site
-      </a>
-    ) : (
-      <span />
-    )}
-  </div>
-);
 
 const StageSelect = ({ deal }: { deal: Deal }) => {
   const { dealStages } = useConfigurationContext();
@@ -194,7 +124,7 @@ const DealNotes = ({ deal }: { deal: Deal }) => {
   );
 };
 
-/** Everything you need at the door: call, map, lead status, follow-ups, stage, payment link and notes. */
+/** Everything you need at the door: call, text, email, map, lead status, follow-ups, last touches, stage, payment link and notes. */
 export const CompanyDealPanel = ({ company }: { company: Company }) => {
   const { data: deals = [] } = useGetList<Deal>("deals", {
     pagination: { page: 1, perPage: 5 },
@@ -205,10 +135,11 @@ export const CompanyDealPanel = ({ company }: { company: Company }) => {
   return (
     <div className="mb-6 flex flex-col gap-5">
       <PriorityMark priority={priorityOf(company)} />
-      <QuickActions company={company} />
+      <ReachOut company={company} />
       <LeadStatusPicker company={company} />
       <CallingSection company={company} />
       <FollowUps company={company} />
+      <InteractionList company={company} />
       {deal ? (
         <>
           <StageSelect deal={deal} />
