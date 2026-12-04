@@ -10,6 +10,14 @@ describe("prospect priority", () => {
     expect(priorityOf(company("B", "Warm · Unclear – verify"))).toBe("Warm");
   });
 
+  it("accepts the shown words too, so High means Hot and Medium means Warm", () => {
+    expect(priorityOf(company("E", "High · No site found"))).toBe("Hot");
+    expect(priorityOf(company("F", "Medium · Unclear"))).toBe("Warm");
+    expect(summaryOf(company("E", "High · No site found"))).toBe(
+      "No site found",
+    );
+  });
+
   it("treats anything else as unrated", () => {
     expect(priorityOf(company("C", "Great bakery"))).toBe("Unrated");
     expect(priorityOf(company("D", ""))).toBe("Unrated");
