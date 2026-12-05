@@ -57,27 +57,30 @@ h2{font-weight:900;font-size:clamp(30px,7vw,48px);line-height:1.04;letter-spacin
 .card .btn{margin-top:8px;justify-self:start}
 
 /* Pricing */
-.toggle{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;margin-bottom:24px}
-.toggle button{all:unset;cursor:pointer;font-weight:800;font-size:15px;padding:10px 16px}
-.toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.plans{display:grid;gap:14px}
-.plan{border:1.5px solid var(--line);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:12px;background:#fff;position:relative}
-.plan.star{border-color:var(--ink);box-shadow:0 18px 40px -28px rgba(0,0,0,.45)}
-.plan .pop{position:absolute;top:-12px;left:20px;background:var(--mark);color:#fff;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px}
-.plan h3{font-size:22px;font-weight:900}
-.plan .tagline{color:var(--muted);font-size:15px;margin-top:-8px}
-.price{display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
-.price .big{font-size:44px;font-weight:900;letter-spacing:-.02em}
-.price .per{color:var(--muted);font-weight:600}
-.setup{font-size:15px;font-weight:600;min-height:1.5em}
-.plan ul{list-style:none;display:grid;gap:8px;font-size:15px}
-.plan li{display:grid;grid-template-columns:18px 1fr;gap:8px;align-items:start}
-.plan li svg{width:18px;height:18px;margin-top:3px}
-.plan .btn{width:100%;margin-top:auto}
+/* Plans: Figma Simple Design System "Card Grid Pricing" */
+.toggle{display:inline-flex;gap:8px;margin-bottom:32px}
+.toggle button{all:unset;cursor:pointer;font-size:16px;line-height:1;padding:9px 10px;border-radius:8px;color:#1E1E1E}
+.toggle button[aria-pressed="true"]{background:#EDEDEB;font-weight:700}
+.plans{display:grid;gap:16px}
+.plan{border:1px solid #D9D9D9;border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:16px;background:#fff;color:#1E1E1E;position:relative}
+.plan.star{background:#2C2C2C;border-color:#2C2C2C;color:#F5F5F5}
+.plan .pop{position:absolute;top:-12px;left:24px;background:var(--mark);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.phead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.plan h3{font-size:24px;font-weight:600;line-height:1.2}
+.price{display:flex;align-items:flex-end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price .cur{font-size:18px;font-weight:700;align-self:flex-start;line-height:1.1}
+.price .big{font-size:36px;font-weight:700;line-height:1}
+.price .per{font-size:14px;margin-left:3px;line-height:1.4}
+.plan .tagline{color:var(--muted);font-size:15px}
+.setup{font-size:15px;font-weight:600}
+.plan.star .tagline{color:#C9C9C9}
+.plan ul{list-style:disc;padding-left:20px;display:grid;gap:12px;font-size:16px;line-height:1.4;color:var(--muted)}
+.plan.star ul{color:#F5F5F5}
+.plan .btn{width:100%;margin-top:auto;min-height:44px;border-radius:8px;font-weight:600;font-size:16px;background:#2C2C2C;border:1px solid #2C2C2C;color:#F5F5F5}
+.plan.star .btn{background:#E3E3E3;border-color:#767676;color:#1E1E1E}
 .terms{margin-top:22px;font-size:14px;color:var(--muted);max-width:70ch}
 .terms a{font-weight:700;color:var(--ink)}
 .addon{margin-top:14px;font-size:15px}
-.addon a{font-weight:700}
 
 /* How it works */
 .steps{display:grid;gap:12px;counter-reset:s}
@@ -100,12 +103,18 @@ footer a{color:#fff}
 
 @media (min-width:760px){
   .work{grid-template-columns:repeat(2,1fr)}
-  .plans{grid-template-columns:repeat(2,1fr)}
+  .plans{grid-template-columns:repeat(2,1fr);gap:24px}
+  .plan{padding:32px;gap:24px;align-items:center;text-align:center}
+  .plan .pop{left:50%;transform:translateX(-50%)}
+  .phead{flex-direction:column;align-items:center;gap:16px}
+  .price .cur{font-size:24px}
+  .price .big{font-size:48px}
+  .plan ul{align-self:stretch;text-align:left}
   .steps{grid-template-columns:repeat(3,1fr)}
   .step{grid-template-columns:1fr}
 }
 @media (min-width:1040px){
-  .plans{grid-template-columns:repeat(3,1fr)}
+  .plans{grid-template-columns:repeat(3,1fr);gap:64px}
   .work{grid-template-columns:repeat(3,1fr)}
 }
 </style>
@@ -161,9 +170,9 @@ footer a{color:#fff}
       <div class="toggle" role="group" aria-label="Payment option">
         <button type="button" data-mode="zero" aria-pressed="true" data-i="tZero">$0 setup</button>
         <button type="button" data-mode="m2m" aria-pressed="false" data-i="tM2m">Month to month</button>
+        <button type="button" data-mode="year" aria-pressed="false" data-i="tYear">Yearly</button>
       </div>
       <div class="plans" id="plansGrid"></div>
-      <p class="addon" id="yearly"></p>
       <p class="addon" data-i="addon">Add-on: monthly social media graphics, $99/month.</p>
       <p class="terms" data-i="terms">12-month plan: $0 setup, and after 12 months it continues month to month. Leaving before 12 months means paying only the unused part of the setup fee. Month to month: cancel any time with 30 days&#39; notice. Yearly plans renew each year unless you cancel 30 days before. <a href="/agreement">Read the agreement</a>.</p>
     </div>
@@ -202,7 +211,6 @@ footer a{color:#fff}
 </footer>
 
 <script>
-var CHECK = '<svg viewBox="0 0 18 18" fill="none" stroke="#C8102E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>';
 var PLANS = [
   { id:"starter", name:"Starter", star:false,
     zero:{ month:39, fee:0, link:"https://buy.stripe.com/bJe28l8VvgVD8ivcop1Jm07" },
@@ -229,7 +237,7 @@ var T = {
     workK:"Our work", workH:"Made for businesses like yours", workP:"Tap a site to open it. Scroll it on your phone — that's how your customers will see yours.",
     tag1:"Nail salon · Archer Ave · sample concept", desc1:"A manicure that paints itself as you scroll, a spa scene, and a big ¡Hablamos español!", open:"Open the site",
     plansK:"Plans", plansH:"Pick your plan", plansP:"Every plan includes a site in English &amp; Spanish, your own domain, hosting, security and changes by text. You pay nothing until you approve your website.",
-    tZero:"$0 setup", tM2m:"Month to month", per:"/mo", setupFee:"+ ${fee} one-time setup", noSetup:"$0 setup · 12-month plan", yearly:"Pay the year up front and get 2 months free:", perYear:" a year", pop:"Most popular", choose:"Choose ",
+    tZero:"$0 setup", tM2m:"Month to month", per:"/ mo", setupFee:"+ ${fee} one-time setup", noSetup:"$0 setup · 12-month plan", tYear:"Yearly", perYr:"/ yr", yearNote:"Paid yearly · 2 months free", pop:"Most popular", choose:"Choose ",
     addon:"Add-on: monthly social media graphics, $99/month.",
     terms:"12-month plan: $0 setup, and after 12 months it continues month to month. Leaving before 12 months means paying only the unused part of the setup fee. Month to month: cancel any time with 30 days&#39; notice. Yearly plans renew each year unless you cancel 30 days before. <a href=\"/agreement\">Read the agreement</a>.",
     howK:"How it works", howH:"Live in about a week", s1h:"We build a free sample", s1p:"From your sign, your photos and your reviews.", s2h:"You pick a plan", s2p:"Pay securely with Stripe, right from your phone.", s3h:"We launch it", s3p:"On your own domain, and we keep it up to date.",
@@ -243,7 +251,7 @@ var T = {
     workK:"Trabajos", workH:"Hechas para negocios como el suyo", workP:"Toque una página para abrirla. Deslícela en su celular — así verán sus clientes la suya.",
     tag1:"Salón de uñas · Archer Ave · muestra de concepto", desc1:"Una manicure que se pinta sola al deslizar, una escena de spa y un gran ¡Hablamos español!", open:"Abrir la página",
     plansK:"Planes", plansH:"Escoja su plan", plansP:"Todos los planes incluyen una página en inglés y español, su propio dominio, hosting, seguridad y cambios por texto. No paga nada hasta que apruebe su página.",
-    tZero:"$0 instalación", tM2m:"Mes a mes", per:"/mes", setupFee:"+ ${fee} de instalación (una vez)", noSetup:"$0 de instalación · plan de 12 meses", yearly:"Pague el año por adelantado y reciba 2 meses gratis:", perYear:" al año", pop:"El más popular", choose:"Escoger ",
+    tZero:"$0 instalación", tM2m:"Mes a mes", per:"/ mes", setupFee:"+ ${fee} de instalación (una vez)", noSetup:"$0 de instalación · plan de 12 meses", tYear:"Anual", perYr:"/ año", yearNote:"Pago anual · 2 meses gratis", pop:"El más popular", choose:"Escoger ",
     addon:"Extra: diseños mensuales para redes sociales, $99/mes.",
     terms:"Plan de 12 meses: $0 de instalación, y después de 12 meses sigue mes a mes. Si lo deja antes de 12 meses, paga solo la parte no usada de la instalación. Mes a mes: cancele cuando quiera con 30 días de aviso. Los planes anuales se renuevan cada año a menos que cancele 30 días antes. <a href=\"/agreement\">Leer el contrato</a>.",
     howK:"Cómo funciona", howH:"Lista en una semana, más o menos", s1h:"Hacemos una muestra gratis", s1p:"Con su letrero, sus fotos y sus reseñas.", s2h:"Usted escoge un plan", s2p:"Paga seguro con Stripe, desde su celular.", s3h:"La publicamos", s3p:"En su propio dominio, y la mantenemos al día.",
@@ -257,18 +265,18 @@ var lang = "en", mode = "zero";
 function renderPlans(){
   var t = T[lang], html = "";
   PLANS.forEach(function(p){
-    var o = p[mode], c = p[lang];
+    var c = p[lang], yr = mode === "year", o = yr ? p.year : p[mode];
+    var amount = yr ? p.year.price : o.month;
+    var note = yr ? t.yearNote : (o.fee ? t.setupFee.replace("{fee}", o.fee.toLocaleString("en-US")) : t.noSetup);
     html += '<article class="plan' + (p.star ? " star" : "") + '">' + (p.star ? '<span class="pop">' + t.pop + '</span>' : "") +
-      '<h3>' + p.name + '</h3><div class="tagline">' + c.tag + '</div>' +
-      '<div class="price"><span class="big">$' + o.month + '</span><span class="per">' + t.per + '</span></div>' +
-      '<div class="setup">' + (o.fee ? t.setupFee.replace("{fee}", o.fee.toLocaleString("en-US")) : t.noSetup) + '</div>' +
-      '<ul>' + c.items.map(function(i){ return "<li>" + CHECK + "<span>" + i + "</span></li>"; }).join("") + '</ul>' +
-      '<a class="btn' + (p.star ? " solid" : "") + '" href="' + o.link + '" rel="noopener">' + t.choose + p.name + '</a></article>';
+      '<div class="phead"><h3>' + p.name + '</h3>' +
+      '<div class="price"><span class="cur">$</span><span class="big">' + amount.toLocaleString("en-US") + '</span><span class="per">' + (yr ? t.perYr : t.per) + '</span></div></div>' +
+      '<div class="tagline">' + c.tag + '</div>' +
+      '<div class="setup">' + note + '</div>' +
+      '<ul>' + c.items.map(function(i){ return "<li>" + i + "</li>"; }).join("") + '</ul>' +
+      '<a class="btn" href="' + o.link + '" rel="noopener">' + t.choose + p.name + '</a></article>';
   });
   document.getElementById("plansGrid").innerHTML = html;
-  document.getElementById("yearly").innerHTML = t.yearly + " " + PLANS.map(function(p){
-    return '<a href="' + p.year.link + '" rel="noopener">' + p.name + " $" + p.year.price.toLocaleString("en-US") + "</a>";
-  }).join(" · ") + t.perYear + ".";
 }
 function render(){
   var t = T[lang];
