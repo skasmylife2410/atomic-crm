@@ -5,6 +5,8 @@ export type BillingPlan = {
   label: string;
   setup_cents: number;
   monthly_cents: number;
+  /** Set on prepaid yearly plans, which have no setup or monthly fee. */
+  yearly_cents?: number | null;
   payment_link_url: string | null;
   sort: number;
   active: boolean;

@@ -1,5 +1,5 @@
 import { Copy, ExternalLink, MessageSquare, Share2 } from "lucide-react";
-import { useGetList, useNotify, type Identifier } from "ra-core";
+import { useGetList, useGetOne, useNotify, type Identifier } from "ra-core";
 import { useState } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -12,7 +12,7 @@ import {
 import { cn } from "@/lib/utils";
 
 import type { Deal } from "../types";
-import { paymentLinkFor, planSummary } from "./billingUtils";
+import { paymentLinkFor, paymentMessage, planSummary } from "./billingUtils";
 import type { BillingPlan } from "./types";
 
 const DEAL_QUERY = {
@@ -39,10 +39,13 @@ export const SendLinkDialog = ({
   const { data: deals } = useGetList<Deal>("deals", DEAL_QUERY, {
     enabled: open && dealId == null,
   });
+  const { data: deal } = useGetOne<Deal>(
+    "deals",
+    { id: selected },
+    { enabled: open && selected !== "" },
+  );
   const link = paymentLinkFor(plan, selected || null);
-  const message = link
-    ? `Sexy Nails website – ${plan.label} (${planSummary(plan)}). Pay securely here: ${link}`
-    : "";
+  const message = link ? paymentMessage(plan, link, deal?.name) : "";
 
   const copy = async () => {
     if (!link) return;

@@ -9,11 +9,34 @@ export const formatCents = (cents: number, currency = "usd") =>
     minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
   });
 
+/** What the customer pays, in the words used in the text message. */
 export const planSummary = (plan: BillingPlan) => {
+  if (plan.yearly_cents)
+    return `${formatCents(plan.yearly_cents)} for the year`;
   const monthly = `${formatCents(plan.monthly_cents)}/mo`;
   return plan.setup_cents > 0
     ? `${formatCents(plan.setup_cents)} today + ${monthly}`
     : `${monthly}, nothing down`;
+};
+
+/** The short price line on a plan card. */
+export const planPrice = (plan: BillingPlan) => {
+  if (plan.yearly_cents) return `${formatCents(plan.yearly_cents)}/yr`;
+  const monthly = `${formatCents(plan.monthly_cents)}/mo`;
+  return plan.setup_cents > 0
+    ? `${formatCents(plan.setup_cents)} + ${monthly}`
+    : `${monthly} · no setup fee`;
+};
+
+/** The text sent to the customer; names their business when the link is tied to a deal. */
+export const paymentMessage = (
+  plan: BillingPlan,
+  link: string,
+  dealName?: string | null,
+) => {
+  const business = dealName?.replace(/^Website – /, "").trim();
+  const subject = business ? `${business} website` : "Your website";
+  return `${subject} – ${plan.label} (${planSummary(plan)}). Pay securely here: ${link}`;
 };
 
 /** Stripe ties the checkout back to the deal through client_reference_id. */

@@ -11,6 +11,12 @@ const KIND_LABEL: Record<Payment["kind"], string> = {
   one_time: "One-time",
 };
 
+// Renewals of prepaid yearly plans arrive as "monthly" invoices; their plan ids end in "-year".
+const kindLabel = (p: Payment) =>
+  p.kind === "monthly" && p.plan_id?.endsWith("-year")
+    ? "Yearly"
+    : KIND_LABEL[p.kind];
+
 const dateOf = (p: Payment) =>
   new Date(p.paid_at ?? p.created_at).toLocaleDateString("en-US", {
     month: "short",
@@ -52,7 +58,7 @@ export const PaymentRows = ({
                 )}
               </div>
               <div className="text-xs text-muted-foreground">
-                {dateOf(p)} · {KIND_LABEL[p.kind]}
+                {dateOf(p)} · {kindLabel(p)}
                 {p.status === "failed" ? " · " : ""}
                 {p.status === "failed" ? (
                   <span className="font-medium text-destructive">Failed</span>

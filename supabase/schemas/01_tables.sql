@@ -286,6 +286,7 @@ create table public.billing_plans (
     label text not null,
     setup_cents integer not null default 0,
     monthly_cents integer not null default 0,
+    yearly_cents integer,
     payment_link_url text,
     stripe_payment_link_id text,
     sort smallint not null default 0,

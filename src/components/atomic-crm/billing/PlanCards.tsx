@@ -3,7 +3,7 @@ import { useGetList, type Identifier } from "ra-core";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
-import { formatCents } from "./billingUtils";
+import { planPrice } from "./billingUtils";
 import { SendLinkDialog } from "./SendLinkDialog";
 import type { BillingPlan } from "./types";
 
@@ -31,9 +31,7 @@ export const PlanCards = ({ dealId }: { dealId?: Identifier }) => {
             <div className="min-w-0">
               <div className="font-medium">{plan.label}</div>
               <div className="text-sm text-muted-foreground tabular-nums">
-                {plan.setup_cents > 0
-                  ? `${formatCents(plan.setup_cents)} + ${formatCents(plan.monthly_cents)}/mo`
-                  : `${formatCents(plan.monthly_cents)}/mo · no setup fee`}
+                {planPrice(plan)}
               </div>
             </div>
             <Button
