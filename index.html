@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Killer Design · Websites for Chicago small businesses</title>
-<meta name="description" content="Bilingual websites for local businesses on the South Side of Chicago. See your website before you pay. Plans from $29 a month.">
+<meta name="description" content="Bilingual websites for local businesses on the South Side of Chicago. See your website before you pay. Plans from $39 a month.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,6 +77,7 @@ h2{font-weight:900;font-size:clamp(30px,7vw,48px);line-height:1.04;letter-spacin
 .terms{margin-top:22px;font-size:14px;color:var(--muted);max-width:70ch}
 .terms a{font-weight:700;color:var(--ink)}
 .addon{margin-top:14px;font-size:15px}
+.addon a{font-weight:700}
 
 /* How it works */
 .steps{display:grid;gap:12px;counter-reset:s}
@@ -104,7 +105,7 @@ footer a{color:#fff}
   .step{grid-template-columns:1fr}
 }
 @media (min-width:1040px){
-  .plans{grid-template-columns:repeat(4,1fr)}
+  .plans{grid-template-columns:repeat(3,1fr)}
   .work{grid-template-columns:repeat(3,1fr)}
 }
 </style>
@@ -129,7 +130,7 @@ footer a{color:#fff}
         <a class="btn solid" href="#plans" data-i="ctaPlans">See plans</a>
         <a class="btn" href="#work" data-i="ctaWork">See our work</a>
       </div>
-      <div class="proof"><span data-i="p1">English &amp; Spanish</span><span data-i="p2">Your own domain</span><span data-i="p3">From $29/month</span></div>
+      <div class="proof"><span data-i="p1">English &amp; Spanish</span><span data-i="p2">Your own domain</span><span data-i="p3">From $39/month</span></div>
     </div>
   </div>
 
@@ -156,14 +157,15 @@ footer a{color:#fff}
     <div class="wrap">
       <div class="kicker" data-i="plansK">Plans</div>
       <h2 data-i="plansH">Pick your plan</h2>
-      <p class="lead" data-i="plansP">Every plan includes your own domain, hosting and security. Pay the setup once, or start with $0 down.</p>
+      <p class="lead" data-i="plansP">Every plan includes a site in English &amp; Spanish, your own domain, hosting, security and changes by text. You pay nothing until you approve your website.</p>
       <div class="toggle" role="group" aria-label="Payment option">
-        <button type="button" data-mode="setup" aria-pressed="true" data-i="tSetup">Pay setup</button>
-        <button type="button" data-mode="zero" aria-pressed="false" data-i="tZero">$0 down</button>
+        <button type="button" data-mode="zero" aria-pressed="true" data-i="tZero">$0 setup</button>
+        <button type="button" data-mode="m2m" aria-pressed="false" data-i="tM2m">Month to month</button>
       </div>
       <div class="plans" id="plansGrid"></div>
+      <p class="addon" id="yearly"></p>
       <p class="addon" data-i="addon">Add-on: monthly social media graphics, $99/month.</p>
-      <p class="terms" data-i="terms">All plans are a 12-month agreement that renews automatically while your payments continue. Cancel any time with 30 days' notice; on $0-down plans, cancelling in the first 12 months means paying the rest of the setup fee. <a href="/agreement">Read the agreement</a>.</p>
+      <p class="terms" data-i="terms">12-month plan: $0 setup, and after 12 months it continues month to month. Leaving before 12 months means paying only the unused part of the setup fee. Month to month: cancel any time with 30 days&#39; notice. Yearly plans renew each year unless you cancel 30 days before. <a href="/agreement">Read the agreement</a>.</p>
     </div>
   </section>
 
@@ -184,9 +186,9 @@ footer a{color:#fff}
       <div class="kicker">FAQ</div>
       <h2 data-i="faqH">Questions</h2>
       <details><summary data-i="q1">Who owns the domain?</summary><p data-i="a1">You do. We register it in your business's name, and you can take it with you whenever you want.</p></details>
-      <details><summary data-i="q2">What if I want to cancel?</summary><p data-i="a2">Text or email us 30 days before. If you chose $0 down and cancel in the first year, you pay the part of the setup fee you haven't paid yet — never more than the setup fee.</p></details>
+      <details><summary data-i="q2">What if I want to cancel?</summary><p data-i="a2">Text or email us 30 days before. On the 12-month plan, leaving early means paying only the unused part of the setup fee: for example, leaving Starter after 8 months is 4/12 of $99, or $33. Month to month, there is nothing extra to pay.</p></details>
       <details><summary data-i="q3">Do you speak Spanish?</summary><p data-i="a3">Sí. Every site we build is in English and Spanish, and we work with you in either language.</p></details>
-      <details><summary data-i="q4">How do changes work?</summary><p data-i="a4">Send us a text with what you want changed. Bare Bones includes 1 change a year, Esencial 1 a month, Negocio 2 a month, and Premium gets same-week changes.</p></details>
+      <details><summary data-i="q4">How do changes work?</summary><p data-i="a4">Send us a text with what you want changed. Starter includes 1 change a month, Professional 2 a month, and Premium gets same-week changes.</p></details>
     </div>
   </section>
 </main>
@@ -202,58 +204,56 @@ footer a{color:#fff}
 <script>
 var CHECK = '<svg viewBox="0 0 18 18" fill="none" stroke="#C8102E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>';
 var PLANS = [
-  { id:"bare", name:"Bare Bones", star:false,
-    setup:{ month:29, fee:0, link:"https://buy.stripe.com/3cIcMZdbLgVD0Q3ewx1Jm00" },
-    zero:{ month:29, fee:0, link:"https://buy.stripe.com/3cIcMZdbLgVD0Q3ewx1Jm00" },
-    en:{ tag:"Just be online.", items:["1-page website from our template","Your own domain, hosting and security","Tap-to-call, map and hours","1 change a year"] },
-    es:{ tag:"Solo estar en línea.", items:["Página de 1 sección con nuestra plantilla","Su propio dominio, hosting y seguridad","Llamar con un toque, mapa y horario","1 cambio al año"] } },
-  { id:"esencial", name:"Esencial", star:false,
-    setup:{ month:49, fee:499, link:"https://buy.stripe.com/6oU3cp8Vv6gZ42f2NP1Jm03" },
-    zero:{ month:95, fee:0, link:"https://buy.stripe.com/8x2cMZdbL20JgP1fAB1Jm02" },
-    en:{ tag:"Get found.", items:["Custom 1-page site in English & Spanish","Your own domain","Email forwarding (info@yourbusiness.com)","1 change a month"] },
-    es:{ tag:"Que lo encuentren.", items:["Página a su medida en inglés y español","Su propio dominio","Reenvío de correo (info@sunegocio.com)","1 cambio al mes"] } },
-  { id:"negocio", name:"Negocio", star:true,
-    setup:{ month:79, fee:999, link:"https://buy.stripe.com/9B68wJ3Bb6gZaqDagh1Jm01" },
-    zero:{ month:169, fee:0, link:"https://buy.stripe.com/3cI00d1t3cFnfKXdst1Jm05" },
-    en:{ tag:"Get chosen.", items:["Everything in Esencial, up to 5 sections","Scroll animations like our samples","10-second video at the top","1 email inbox","Google Business Profile + review QR card"] },
-    es:{ tag:"Que lo escojan.", items:["Todo lo de Esencial, hasta 5 secciones","Animaciones al deslizar como nuestras muestras","Video de 10 segundos al inicio","1 buzón de correo","Perfil de Google + tarjeta QR para reseñas"] } },
+  { id:"starter", name:"Starter", star:false,
+    zero:{ month:39, fee:0, link:"https://buy.stripe.com/bJe28l8VvgVD8ivcop1Jm07" },
+    m2m:{ month:39, fee:99, link:"https://buy.stripe.com/6oU4gtb3D5cVgP1bkl1Jm08" },
+    year:{ price:390, link:"https://buy.stripe.com/6oU9ANgnX7l3fKX8891Jm09" },
+    en:{ tag:"Get your business online.", items:["1-page website","Mobile-friendly, with tap-to-call, map and hours","Google Business Profile setup","1 change a month"] },
+    es:{ tag:"Ponga su negocio en línea.", items:["Página web de 1 sección","Lista para celular, con llamar con un toque, mapa y horario","Configuración de su Perfil de Google","1 cambio al mes"] } },
+  { id:"professional", name:"Professional", star:true,
+    zero:{ month:79, fee:0, link:"https://buy.stripe.com/6oU6oB8VveNv0Q3cop1Jm0a" },
+    m2m:{ month:79, fee:199, link:"https://buy.stripe.com/aFadR34Ff34N0Q30FH1Jm0b" },
+    year:{ price:790, link:"https://buy.stripe.com/cNi8wJ3Bb0WFdCP8891Jm0c" },
+    en:{ tag:"Get chosen over the shop next door.", items:["Everything in Starter, up to 5 sections","Scroll animations like our samples","Short video at the top","Review QR card for your counter","Booking button","2 changes a month"] },
+    es:{ tag:"Que lo escojan a usted y no al de al lado.", items:["Todo lo de Starter, hasta 5 secciones","Animaciones al deslizar como nuestras muestras","Video corto al inicio","Tarjeta QR de reseñas para su mostrador","Botón para reservar","2 cambios al mes"] } },
   { id:"premium", name:"Premium", star:false,
-    setup:{ month:129, fee:1799, link:"https://buy.stripe.com/7sY28l1t3dJr8iv6011Jm04" },
-    zero:{ month:289, fee:0, link:"https://buy.stripe.com/aFa28l3Bb6gZ42fdst1Jm06" },
-    en:{ tag:"Get booked.", items:["Everything in Negocio","30-second promo video for site & social","Online booking or ordering","Up to 3 email inboxes + logo cleanup","Same-week changes"] },
-    es:{ tag:"Que le reserven.", items:["Todo lo de Negocio","Video promocional de 30 segundos","Reservas o pedidos en línea","Hasta 3 buzones de correo + logo limpio","Cambios en la misma semana"] } }
+    zero:{ month:149, fee:0, link:"https://buy.stripe.com/00w5kx5JjeNv56jfAB1Jm0d" },
+    m2m:{ month:149, fee:399, link:"https://buy.stripe.com/3cI3cp5Jjaxf8iv0FH1Jm0e" },
+    year:{ price:1490, link:"https://buy.stripe.com/bJe4gtgnX7l3cyLcop1Jm0f" },
+    en:{ tag:"Get booked.", items:["Everything in Professional","Online booking or ordering","30-second promo video for site &amp; social","Photo shoot every 3 months (10 edited photos)","Same-week changes"] },
+    es:{ tag:"Que le reserven.", items:["Todo lo de Professional","Reservas o pedidos en línea","Video promocional de 30 segundos para su página y redes","Sesión de fotos cada 3 meses (10 fotos editadas)","Cambios en la misma semana"] } }
 ];
 var T = {
   en:{ h1:"Websites that bring customers <em>to your door.</em>", heroP:"Bilingual websites for local businesses on the South Side of Chicago. We build it first — you see it before you pay.",
-    ctaPlans:"See plans", ctaWork:"See our work", p1:"English &amp; Spanish", p2:"Your own domain", p3:"From $29/month",
+    ctaPlans:"See plans", ctaWork:"See our work", p1:"English &amp; Spanish", p2:"Your own domain", p3:"From $39/month",
     workK:"Our work", workH:"Made for businesses like yours", workP:"Tap a site to open it. Scroll it on your phone — that's how your customers will see yours.",
     tag1:"Nail salon · Archer Ave · sample concept", desc1:"A manicure that paints itself as you scroll, a spa scene, and a big ¡Hablamos español!", open:"Open the site",
-    plansK:"Plans", plansH:"Pick your plan", plansP:"Every plan includes your own domain, hosting and security. Pay the setup once, or start with $0 down.",
-    tSetup:"Pay setup", tZero:"$0 down", per:"/mo", setupFee:"+ ${fee} one-time setup", noSetup:"No setup fee", pop:"Most popular", choose:"Choose ",
+    plansK:"Plans", plansH:"Pick your plan", plansP:"Every plan includes a site in English &amp; Spanish, your own domain, hosting, security and changes by text. You pay nothing until you approve your website.",
+    tZero:"$0 setup", tM2m:"Month to month", per:"/mo", setupFee:"+ ${fee} one-time setup", noSetup:"$0 setup · 12-month plan", yearly:"Pay the year up front and get 2 months free:", perYear:" a year", pop:"Most popular", choose:"Choose ",
     addon:"Add-on: monthly social media graphics, $99/month.",
-    terms:"All plans are a 12-month agreement that renews automatically while your payments continue. Cancel any time with 30 days' notice; on $0-down plans, cancelling in the first 12 months means paying the rest of the setup fee. <a href=\"/agreement\">Read the agreement</a>.",
+    terms:"12-month plan: $0 setup, and after 12 months it continues month to month. Leaving before 12 months means paying only the unused part of the setup fee. Month to month: cancel any time with 30 days&#39; notice. Yearly plans renew each year unless you cancel 30 days before. <a href=\"/agreement\">Read the agreement</a>.",
     howK:"How it works", howH:"Live in about a week", s1h:"We build a free sample", s1p:"From your sign, your photos and your reviews.", s2h:"You pick a plan", s2p:"Pay securely with Stripe, right from your phone.", s3h:"We launch it", s3p:"On your own domain, and we keep it up to date.",
     faqH:"Questions", q1:"Who owns the domain?", a1:"You do. We register it in your business's name, and you can take it with you whenever you want.",
-    q2:"What if I want to cancel?", a2:"Text or email us 30 days before. If you chose $0 down and cancel in the first year, you pay the part of the setup fee you haven't paid yet — never more than the setup fee.",
+    q2:"What if I want to cancel?", a2:"Text or email us 30 days before. On the 12-month plan, leaving early means paying only the unused part of the setup fee: for example, leaving Starter after 8 months is 4/12 of $99, or $33. Month to month, there is nothing extra to pay.",
     q3:"Do you speak Spanish?", a3:"Sí. Every site we build is in English and Spanish, and we work with you in either language.",
-    q4:"How do changes work?", a4:"Send us a text with what you want changed. Bare Bones includes 1 change a year, Esencial 1 a month, Negocio 2 a month, and Premium gets same-week changes.",
+    q4:"How do changes work?", a4:"Send us a text with what you want changed. Starter includes 1 change a month, Professional 2 a month, and Premium gets same-week changes.",
     foot:"Websites for Chicago small businesses · A CoverSmart LLC company", footAgr:"Service agreement" },
   es:{ h1:"Páginas web que traen clientes <em>a su puerta.</em>", heroP:"Páginas bilingües para negocios del South Side de Chicago. Primero la construimos — usted la ve antes de pagar.",
-    ctaPlans:"Ver planes", ctaWork:"Ver trabajos", p1:"Inglés y español", p2:"Su propio dominio", p3:"Desde $29/mes",
+    ctaPlans:"Ver planes", ctaWork:"Ver trabajos", p1:"Inglés y español", p2:"Su propio dominio", p3:"Desde $39/mes",
     workK:"Trabajos", workH:"Hechas para negocios como el suyo", workP:"Toque una página para abrirla. Deslícela en su celular — así verán sus clientes la suya.",
     tag1:"Salón de uñas · Archer Ave · muestra de concepto", desc1:"Una manicure que se pinta sola al deslizar, una escena de spa y un gran ¡Hablamos español!", open:"Abrir la página",
-    plansK:"Planes", plansH:"Escoja su plan", plansP:"Todos los planes incluyen su propio dominio, hosting y seguridad. Pague la instalación una vez, o empiece con $0 de entrada.",
-    tSetup:"Pagar instalación", tZero:"$0 de entrada", per:"/mes", setupFee:"+ ${fee} de instalación (una vez)", noSetup:"Sin costo de instalación", pop:"El más popular", choose:"Escoger ",
+    plansK:"Planes", plansH:"Escoja su plan", plansP:"Todos los planes incluyen una página en inglés y español, su propio dominio, hosting, seguridad y cambios por texto. No paga nada hasta que apruebe su página.",
+    tZero:"$0 instalación", tM2m:"Mes a mes", per:"/mes", setupFee:"+ ${fee} de instalación (una vez)", noSetup:"$0 de instalación · plan de 12 meses", yearly:"Pague el año por adelantado y reciba 2 meses gratis:", perYear:" al año", pop:"El más popular", choose:"Escoger ",
     addon:"Extra: diseños mensuales para redes sociales, $99/mes.",
-    terms:"Todos los planes son un contrato de 12 meses que se renueva automáticamente mientras sus pagos continúen. Cancele cuando quiera con 30 días de aviso; en planes de $0 de entrada, cancelar en los primeros 12 meses significa pagar el resto de la instalación. <a href=\"/agreement\">Leer el contrato</a>.",
+    terms:"Plan de 12 meses: $0 de instalación, y después de 12 meses sigue mes a mes. Si lo deja antes de 12 meses, paga solo la parte no usada de la instalación. Mes a mes: cancele cuando quiera con 30 días de aviso. Los planes anuales se renuevan cada año a menos que cancele 30 días antes. <a href=\"/agreement\">Leer el contrato</a>.",
     howK:"Cómo funciona", howH:"Lista en una semana, más o menos", s1h:"Hacemos una muestra gratis", s1p:"Con su letrero, sus fotos y sus reseñas.", s2h:"Usted escoge un plan", s2p:"Paga seguro con Stripe, desde su celular.", s3h:"La publicamos", s3p:"En su propio dominio, y la mantenemos al día.",
     faqH:"Preguntas", q1:"¿De quién es el dominio?", a1:"Suyo. Lo registramos a nombre de su negocio y se lo puede llevar cuando quiera.",
-    q2:"¿Y si quiero cancelar?", a2:"Escríbanos 30 días antes. Si escogió $0 de entrada y cancela en el primer año, paga la parte de la instalación que falta — nunca más que la instalación.",
+    q2:"¿Y si quiero cancelar?", a2:"Escríbanos 30 días antes. En el plan de 12 meses, si se va antes paga solo la parte no usada de la instalación: por ejemplo, dejar Starter después de 8 meses son 4/12 de $99, o sea $33. Mes a mes, no hay nada extra que pagar.",
     q3:"¿Hablan español?", a3:"Sí. Todas nuestras páginas son en inglés y español, y trabajamos con usted en cualquiera de los dos.",
-    q4:"¿Cómo funcionan los cambios?", a4:"Mándenos un texto con lo que quiere cambiar. Bare Bones incluye 1 cambio al año, Esencial 1 al mes, Negocio 2 al mes y Premium cambios en la misma semana.",
+    q4:"¿Cómo funcionan los cambios?", a4:"Mándenos un texto con lo que quiere cambiar. Starter incluye 1 cambio al mes, Professional 2 al mes y Premium cambios en la misma semana.",
     foot:"Páginas web para pequeños negocios de Chicago · Una empresa de CoverSmart LLC", footAgr:"Contrato de servicio" }
 };
-var lang = "en", mode = "setup";
+var lang = "en", mode = "zero";
 function renderPlans(){
   var t = T[lang], html = "";
   PLANS.forEach(function(p){
@@ -266,6 +266,9 @@ function renderPlans(){
       '<a class="btn' + (p.star ? " solid" : "") + '" href="' + o.link + '" rel="noopener">' + t.choose + p.name + '</a></article>';
   });
   document.getElementById("plansGrid").innerHTML = html;
+  document.getElementById("yearly").innerHTML = t.yearly + " " + PLANS.map(function(p){
+    return '<a href="' + p.year.link + '" rel="noopener">' + p.name + " $" + p.year.price.toLocaleString("en-US") + "</a>";
+  }).join(" · ") + t.perYear + ".";
 }
 function render(){
   var t = T[lang];
