@@ -1,16 +1,16 @@
 # Killer Design closing playbook: from "I like it" to live
 
-For one person selling door-to-door around 60638, working from a phone. Plans are the ones in the CRM Billing tab: Básico ($500 today + $49/mo), Negocio ($1,000 + $79/mo), Premium ($1,800 + $129/mo) and $0 down ($99/mo, no setup fee). Third-party prices were checked in December 2026; the price in each tool's dashboard is the one that counts.
+For one person selling door-to-door around 60638, working from a phone. Plans are the ones in the CRM Billing tab and on the Killer Design site: Starter $39/mo, Professional $79/mo and Premium $149/mo. Each starts one of three ways: 12 months with $0 setup, month to month with a one-time setup ($99 / $199 / $399), or the year paid up front with 2 months free ($390 / $790 / $1,490). The owner pays nothing until they approve their website. Third-party prices were checked in December 2026; the price in each tool's dashboard is the one that counts.
 
 ## 1. Close on the spot
 
 The preview is already built, so the only thing left to sell is the decision. Keep the gap between "yes" and "paid" under five minutes and never leave with "I'll send you something".
 
-**Lead with $0 down ($99/mo).** It is the smallest decision an owner can make at the counter, nothing is lost if they cancel, and it is recurring revenue from day one. Offer **Básico ($500 today + $49/mo)** as the single alternative: "if you'd rather pay the setup today, the monthly drops to $49." Two options, never four. Bring up Negocio or Premium only when they ask for more pages, booking or a menu that changes weekly.
+**Lead with Professional on the 12-month plan ($79/mo, $0 setup).** It is the smallest decision an owner can make at the counter: nothing today but the first month, and if they leave early they pay only the unused part of the setup fee. Offer **Starter ($39/mo)** as the single alternative when price is the worry. Two options, never four. Bring up Premium only when they ask for online booking or ordering, a promo video or photos, and month to month or yearly only when they ask about commitment or paying once.
 
 ### The six steps
 
-1. **Confirm the yes.** "Do you want this to be your website?" Wait. Then name the plan: "$99 a month, nothing today but the first month, cancel anytime."
+1. **Confirm the yes.** "Do you want this to be your website?" Wait. Then name the plan: "$79 a month, no setup fee, nothing today but the first month."
 2. **Send the payment link from the CRM.** Business > Billing tab > the plan > "Send the payment link", with the right deal selected. The link carries `client_reference_id=deal-<id>`, which is how the Stripe webhook records the payment and moves the deal to Won on its own. Text it (the dialog has a Text button) or hand them your phone with the checkout open.
 3. **Agreement, same tap.** The payment link has "accept terms of service" turned on (setup below): the owner ticks one box on the Stripe checkout and the agreement is accepted with the payment. If they want a copy with their name on it, send the SignWell link instead (two minutes).
 4. **They pay on their phone.** Card, Apple Pay or Google Pay. The payment shows in the Billing tab within a minute and the deal flips to Won. If not, have them check for the Stripe receipt email before you leave.
@@ -19,19 +19,19 @@ The preview is already built, so the only thing left to sell is the decision. Ke
 
 ### Script (English)
 
-"So, do you want this to be your website? Great. The plan most of my clients take is $99 a month, nothing down, cancel anytime. I'm texting you a secure Stripe link now. You tick the box to accept the one-page agreement, pay the first month, and I take it from there. You'll have your own address, like `yourbusiness.com`, within two days. What email do you check every day? And do you already own a domain name?"
+"So, do you want this to be your website? Great. The plan most of my clients take is $79 a month with no setup fee. I'm texting you a secure Stripe link now. You tick the box to accept the one-page agreement, pay the first month, and I take it from there. You'll have your own address, like `yourbusiness.com`, within two days. What email do you check every day? And do you already own a domain name?"
 
 ### Script (Spanish)
 
-"Entonces, ¿quiere que esta sea su página web? Perfecto. El plan que más toman mis clientes es $99 al mes, sin enganche, y puede cancelar cuando quiera. Le estoy mandando un enlace seguro de Stripe ahora mismo. Marca la casilla para aceptar el acuerdo de una página, paga el primer mes y yo me encargo del resto. En dos días tendrá su propia dirección, como `sunegocio.com`. ¿Qué correo revisa todos los días? ¿Y ya tiene un nombre de dominio?"
+"Entonces, ¿quiere que esta sea su página web? Perfecto. El plan que más toman mis clientes es $79 al mes, sin costo de instalación. Le estoy mandando un enlace seguro de Stripe ahora mismo. Marca la casilla para aceptar el acuerdo de una página, paga el primer mes y yo me encargo del resto. En dos días tendrá su propia dirección, como `sunegocio.com`. ¿Qué correo revisa todos los días? ¿Y ya tiene un nombre de dominio?"
 
 ### The three objections
 
 - **"Let me think about it."** "Of course. The preview stays at this link for seven days. What would need to change for you to say yes today?" Fix the small thing on the spot if you can. Otherwise pick a day and hour ("Thursday at 10?") and log it as Follow up. Never leave with "I'll come by sometime".
 - **"I need to ask my partner."** "Let's send it to them right now." Share the preview from the Websites tab to the partner's phone while you stand there, then "When do you two talk? I'll text you Wednesday morning." If the partner is in the back, ask to show them now.
-- **"It's too expensive."** Find out which number hurts. Setup fee: "Then take $0 down, $99 a month." Monthly: "Básico is $49 a month with the setup paid today." Then reframe: "$99 a month is about $3 a day, less than one customer a month, and there's no contract." Do not discount below the plans; if it is still no, log Not interested with the reason.
+- **"It's too expensive."** Find out which number hurts. Monthly: "Starter is $39 a month, still in English and Spanish on your own domain." The 12 months: "Then go month to month: a one-time $199 setup, and you can cancel any time with 30 days' notice." Then reframe: "$79 a month is under $3 a day, less than one customer a month." Do not discount below the plans; if it is still no, log Not interested with the reason.
 
-Spanish: "Claro, la vista previa se queda en este enlace siete días. ¿Qué tendría que cambiar para decir sí hoy?" / "Mandémoselo a su socio ahora mismo." / "$99 al mes son como $3 al día, menos de un cliente al mes, y no hay contrato."
+Spanish: "Claro, la vista previa se queda en este enlace siete días. ¿Qué tendría que cambiar para decir sí hoy?" / "Mandémoselo a su socio ahora mismo." / "$79 al mes son menos de $3 al día, menos de un cliente al mes."
 
 ### Paperwork: one page, accepted on their phone
 
@@ -42,10 +42,10 @@ Spanish: "Claro, la vista previa se queda en este enlace siete días. ¿Qué ten
 **The page must say:**
 
 - Included: up to N pages, hosting, SSL, mobile layout, one forwarding email address, small updates (hours, prices, photos). New pages or redesigns quoted separately.
-- Price: setup fee (if any) today; monthly fee charged by card through Stripe on the same day each month; price changes with 30 days' notice.
+- Price: setup fee (month to month only) today; monthly fee, or the yearly fee on a yearly plan, charged by card through Stripe; price changes with 30 days' notice.
 - Failed payment: site stays up 10 days, then paused until paid.
 - Ownership: the client owns the domain and everything they give you (text, logo, photos). Killer Design owns the design and code and licenses it while the plan is active.
-- Cancellation: month to month, cancel anytime from the Stripe customer portal, no refund for the current month, site offline at the end of the paid period. Domain handed over (unlock + authorization code) within 10 days of request; if registered less than 60 days ago, ICANN rules delay the transfer until day 60.
+- Cancellation (as in the agreement on the site, /agreement): 30 days' notice by text or email. 12-month plan: leaving early means paying only the unused part of the setup fee. Month to month: nothing extra. Yearly: the paid year is not refunded and the site stays up until it ends. Domain handed over (unlock + authorization code) within 10 days of request; if registered less than 60 days ago, ICANN rules delay the transfer until day 60.
 - Hosting on Cloudflare, best-effort uptime, no promise of Google rankings. Support by text or WhatsApp, reply within one business day.
 
 Sources: https://docs.stripe.com/payment-links/customize, https://docs.stripe.com/payments/checkout/customization/policies, https://www.signwell.com/pricing, https://www.docuseal.com/pricing
@@ -158,7 +158,7 @@ Sources: https://developers.cloudflare.com/email-routing/get-started/enable-emai
 
 | # | Step | Who | Time |
 |---|------|-----|------|
-| 1 | Confirm the yes; name the plan ($0 down first, Básico as alternative) | You | 1 min |
+| 1 | Confirm the yes; name the plan (Professional 12 months first, Starter as alternative) | You | 1 min |
 | 2 | CRM > Billing > plan > Send the payment link (deal selected) | You | 1 min |
 | 3 | Tick the agreement box, pay in Stripe checkout | Owner | 3 min |
 | 4 | Billing tab shows the payment; deal is Won | CRM | 1 min |
