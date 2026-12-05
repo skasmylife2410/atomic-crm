@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>The Arch · Threading &amp; Beyond</title>
+    <meta
+      name="description"
+      content="Threading, waxing and facials at The Arch Salon, 5833 S Archer Ave, Chicago."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#C9B370" />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/fonts/libre-caslon-text-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/app.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="bar">
+        <a class="brand" href="/" aria-label="The Arch, Threading and Beyond">
+          <span class="brand-name"
+            >The
+            <span class="arch-word"
+              >Arch<svg class="roof" viewBox="0 0 120 30" aria-hidden="true">
+                <path d="M5 27C26 7 70 1 104 12l9 4v11" /></svg></span
+          ></span>
+          <span class="brand-tag">Threading &amp; Beyond</span>
+        </a>
+        <a class="icon-btn" href="tel:+17732349897" aria-label="Call The Arch">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M6.6 3.5h2.6l1.4 4.2-2 1.4a12 12 0 0 0 6.3 6.3l1.4-2 4.2 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"
+            />
+          </svg>
+        </a>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="portal">
+            <svg class="portal-roof" viewBox="0 0 120 30" aria-hidden="true">
+              <path d="M5 27C26 7 70 1 104 12l9 4v11" />
+            </svg>
+            <h1 id="hero-title">Brows, shaped by&nbsp;thread.</h1>
+            <p class="lede">
+              Threading, waxing and facials on Archer&nbsp;Ave. Pick what you
+              need, then text us a time.
+            </p>
+            <a class="btn btn-primary" href="#book">Request a time</a>
+          </div>
+        </section>
+
+        <section class="services" aria-labelledby="services-title">
+          <div class="section-head">
+            <h2 id="services-title">Services</h2>
+            <p class="hint" id="picked-count">Tap to add</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Service type">
+            <button
+              class="tab"
+              role="tab"
+              id="t-threading"
+              aria-controls="p-threading"
+              aria-selected="true"
+            >
+              Threading
+            </button>
+            <button
+              class="tab"
+              role="tab"
+              id="t-waxing"
+              aria-controls="p-waxing"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              Waxing
+            </button>
+            <button
+              class="tab"
+              role="tab"
+              id="t-facials"
+              aria-controls="p-facials"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              Facials
+            </button>
+          </div>
+          <ul
+            class="menu"
+            id="p-threading"
+            role="tabpanel"
+            aria-labelledby="t-threading"
+          >
+            <li>
+              <button
+                class="item"
+                aria-pressed="false"
+                data-service="eyebrow threading"
+              >
+                <span class="item-name">Eyebrows</span
+                ><span class="tick" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button
+                class="item"
+                aria-pressed="false"
+                data-service="upper lip threading"
+              >
+                <span class="item-name">Upper lip</span
+                ><span class="tick" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button
+                class="item"
+                aria-pressed="false"
+                data-service="chin threading"
+              >
+                <span class="item-name">Chin</span
+                ><span class="tick" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button
+                class="item"
+                aria-pressed="false"
+                data-service="sides of face threading"
+              >
+                <span class="item-name">Sides of face</span
+                ><span class="tick" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button
+                class="item"
+                aria-pressed="false"
+                data-service="full face threading"
+              >
+                <span class="item-name">Full face</span
+                ><span class="tick" aria-hidden="true"></span>
+              </button>
+            </li>
+          </ul>
+          <ul
+            class="menu"
+            id="p-waxing"
+            role="tabpanel"
+            aria-labelledby="t-waxing"
+            hidden
+          >
+            <li>
+              <button
+                class="item"
+                aria-pressed="false"
+                data-service="eyebrow wax"
+              >
+                <span class="item-name">Eyebrows</span
+                ><span class="tick" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button class="item" aria-pressed="false" data-service="face wax">
+                <span class="item-name">Face</span
+                ><span class="tick" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button
+                class="item"
+                aria-pressed="false"
+                data-service="underarm wax"
+              >
+                <span class="item-name">Underarms</span
+                ><span class="tick" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button class="item" aria-pressed="false" data-service="arm wax">
+                <span class="item-name">Arms</span
+                ><span class="tick" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button class="item" aria-pressed="false" data-service="leg wax">
+                <span class="item-name">Legs</span
+                ><span class="tick" aria-hidden="true"></span>
+              </button>
+            </li>
+          </ul>
+          <ul
+            class="menu"
+            id="p-facials"
+            role="tabpanel"
+            aria-labelledby="t-facials"
+            hidden
+          >
+            <li>
+              <button
+                class="item"
+                aria-pressed="false"
+                data-service="classic facial"
+              >
+                <span class="item-name">Classic facial</span
+                ><span class="tick" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button
+                class="item"
+                aria-pressed="false"
+                data-service="deep cleansing facial"
+              >
+                <span class="item-name">Deep cleansing facial</span
+                ><span class="tick" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button
+                class="item"
+                aria-pressed="false"
+                data-service="brow tint"
+              >
+                <span class="item-name">Brow tint</span
+                ><span class="tick" aria-hidden="true"></span>
+              </button>
+            </li>
+          </ul>
+        </section>
+
+        <section class="book" id="book" aria-labelledby="book-title">
+          <h2 id="book-title">Request a time</h2>
+          <p class="label" id="day-label">Day</p>
+          <div class="chips" id="days" role="group" aria-labelledby="day-label">
+            <button class="chip" aria-pressed="true" data-day="today">
+              Today
+            </button>
+            <button class="chip" aria-pressed="false" data-day="tomorrow">
+              Tomorrow
+            </button>
+          </div>
+          <p class="label" id="time-label">Time</p>
+          <div
+            class="chips"
+            id="times"
+            role="group"
+            aria-labelledby="time-label"
+          >
+            <button
+              class="chip"
+              aria-pressed="false"
+              data-time="in the morning"
+            >
+              Morning
+            </button>
+            <button
+              class="chip"
+              aria-pressed="true"
+              data-time="in the afternoon"
+            >
+              Afternoon
+            </button>
+            <button
+              class="chip"
+              aria-pressed="false"
+              data-time="in the evening"
+            >
+              Evening
+            </button>
+          </div>
+          <div class="ticket">
+            <p class="ticket-line" id="summary" aria-live="polite">
+              Add a service above to start.
+            </p>
+          </div>
+          <a class="btn btn-primary btn-block" id="send" href="sms:+17732349897"
+            >Text this request</a
+          >
+          <p class="fine">We text back to confirm your time.</p>
+        </section>
+
+        <footer class="foot">
+          <p class="foot-name">The Arch Salon</p>
+          <p>5833 S Archer Ave, Chicago, IL 60638</p>
+          <p><a href="tel:+17732349897">(773) 234-9897</a></p>
+        </footer>
+      </main>
+
+      <nav class="dock" aria-label="Quick actions">
+        <a href="tel:+17732349897">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M6.6 3.5h2.6l1.4 4.2-2 1.4a12 12 0 0 0 6.3 6.3l1.4-2 4.2 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"
+            />
+          </svg>
+          <span>Call</span>
+        </a>
+        <a href="sms:+17732349897">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 5.5h16v10.5H9.5L5 20v-4H4z" />
+          </svg>
+          <span>Text</span>
+        </a>
+        <a
+          href="https://maps.google.com/?q=5833+S+Archer+Ave,+Chicago,+IL+60638"
+          rel="noopener"
+          target="_blank"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"
+            />
+            <circle cx="12" cy="10" r="2.3" />
+          </svg>
+          <span>Directions</span>
+        </a>
+      </nav>
+    </div>
+  </body>
+</html>
