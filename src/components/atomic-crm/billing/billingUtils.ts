@@ -19,13 +19,80 @@ export const planSummary = (plan: BillingPlan) => {
     : `${monthly}, nothing down`;
 };
 
-/** The short price line on a plan card. */
-export const planPrice = (plan: BillingPlan) => {
-  if (plan.yearly_cents) return `${formatCents(plan.yearly_cents)}/yr`;
-  const monthly = `${formatCents(plan.monthly_cents)}/mo`;
-  return plan.setup_cents > 0
-    ? `${formatCents(plan.setup_cents)} + ${monthly}`
-    : `${monthly} · no setup fee`;
+export type PlanMode = "12" | "m2m" | "year";
+
+/** The ways to pay, in the order of the switch above the plan tiles. */
+export const PLAN_MODES: { id: PlanMode; label: string }[] = [
+  { id: "12", label: "$0 setup" },
+  { id: "m2m", label: "Month to month" },
+  { id: "year", label: "Yearly" },
+];
+
+export type PlanGroup = {
+  key: string;
+  name: string;
+  modes: Partial<Record<PlanMode, BillingPlan>>;
+};
+
+const isPlanMode = (value: string): value is PlanMode =>
+  PLAN_MODES.some((mode) => mode.id === value);
+
+const planKey = (plan: BillingPlan): { key: string; mode: PlanMode } => {
+  const cut = plan.id.lastIndexOf("-");
+  const suffix = plan.id.slice(cut + 1);
+  return cut > 0 && isPlanMode(suffix)
+    ? { key: plan.id.slice(0, cut), mode: suffix }
+    : { key: plan.id, mode: "12" };
+};
+
+/** Rows like starter-12, starter-m2m and starter-year become one Starter tile with three ways to pay. */
+export const groupPlans = (plans: BillingPlan[]): PlanGroup[] =>
+  plans.reduce<PlanGroup[]>((groups, plan) => {
+    const { key, mode } = planKey(plan);
+    const found = groups.find((group) => group.key === key);
+    if (!found)
+      return [
+        ...groups,
+        { key, name: plan.label.split(" · ")[0], modes: { [mode]: plan } },
+      ];
+    return groups.map((group) =>
+      group === found
+        ? { ...group, modes: { ...group.modes, [mode]: plan } }
+        : group,
+    );
+  }, []);
+
+/** The big price on a plan tile. */
+export const tilePrice = (plan: BillingPlan) =>
+  plan.yearly_cents
+    ? `${formatCents(plan.yearly_cents)}/yr`
+    : `${formatCents(plan.monthly_cents)}/mo`;
+
+/** The terms under a tile's tagline, split so the part worth noticing can be highlighted. */
+export const tileTerms = (group: PlanGroup, mode: PlanMode) => {
+  const plan = group.modes[mode];
+  if (!plan) return { before: "", mark: "", after: "" };
+  if (plan.yearly_cents) {
+    const monthly =
+      group.modes["12"]?.monthly_cents || group.modes.m2m?.monthly_cents;
+    const free = monthly ? 12 - plan.yearly_cents / monthly : 0;
+    return Number.isInteger(free) && free > 0
+      ? {
+          before: "Paid yearly · ",
+          mark: `${free} month${free === 1 ? "" : "s"} free`,
+          after: "",
+        }
+      : { before: "", mark: "Paid yearly", after: "" };
+  }
+  if (plan.setup_cents > 0)
+    return {
+      before: "+ ",
+      mark: formatCents(plan.setup_cents),
+      after: " one-time setup",
+    };
+  return plan.id.endsWith("-12")
+    ? { before: "", mark: "$0 setup", after: " · 12-month plan" }
+    : { before: "", mark: "No setup fee", after: "" };
 };
 
 /** The text sent to the customer; names their business when the link is tied to a deal. */

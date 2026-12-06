@@ -1,9 +1,7 @@
-import { Send } from "lucide-react";
 import { useGetList, type Identifier } from "ra-core";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 
-import { planPrice } from "./billingUtils";
+import { PlanTiles } from "./PlanTiles";
 import { SendLinkDialog } from "./SendLinkDialog";
 import type { BillingPlan } from "./types";
 
@@ -22,29 +20,7 @@ export const PlanCards = ({ dealId }: { dealId?: Identifier }) => {
   if (isPending) return null;
   return (
     <>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {plans?.map((plan) => (
-          <div
-            key={plan.id}
-            className="flex items-center justify-between gap-3 rounded-lg border border-border p-3"
-          >
-            <div className="min-w-0">
-              <div className="font-medium">{plan.label}</div>
-              <div className="text-sm text-muted-foreground tabular-nums">
-                {planPrice(plan)}
-              </div>
-            </div>
-            <Button
-              size="sm"
-              onClick={() => setOpen(plan)}
-              disabled={!plan.payment_link_url}
-            >
-              <Send />
-              Send link
-            </Button>
-          </div>
-        ))}
-      </div>
+      <PlanTiles plans={plans ?? []} onSend={setOpen} />
       {open ? (
         <SendLinkDialog
           plan={open}
