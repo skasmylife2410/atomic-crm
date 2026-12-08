@@ -39,7 +39,7 @@ export const planSummaryEs = (plan: BillingPlan) => {
     : `${monthly}, sin costo de instalación`;
 };
 
-export type PriceListId = "main" | "lite" | "co";
+export type PriceListId = "main" | "co";
 
 /** The price lists, in the order of the switch above the plans. Messages for "co" go out in Spanish. */
 export const PRICE_LISTS: {
@@ -47,8 +47,7 @@ export const PRICE_LISTS: {
   label: string;
   lang: "en" | "es";
 }[] = [
-  { id: "main", label: "Main", lang: "en" },
-  { id: "lite", label: "Lite", lang: "en" },
+  { id: "main", label: "US", lang: "en" },
   { id: "co", label: "Colombia", lang: "es" },
 ];
 

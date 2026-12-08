@@ -165,13 +165,11 @@ describe("billing utils", () => {
     );
   });
 
-  it("offers the cheaper plans as their own price list in the link", () => {
+  it("opens the Colombia price list from the offer link", () => {
     // Act
-    const lite = new URL(offerLinkFor(42, "Website – Taller Luna", "lite"));
     const co = new URL(offerLinkFor(42, "Website – Taller Luna", "co"));
 
     // Assert: the main list keeps the short link the offer page already reads.
-    expect(lite.searchParams.get("l")).toBe("lite");
     expect(co.searchParams.get("l")).toBe("co");
     expect(offerLinkFor(42, null, "main")).toBe(
       "https://design.coversmart.io/offer?d=42",
@@ -184,7 +182,7 @@ describe("billing utils", () => {
     ).toBe(
       "Página web de Taller Luna: sus planes están listos. Escoja el que quiera aquí; al pagar, firma el contrato: https://offer.test/x",
     );
-    expect(offerMessage("https://offer.test/x", null, "lite")).toBe(
+    expect(offerMessage("https://offer.test/x", null, "main")).toBe(
       "Your website – your plans are ready. Pick the one you want here; paying signs the agreement: https://offer.test/x",
     );
   });
@@ -199,10 +197,10 @@ describe("billing utils", () => {
   it("sends a Colombia plan's payment text in Spanish, in pesos", () => {
     // Arrange
     const coPlan: BillingPlan = {
-      id: "co-12",
-      label: "Lite · 12 months",
+      id: "co-starter-12",
+      label: "Starter · 12 months",
       setup_cents: 0,
-      monthly_cents: 4900000,
+      monthly_cents: 7900000,
       payment_link_url: "https://buy.stripe.com/test_co",
       sort: 61,
       active: true,
@@ -216,9 +214,9 @@ describe("billing utils", () => {
     // Assert
     expect(priceListOf(coPlan)).toBe("co");
     expect(text).toBe(
-      "Página web de Taller Luna – plan Lite ($49.000 al mes, sin costo de instalación). Pague seguro aquí: https://pay.test/x",
+      "Página web de Taller Luna – plan Starter ($79.000 al mes, sin costo de instalación). Pague seguro aquí: https://pay.test/x",
     );
-    expect(plain(tilePrice(coPlan))).toBe("COP 49,000/mo");
+    expect(plain(tilePrice(coPlan))).toBe("COP 79,000/mo");
   });
 
   it("puts a plan without a known price list in the main list", () => {

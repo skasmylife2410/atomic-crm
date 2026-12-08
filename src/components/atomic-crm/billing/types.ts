@@ -12,7 +12,7 @@ export type BillingPlan = {
   active: boolean;
   /** Lowercase ISO code of the plan's prices: "usd" or "cop". */
   currency?: string;
-  /** Which price list the plan belongs to: "main", "lite" or "co". */
+  /** Which price list the plan belongs to: "main" (US) or "co" (Colombia). */
   price_list?: string;
 };
 

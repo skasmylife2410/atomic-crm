@@ -1,25 +1,11 @@
 type PlanDetails = { tagline: string; items: string[]; popular?: boolean };
 
-// The second tier: one ready-made plan, "Lite", sold in US dollars (lite-*) and,
-// cheaper, in Colombian pesos (co-*: 12 months or yearly only).
-const LITE: PlanDetails = {
-  tagline: "Be found online.",
-  items: [
-    "1-page site from our ready-made designs",
-    "Mobile-friendly, with tap-to-call, WhatsApp, map and hours",
-    "Site in English or Spanish",
-    "1 change every 3 months",
-  ],
-};
-
 /**
  * What each plan includes, as written on the Killer Design site's plans section,
  * keyed by the plan's id prefix ("starter" for starter-12, starter-m2m and starter-year).
  * A plan without an entry still gets a tile, just without the tagline and the list.
  */
-export const PLAN_DETAILS: Record<string, PlanDetails> = {
-  lite: LITE,
-  co: LITE,
+const US_PLANS: Record<string, PlanDetails> = {
   starter: {
     tagline: "Get your business online.",
     items: [
@@ -51,4 +37,12 @@ export const PLAN_DETAILS: Record<string, PlanDetails> = {
       "Same-week changes",
     ],
   },
+};
+
+// Colombia sells the same plans, cheaper and in pesos, under ids like co-starter-12.
+export const PLAN_DETAILS: Record<string, PlanDetails> = {
+  ...US_PLANS,
+  ...Object.fromEntries(
+    Object.entries(US_PLANS).map(([key, details]) => [`co-${key}`, details]),
+  ),
 };
