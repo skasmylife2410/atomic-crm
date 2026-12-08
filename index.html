@@ -327,31 +327,24 @@ var PLANS = [
     en:{ tag:"Get booked.", items:["Everything in Professional","Online booking or ordering","30-second promo video for site &amp; social","Photo shoot every 3 months (10 edited photos)","Same-week changes"] },
     es:{ tag:"Que le reserven.", items:["Todo lo de Professional","Reservas o pedidos en línea","Video promocional de 30 segundos para su página y redes","Sesión de fotos cada 3 meses (10 fotos editadas)","Cambios en la misma semana"] } }
 ];
-// The second tier: one ready-made plan at a lower price. It is not on the home page;
-// it is sent by link: /offer?l=lite (US dollars) or /offer?l=co (Colombian pesos,
-// cheaper, and only as the 12-month plan or yearly: no month to month).
-var TIER2 = [
-  { id:"lite", name:"Lite", star:false,
-    en:{ tag:"Be found online.", items:["1-page site from our ready-made designs","Mobile-friendly, with tap-to-call, WhatsApp, map and hours","Site in English or Spanish","1 change every 3 months"] },
-    es:{ tag:"Aparezca en internet.", items:["Página de 1 sección con nuestros diseños listos","Lista para celular, con llamar con un toque, WhatsApp, mapa y horario","Página en español o en inglés","1 cambio cada 3 meses"] } }
-];
-// Monthly price, one-time setup fee for month to month (none: not offered) and yearly price (10 months).
-var TIER2_PRICES = {
-  lite:{ lite:{ month:19, fee:49, year:190 } },
-  co:{ lite:{ month:49000, year:490000 } }
+// Colombia: the same plans as above, cheaper and in pesos. Not on the home page; it is sent
+// by link (/offer?l=co). Only the 12-month plan or yearly: there is no month to month.
+var CO_PRICES = {
+  starter:{ month:79000, year:790000 },
+  professional:{ month:159000, year:1590000 },
+  premium:{ month:299000, year:2990000 }
 };
-// Stripe payment links for the second tier, filled in when they are created.
-var TIER2_LINKS = {
-  lite:{ lite:{ zero:"", m2m:"", year:"" } },
-  co:{ lite:{ zero:"", year:"" } }
+// Stripe payment links for Colombia, filled in when they are created.
+var CO_LINKS = {
+  starter:{ zero:"", year:"" },
+  professional:{ zero:"", year:"" },
+  premium:{ zero:"", year:"" }
 };
-function tier2(list){
-  return TIER2.map(function(p){
-    var x = TIER2_PRICES[list][p.id], l = TIER2_LINKS[list][p.id];
+function colombia(){
+  return PLANS.map(function(p){
+    var x = CO_PRICES[p.id], l = CO_LINKS[p.id];
     return { id:p.id, name:p.name, star:p.star, en:p.en, es:p.es,
-      zero:{ month:x.month, fee:0, link:l.zero },
-      m2m:x.fee ? { month:x.month, fee:x.fee, link:l.m2m } : null,
-      year:{ price:x.year, link:l.year } };
+      zero:{ month:x.month, fee:0, link:l.zero }, m2m:null, year:{ price:x.year, link:l.year } };
   });
 }
 var T = {
@@ -370,10 +363,7 @@ var T = {
     q4:"How do changes work?", a4:"Send us a text with what you want changed. Starter includes 1 change a month, Professional 2 a month, and Premium gets same-week changes.",
     foot:"Websites for Chicago small businesses · A CoverSmart LLC company", footAgr:"Service agreement",
     offerK:"Your plans", offerFor:"Website plans for {b}",
-    plansP2:"A ready-made design, set up for your business, with your own domain, hosting, security and changes by text. You pay nothing until you approve your website.",
     copNote:"Prices in Colombian pesos (COP).",
-    a3t2:"Sí. We work with you in English or Spanish, and your site comes in the language you choose.",
-    a4t2:"Send us a text with what you want changed. Lite includes 1 change every 3 months.",
     termsCo:"12-month plan: $0 setup and 12 monthly payments; it can&#39;t be cancelled before the 12th, and after that it continues month to month. Yearly: paid once a year, not refunded, and it renews unless you cancel 30 days before. Paying for a plan signs the <a href=\"/agreement\">service agreement</a>.",
     a2Co:"The 12-month plan can't be cancelled before the 12th payment; after that it continues month to month and you can cancel with 30 days' notice. A yearly plan isn't refunded, but you can stop the renewal by cancelling at least 30 days before the year ends.",
     signFreeSetup:"Setup is free because you agree to 12 monthly payments.",
@@ -403,10 +393,7 @@ var T = {
     q4:"¿Cómo funcionan los cambios?", a4:"Mándenos un texto con lo que quiere cambiar. Starter incluye 1 cambio al mes, Professional 2 al mes y Premium cambios en la misma semana.",
     foot:"Páginas web para pequeños negocios de Chicago · Una empresa de CoverSmart LLC", footAgr:"Contrato de servicio",
     offerK:"Sus planes", offerFor:"Planes de página web para {b}",
-    plansP2:"Un diseño listo, adaptado a su negocio, con su propio dominio, hosting, seguridad y cambios por mensaje. No paga nada hasta que apruebe su página.",
     copNote:"Precios en pesos colombianos (COP).",
-    a3t2:"Sí. Trabajamos con usted en español o en inglés, y su página sale en el idioma que usted escoja.",
-    a4t2:"Mándenos un mensaje con lo que quiere cambiar. Lite incluye 1 cambio cada 3 meses.",
     termsCo:"Plan de 12 meses: $0 de instalación y 12 pagos mensuales; no se puede cancelar antes del pago 12, y después sigue mes a mes. Anual: un pago al año, sin reembolso, y se renueva a menos que cancele 30 días antes. Al pagar un plan, usted firma el <a href=\"/agreement#es\">contrato de servicio</a>.",
     a2Co:"El plan de 12 meses no se puede cancelar antes del pago número 12; después sigue mes a mes y puede cancelar con 30 días de aviso. Un plan anual no se reembolsa, pero puede detener la renovación cancelando al menos 30 días antes de que termine el año.",
     signFreeSetup:"La instalación es gratis porque usted acepta 12 pagos mensuales.",
@@ -428,12 +415,11 @@ var OFFER = (function(){
   if (location.pathname.replace(/\/+$/, "") !== "/offer") return null;
   var q = new URLSearchParams(location.search), d = q.get("d") || "", l = q.get("l") || "";
   return { deal: /^\d{1,12}$/.test(d) ? d : "", biz: (q.get("b") || "").replace(/\s+/g, " ").trim().slice(0, 80),
-    list: l === "lite" || l === "co" ? l : "main" };
+    list: l === "co" ? l : "main" };
 })();
 var LISTS = {
   main:{ cur:"usd", plans:PLANS, addon:true },
-  lite:{ cur:"usd", plans:tier2("lite"), tier2:true },
-  co:{ cur:"cop", plans:tier2("co"), tier2:true, lang:"es", modes:["zero", "year"] }
+  co:{ cur:"cop", plans:colombia(), lang:"es", modes:["zero", "year"] }
 };
 var LIST = LISTS[OFFER ? OFFER.list : "main"];
 var dlg = document.getElementById("sign"), signOk = document.getElementById("signOk"), signPay = document.getElementById("signPay");
@@ -498,10 +484,8 @@ function render(){
     document.querySelector('[data-i="terms"]').innerHTML = t.termsCo;
     document.querySelector('[data-i="a2"]').innerHTML = t.a2Co;
   }
-  if (LIST.tier2) {
-    document.querySelector('[data-i="plansP"]').innerHTML = t.plansP2 + (LIST.cur === "cop" ? " " + t.copNote : "");
-    document.querySelector('[data-i="a3"]').innerHTML = t.a3t2;
-    document.querySelector('[data-i="a4"]').innerHTML = t.a4t2;
+  if (LIST.cur === "cop") {
+    document.querySelector('[data-i="plansP"]').innerHTML = t.plansP + " " + t.copNote;
     document.querySelector('[data-i="foot"]').innerHTML = t.footT2;
   }
   document.querySelector(".addon").hidden = !LIST.addon;
