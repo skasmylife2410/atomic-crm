@@ -9,7 +9,8 @@
 <script>
 // /offer is this same page showing only the plans, for an owner who was sent their offer.
 if (location.pathname.replace(/\/+$/, "") === "/offer") {
-  document.documentElement.className = "offer";
+  // Inside the plans sheet of a website preview it shows a close button instead of the preview's own bar.
+  document.documentElement.className = window.self !== window.top ? "offer embed" : "offer";
   var noindex = document.createElement("meta"); noindex.name = "robots"; noindex.content = "noindex"; document.head.appendChild(noindex);
 }
 </script>
@@ -34,6 +35,12 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
 .lang button{all:unset;cursor:pointer;font-size:14px;font-weight:700;padding:7px 13px}
 .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.xclose{display:none}
+.embed header .wrap{justify-content:flex-start}
+.embed .lang{margin-left:auto}
+.embed .xclose{all:unset;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border-radius:999px}
+.xclose svg{width:22px;height:22px}
+.embed .xclose:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
 button:focus-visible,a:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
 
 .hero{padding:56px 0 40px}
@@ -203,6 +210,7 @@ footer a{color:#fff}
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="es" aria-pressed="false">ES</button>
     </div>
+    <button type="button" class="xclose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
 </header>
 
@@ -466,7 +474,7 @@ function renderPlans(){
       '<p class="price"><b>' + money(amount) + '</b>' + per + '</p>' +
       '<div class="pcopy"><p>' + c.tag + '</p><span class="setup">' + mark(note) + '</span></div></div>' +
       '<ul>' + c.items.map(function(i){ return "<li>" + i + "</li>"; }).join("") + '</ul>' +
-      '<div class="pbot"><a class="pbtn" href="' + (o.link ? payUrl(o.link) : "#plans") + '" rel="noopener" data-plan="' + p.id + '">' + t.choose + p.name + '</a></div></article>';
+      '<div class="pbot"><a class="pbtn" href="' + (o.link ? payUrl(o.link) : "#plans") + '"' + (window.top !== window ? ' target="_top"' : "") + ' rel="noopener" data-plan="' + p.id + '">' + t.choose + p.name + '</a></div></article>';
   });
   document.getElementById("plansGrid").innerHTML = html;
 }
@@ -476,6 +484,7 @@ function render(){
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i]").forEach(function(e){ var k = e.getAttribute("data-i"); if (t[k] != null) e.innerHTML = t[k]; });
   document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false"); });
+  document.querySelector(".xclose").setAttribute("aria-label", t.close);
   document.querySelectorAll(".toggle button").forEach(function(b){
     b.setAttribute("aria-pressed", b.getAttribute("data-mode") === mode ? "true" : "false");
     b.hidden = !!LIST.modes && LIST.modes.indexOf(b.getAttribute("data-mode")) < 0;
@@ -511,10 +520,15 @@ document.getElementById("plansGrid").addEventListener("click", function(e){
   dlg.showModal();
 });
 dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
+// In a preview's plans sheet, the close button and Escape ask the preview to close the sheet.
+function closeSheet(){ if (window.parent !== window) window.parent.postMessage("kd:close", location.origin); }
+document.querySelector(".xclose").addEventListener("click", closeSheet);
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !dlg.open && document.documentElement.classList.contains("embed")) closeSheet(); });
 signOk.addEventListener("change", function(){ signPay.disabled = !signOk.checked; });
 signPay.addEventListener("click", function(){
   var p = chosen && planOf(chosen);
-  if (p && signOk.checked && p[mode].link) location.href = payUrl(p[mode].link);
+  // Inside the plans widget on a preview, the checkout replaces the whole page: Stripe does not open in a frame.
+  if (p && signOk.checked && p[mode].link) (window.top || window).location.href = payUrl(p[mode].link);
 });
 try{ var s = localStorage.getItem("lang"); if (s === "en" || s === "es") lang = s; else if (LIST.lang) lang = LIST.lang; else if ((navigator.language || "").slice(0,2) === "es") lang = "es"; }catch(e){ if (LIST.lang) lang = LIST.lang; }
 render();
