@@ -1,6 +1,7 @@
 import type { Identifier } from "ra-core";
 
 import { paymentLinkFor, paymentMessage, planSummary } from "./billingUtils";
+import { paymentEmail } from "./offerEmails";
 import { SendDialog } from "./SendDialog";
 import type { BillingPlan } from "./types";
 
@@ -24,6 +25,7 @@ export const SendLinkDialog = ({
     description={planSummary(plan)}
     linkFor={(deal) => paymentLinkFor(plan, deal)}
     messageFor={(link, dealName) => paymentMessage(plan, link, dealName)}
+    emailFor={(link, dealName) => paymentEmail(plan, link, dealName)}
     missing="This plan has no Stripe payment link yet."
     shareTitle={`${plan.label} website plan`}
     openLabel="Pay here now"

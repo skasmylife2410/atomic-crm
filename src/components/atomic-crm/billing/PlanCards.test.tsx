@@ -45,8 +45,15 @@ const DATA = {
       price_list: "co",
     },
   ],
+  companies: [{ id: 5, name: "Lupita's Bakery", email: "lupita@bakery.com" }],
   deals: [
-    { id: 42, name: "Website – Lupita's Bakery", archived_at: null },
+    {
+      id: 42,
+      name: "Website – Lupita's Bakery",
+      archived_at: null,
+      company_id: 5,
+      contact_ids: [],
+    },
     { id: 43, name: "Website – Taller Luna", archived_at: null },
     { id: 44, name: "Website – Closed Shop", archived_at: "2026-01-01" },
   ],
@@ -100,6 +107,26 @@ describe("PlanCards: send all plans", () => {
       .getAttribute("href");
     expect(decodeURIComponent(href ?? "")).toBe(
       `sms:?&body=Lupita's Bakery website – your plans are ready. Pick the one you want here; paying signs the agreement: ${OFFER}?d=42&b=Lupita%27s+Bakery`,
+    );
+  });
+
+  it("emails the offer to the deal's business by default", async () => {
+    // Arrange
+    await render(<PlanCards dealId={42} />, { wrapper: Wrapper });
+
+    // Act
+    await page.getByRole("button", { name: "Send all plans" }).click();
+
+    // Assert
+    await expect
+      .element(page.getByLabelText("Email to"))
+      .toHaveValue("lupita@bakery.com");
+    const href = page
+      .getByRole("link", { name: "Email it" })
+      .element()
+      .getAttribute("href");
+    expect(decodeURIComponent(href ?? "")).toContain(
+      "mailto:lupita@bakery.com?subject=Lupita's Bakery website: your plans",
     );
   });
 

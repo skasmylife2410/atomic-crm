@@ -56,7 +56,7 @@ export const priceListOf = (plan: BillingPlan): PriceListId => {
   return found ? found.id : "main";
 };
 
-const listLang = (list: PriceListId) =>
+export const listLang = (list: PriceListId) =>
   PRICE_LISTS.find((l) => l.id === list)?.lang ?? "en";
 
 export type PlanMode = "12" | "m2m" | "year";
@@ -139,12 +139,12 @@ export const tileTerms = (group: PlanGroup, mode: PlanMode) => {
 export const businessName = (dealName?: string | null) =>
   dealName?.replace(/^Website – /, "").trim() ?? "";
 
-const messageSubject = (dealName?: string | null) => {
+export const messageSubject = (dealName?: string | null) => {
   const business = businessName(dealName);
   return business ? `${business} website` : "Your website";
 };
 
-const messageSubjectEs = (dealName?: string | null) => {
+export const messageSubjectEs = (dealName?: string | null) => {
   const business = businessName(dealName);
   return business ? `Página web de ${business}` : "Su página web";
 };
