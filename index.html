@@ -309,19 +309,19 @@ footer a{color:#fff}
 <script>
 var PLANS = [
   { id:"starter", name:"Starter", star:false,
-    zero:{ month:39, fee:0, link:"https://buy.stripe.com/bJe28l8VvgVD8ivcop1Jm07" },
+    zero:{ month:39, fee:0, link:"https://buy.stripe.com/4gM7sFc7H0WFgP10FH1Jm0m" },
     m2m:{ month:39, fee:99, link:"https://buy.stripe.com/6oU4gtb3D5cVgP1bkl1Jm08" },
     year:{ price:390, link:"https://buy.stripe.com/6oU9ANgnX7l3fKX8891Jm09" },
     en:{ tag:"Get your business online.", items:["1-page website","Mobile-friendly, with tap-to-call, map and hours","Google Business Profile setup","1 change a month"] },
     es:{ tag:"Ponga su negocio en línea.", items:["Página web de 1 sección","Lista para celular, con llamar con un toque, mapa y horario","Configuración de su Perfil de Google","1 cambio al mes"] } },
   { id:"professional", name:"Professional", star:true,
-    zero:{ month:79, fee:0, link:"https://buy.stripe.com/6oU6oB8VveNv0Q3cop1Jm0a" },
+    zero:{ month:79, fee:0, link:"https://buy.stripe.com/aFadR36Nnaxf6anbkl1Jm0o" },
     m2m:{ month:79, fee:199, link:"https://buy.stripe.com/aFadR34Ff34N0Q30FH1Jm0b" },
     year:{ price:790, link:"https://buy.stripe.com/cNi8wJ3Bb0WFdCP8891Jm0c" },
     en:{ tag:"Get chosen over the shop next door.", items:["Everything in Starter, up to 5 sections","Scroll animations like our samples","Short video at the top","Review QR card for your counter","Booking button","2 changes a month"] },
     es:{ tag:"Que lo escojan a usted y no al de al lado.", items:["Todo lo de Starter, hasta 5 secciones","Animaciones al deslizar como nuestras muestras","Video corto al inicio","Tarjeta QR de reseñas para su mostrador","Botón para reservar","2 cambios al mes"] } },
   { id:"premium", name:"Premium", star:false,
-    zero:{ month:149, fee:0, link:"https://buy.stripe.com/00w5kx5JjeNv56jfAB1Jm0d" },
+    zero:{ month:149, fee:0, link:"https://buy.stripe.com/3cI9AN6Nn34NbuHgEF1Jm0n" },
     m2m:{ month:149, fee:399, link:"https://buy.stripe.com/3cI3cp5Jjaxf8iv0FH1Jm0e" },
     year:{ price:1490, link:"https://buy.stripe.com/bJe4gtgnX7l3cyLcop1Jm0f" },
     en:{ tag:"Get booked.", items:["Everything in Professional","Online booking or ordering","30-second promo video for site &amp; social","Photo shoot every 3 months (10 edited photos)","Same-week changes"] },
@@ -334,11 +334,11 @@ var CO_PRICES = {
   professional:{ month:159000, year:1590000 },
   premium:{ month:299000, year:2990000 }
 };
-// Stripe payment links for Colombia, filled in when they are created.
+// Stripe payment links for Colombia (COP).
 var CO_LINKS = {
-  starter:{ zero:"", year:"" },
-  professional:{ zero:"", year:"" },
-  premium:{ zero:"", year:"" }
+  starter:{ zero:"https://buy.stripe.com/00w4gt4FfdJr7er1JL1Jm0s", year:"https://buy.stripe.com/dRmaER4FffRz0Q36011Jm0r" },
+  professional:{ zero:"https://buy.stripe.com/4gM8wJ0oZ34N6an4VX1Jm0p", year:"https://buy.stripe.com/3cI6oB8VvcFndCP1JL1Jm0q" },
+  premium:{ zero:"https://buy.stripe.com/9B65kxb3D5cV2Ybdst1Jm0u", year:"https://buy.stripe.com/00w00d8Vv0WFeGT1JL1Jm0t" }
 };
 function colombia(){
   return PLANS.map(function(p){
