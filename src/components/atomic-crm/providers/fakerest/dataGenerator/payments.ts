@@ -1,4 +1,4 @@
-import { datatype, random } from "faker/locale/en_US";
+import { datatype, name, random } from "faker/locale/en_US";
 
 import type { Payment } from "../../../billing/types";
 import type { Db } from "./types";
@@ -25,5 +25,6 @@ export const generatePayments = (db: Db): Payment[] =>
       customer_email: null,
       plan_id: null,
       deal_id: null,
+      signed_name: kind === "first_payment" ? name.findName() : null,
     };
   });

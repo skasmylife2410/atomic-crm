@@ -2,6 +2,8 @@
 // Payment links are opened with ?client_reference_id=deal-<id>, which is how a checkout is tied to a deal.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
+import { signedNameFrom } from "./signedName.ts";
+
 const WEBHOOK_SECRET = Deno.env.get("STRIPE_WEBHOOK_SECRET") ?? "";
 const TOLERANCE_SECONDS = 300;
 
@@ -80,6 +82,21 @@ async function dealForSubscription(subscriptionId: unknown) {
   return { deal_id: data?.deal_id ?? null, plan_id: data?.plan_id ?? null };
 }
 
+// The name typed at checkout is on the checkout event; the money arrives on the first invoice.
+async function signedNameForSubscription(
+  subscriptionId: unknown,
+): Promise<string | null> {
+  if (typeof subscriptionId !== "string") return null;
+  const { data } = await db
+    .from("payments")
+    .select("signed_name")
+    .eq("stripe_subscription_id", subscriptionId)
+    .not("signed_name", "is", null)
+    .limit(1)
+    .maybeSingle();
+  return data?.signed_name ?? null;
+}
+
 async function record(row: Record<string, unknown>) {
   const { error } = await db
     .from("payments")
@@ -98,6 +115,7 @@ async function handle(event: any) {
     const dealId = dealIdFrom(obj.client_reference_id);
     const planId = await planForPaymentLink(obj.payment_link);
     const isSubscription = obj.mode === "subscription";
+    const signedName = signedNameFrom(obj.custom_fields);
     // For subscriptions the money is recorded from invoice.paid; this event only ties the subscription to the deal.
     await record({
       stripe_event_id: event.id,
@@ -116,8 +134,18 @@ async function handle(event: any) {
       customer_email: obj.customer_details?.email ?? null,
       plan_id: planId,
       deal_id: dealId,
+      signed_name: signedName,
       paid_at: paidAt,
     });
+    // The first invoice can arrive before this event; give it the signature it could not find yet.
+    if (obj.subscription && signedName) {
+      await db
+        .from("payments")
+        .update({ signed_name: signedName })
+        .eq("stripe_subscription_id", obj.subscription)
+        .eq("kind", "first_payment")
+        .is("signed_name", null);
+    }
     if (obj.subscription && dealId) {
       await db
         .from("payments")
@@ -145,15 +173,13 @@ async function handle(event: any) {
       obj.parent?.subscription_details?.subscription ??
       null;
     const link = await dealForSubscription(subscriptionId);
+    const isFirst = obj.billing_reason === "subscription_create";
     await record({
       stripe_event_id: event.id,
       stripe_object_id: obj.id,
       stripe_customer_id: obj.customer ?? null,
       stripe_subscription_id: subscriptionId,
-      kind:
-        obj.billing_reason === "subscription_create"
-          ? "first_payment"
-          : "monthly",
+      kind: isFirst ? "first_payment" : "monthly",
       status: event.type === "invoice.paid" ? "paid" : "failed",
       amount_cents:
         event.type === "invoice.paid"
@@ -164,6 +190,9 @@ async function handle(event: any) {
       customer_email: obj.customer_email ?? null,
       plan_id: link.plan_id,
       deal_id: link.deal_id,
+      signed_name: isFirst
+        ? await signedNameForSubscription(subscriptionId)
+        : null,
       paid_at: paidAt,
     });
   }

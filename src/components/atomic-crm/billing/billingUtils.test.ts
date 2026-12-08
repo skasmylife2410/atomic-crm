@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  businessName,
   formatCents,
   groupPlans,
+  offerLinkFor,
+  offerMessage,
   paymentLinkFor,
   paymentMessage,
   planSummary,
@@ -121,5 +124,38 @@ describe("billing utils", () => {
   it("returns the plain link without a deal and nothing without a link", () => {
     expect(paymentLinkFor(plan)).toBe("https://buy.stripe.com/test_abc");
     expect(paymentLinkFor({ ...plan, payment_link_url: null }, 1)).toBeNull();
+  });
+
+  it("shows the customer the business name without the deal prefix", () => {
+    expect(businessName("Website – Lupita's Bakery")).toBe("Lupita's Bakery");
+    expect(businessName("Taller Luna")).toBe("Taller Luna");
+    expect(businessName(null)).toBe("");
+  });
+
+  it("builds the offer page link for a deal, readable by the offer page", () => {
+    // Act
+    const link = offerLinkFor(42, "Website – Lupita's Bakery & Café");
+
+    // Assert: the offer page reads `d` and `b` back with URLSearchParams.
+    const params = new URL(link).searchParams;
+    expect(link.startsWith("https://design.coversmart.io/offer?")).toBe(true);
+    expect(params.get("d")).toBe("42");
+    expect(params.get("b")).toBe("Lupita's Bakery & Café");
+  });
+
+  it("builds a plain offer page link when no deal is chosen", () => {
+    expect(offerLinkFor()).toBe("https://design.coversmart.io/offer");
+    expect(offerLinkFor("", null)).toBe("https://design.coversmart.io/offer");
+  });
+
+  it("tells the customer in the offer text that paying signs the agreement", () => {
+    expect(
+      offerMessage("https://offer.test/x", "Website – Lupita's Bakery"),
+    ).toBe(
+      "Lupita's Bakery website – your plans are ready. Pick the one you want here; paying signs the agreement: https://offer.test/x",
+    );
+    expect(offerMessage("https://offer.test/x")).toBe(
+      "Your website – your plans are ready. Pick the one you want here; paying signs the agreement: https://offer.test/x",
+    );
   });
 });

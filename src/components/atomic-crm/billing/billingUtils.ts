@@ -95,16 +95,42 @@ export const tileTerms = (group: PlanGroup, mode: PlanMode) => {
     : { before: "", mark: "No setup fee", after: "" };
 };
 
+/** Deals are named "Website – <business>"; the customer only ever sees the business. */
+export const businessName = (dealName?: string | null) =>
+  dealName?.replace(/^Website – /, "").trim() ?? "";
+
+const messageSubject = (dealName?: string | null) => {
+  const business = businessName(dealName);
+  return business ? `${business} website` : "Your website";
+};
+
 /** The text sent to the customer; names their business when the link is tied to a deal. */
 export const paymentMessage = (
   plan: BillingPlan,
   link: string,
   dealName?: string | null,
+) =>
+  `${messageSubject(dealName)} – ${plan.label} (${planSummary(plan)}). Pay securely here: ${link}`;
+
+/** The page on the Killer Design site where a customer sees every plan, picks one and signs by paying. */
+export const OFFER_PAGE_URL = "https://design.coversmart.io/offer";
+
+/** The offer page for a deal: `d` marks that deal won when they pay, `b` puts their business name on the page. */
+export const offerLinkFor = (
+  dealId?: Identifier | null,
+  dealName?: string | null,
 ) => {
-  const business = dealName?.replace(/^Website – /, "").trim();
-  const subject = business ? `${business} website` : "Your website";
-  return `${subject} – ${plan.label} (${planSummary(plan)}). Pay securely here: ${link}`;
+  const url = new URL(OFFER_PAGE_URL);
+  if (dealId != null && dealId !== "")
+    url.searchParams.set("d", String(dealId));
+  const business = businessName(dealName);
+  if (business) url.searchParams.set("b", business);
+  return url.toString();
 };
+
+/** The text sent with the offer page. */
+export const offerMessage = (link: string, dealName?: string | null) =>
+  `${messageSubject(dealName)} – your plans are ready. Pick the one you want here; paying signs the agreement: ${link}`;
 
 /** Stripe ties the checkout back to the deal through client_reference_id. */
 export const paymentLinkFor = (

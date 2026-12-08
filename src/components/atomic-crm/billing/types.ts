@@ -24,4 +24,6 @@ export type Payment = {
   customer_email: string | null;
   plan_id: string | null;
   deal_id: Identifier | null;
+  /** The full name the customer typed at checkout to sign the service agreement. */
+  signed_name?: string | null;
 };

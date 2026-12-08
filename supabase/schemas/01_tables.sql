@@ -309,6 +309,7 @@ create table public.payments (
     customer_email text,
     plan_id text,
     deal_id bigint,
+    signed_name text,
     constraint payments_kind_check check (kind in ('first_payment', 'monthly', 'one_time')),
     constraint payments_status_check check (status in ('paid', 'failed', 'refunded'))
 );

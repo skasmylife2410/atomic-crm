@@ -63,6 +63,7 @@ export const PaymentRows = ({
                 {p.status === "failed" ? (
                   <span className="font-medium text-destructive">Failed</span>
                 ) : null}
+                {p.signed_name ? ` · Signed by ${p.signed_name}` : ""}
               </div>
             </div>
             <div className="text-sm font-semibold tabular-nums">
