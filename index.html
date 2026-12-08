@@ -249,7 +249,7 @@ footer a{color:#fff}
       </div>
       <div class="plans" id="plansGrid"></div>
       <p class="addon" data-i="addon">Add-on: monthly social media graphics, $99/month.</p>
-      <p class="terms" data-i="terms">12-month plan: $0 setup, and after 12 months it continues month to month. Leaving before 12 months means paying only the unused part of the setup fee. Month to month: cancel any time with 30 days&#39; notice. Yearly plans renew each year unless you cancel 30 days before. Paying for a plan signs the <a href="/agreement">service agreement</a>.</p>
+      <p class="terms" data-i="terms">12-month plan: $0 setup and 12 monthly payments; it can&#39;t be cancelled before the 12th, and after that it continues month to month. Month to month: cancel any time with 30 days&#39; notice. Yearly: paid once a year, not refunded, and it renews unless you cancel 30 days before. Paying for a plan signs the <a href="/agreement">service agreement</a>.</p>
     </div>
   </section>
 
@@ -270,7 +270,7 @@ footer a{color:#fff}
       <div class="kicker">FAQ</div>
       <h2 data-i="faqH">Questions</h2>
       <details><summary data-i="q1">Who owns the domain?</summary><p data-i="a1">You do. We register it in your business's name, and you can take it with you whenever you want.</p></details>
-      <details><summary data-i="q2">What if I want to cancel?</summary><p data-i="a2">Text or email us 30 days before. On the 12-month plan, leaving early means paying only the unused part of the setup fee: for example, leaving Starter after 8 months is 4/12 of $99, or $33. Month to month, there is nothing extra to pay.</p></details>
+      <details><summary data-i="q2">What if I want to cancel?</summary><p data-i="a2">Month to month: text or email us 30 days before, with nothing extra to pay. The 12-month plan can&#39;t be cancelled before the 12th payment; after that it continues month to month and you can cancel with 30 days&#39; notice. A yearly plan isn&#39;t refunded, but you can stop the renewal by cancelling at least 30 days before the year ends.</p></details>
       <details><summary data-i="q3">Do you speak Spanish?</summary><p data-i="a3">Sí. Every site we build is in English and Spanish, and we work with you in either language.</p></details>
       <details><summary data-i="q4">How do changes work?</summary><p data-i="a4">Send us a text with what you want changed. Starter includes 1 change a month, Professional 2 a month, and Premium gets same-week changes.</p></details>
     </div>
@@ -326,68 +326,116 @@ var PLANS = [
     en:{ tag:"Get booked.", items:["Everything in Professional","Online booking or ordering","30-second promo video for site &amp; social","Photo shoot every 3 months (10 edited photos)","Same-week changes"] },
     es:{ tag:"Que le reserven.", items:["Todo lo de Professional","Reservas o pedidos en línea","Video promocional de 30 segundos para su página y redes","Sesión de fotos cada 3 meses (10 fotos editadas)","Cambios en la misma semana"] } }
 ];
+// The second tier: ready-made designs at a lower price. It is not on the home page;
+// it is sent by link: /offer?l=lite (US dollars) or /offer?l=co (Colombian pesos).
+var TIER2 = [
+  { id:"mini", name:"Mini", star:false,
+    en:{ tag:"Be found online.", items:["1-page site from our ready-made designs","Mobile-friendly, with tap-to-call, WhatsApp, map and hours","Site in English or Spanish","1 change every 3 months"] },
+    es:{ tag:"Aparezca en internet.", items:["Página de 1 sección con nuestros diseños listos","Lista para celular, con llamar con un toque, WhatsApp, mapa y horario","Página en español o en inglés","1 cambio cada 3 meses"] } },
+  { id:"plus", name:"Plus", star:true,
+    en:{ tag:"Show what you sell.", items:["Everything in Mini, up to 3 sections","Photo gallery, menu or price list","Google Business Profile setup","1 change a month"] },
+    es:{ tag:"Muestre lo que vende.", items:["Todo lo de Mini, hasta 3 secciones","Galería de fotos, menú o lista de precios","Configuración de su Perfil de Google","1 cambio al mes"] } },
+  { id:"max", name:"Max", star:false,
+    en:{ tag:"Get more customers.", items:["Everything in Plus, up to 5 sections","Site in English and Spanish","Booking button","Review QR code to print","2 changes a month"] },
+    es:{ tag:"Consiga más clientes.", items:["Todo lo de Plus, hasta 5 secciones","Página en español e inglés","Botón para reservar","Código QR de reseñas para imprimir","2 cambios al mes"] } }
+];
+// Monthly price, one-time setup fee (month to month) and yearly price (10 months) for each price list.
+var TIER2_PRICES = {
+  lite:{ mini:{ month:19, fee:49, year:190 }, plus:{ month:29, fee:79, year:290 }, max:{ month:49, fee:129, year:490 } },
+  co:{ mini:{ month:79000, fee:199000, year:790000 }, plus:{ month:119000, fee:299000, year:1190000 }, max:{ month:199000, fee:499000, year:1990000 } }
+};
+// Stripe payment links for the second tier, filled in when they are created.
+var TIER2_LINKS = {
+  lite:{ mini:{ zero:"", m2m:"", year:"" }, plus:{ zero:"", m2m:"", year:"" }, max:{ zero:"", m2m:"", year:"" } },
+  co:{ mini:{ zero:"", m2m:"", year:"" }, plus:{ zero:"", m2m:"", year:"" }, max:{ zero:"", m2m:"", year:"" } }
+};
+function tier2(list){
+  return TIER2.map(function(p){
+    var x = TIER2_PRICES[list][p.id], l = TIER2_LINKS[list][p.id];
+    return { id:p.id, name:p.name, star:p.star, en:p.en, es:p.es,
+      zero:{ month:x.month, fee:0, link:l.zero }, m2m:{ month:x.month, fee:x.fee, link:l.m2m }, year:{ price:x.year, link:l.year } };
+  });
+}
 var T = {
   en:{ h1:"Websites that bring customers <em>to your door.</em>", heroP:"Bilingual websites for local businesses on the South Side of Chicago. We build it first — you see it before you pay.",
     ctaPlans:"See plans", ctaWork:"See our work", p1:"English &amp; Spanish", p2:"Your own domain", p3:"From $39/month",
     workK:"Our work", workH:"Made for businesses like yours", workP:"Tap a site to open it. Scroll it on your phone — that's how your customers will see yours.",
     tag1:"Nail salon · Archer Ave · sample concept", desc1:"A manicure that paints itself as you scroll, a spa scene, and a big ¡Hablamos español!", open:"Open the site",
     plansK:"Plans", plansH:"Pick your plan", plansP:"Every plan includes a site in English &amp; Spanish, your own domain, hosting, security and changes by text. You pay nothing until you approve your website.",
-    tZero:"$0 setup", tM2m:"Month to month", per:"/ mo", setupFee:"+ ${fee} one-time setup", noSetup:"$0 setup · 12-month plan", tYear:"Yearly", perYr:"/ yr", yearNote:"Paid yearly · 2 months free", pop:"Most popular", choose:"Choose ",
+    tZero:"$0 setup", tM2m:"Month to month", per:"/ mo", setupFee:"+ {fee} one-time setup", noSetup:"$0 setup · 12-month plan", tYear:"Yearly", perYr:"/ yr", yearNote:"Paid yearly · 2 months free", pop:"Most popular", choose:"Choose ",
     addon:"Add-on: monthly social media graphics, $99/month.",
-    terms:"12-month plan: $0 setup, and after 12 months it continues month to month. Leaving before 12 months means paying only the unused part of the setup fee. Month to month: cancel any time with 30 days&#39; notice. Yearly plans renew each year unless you cancel 30 days before. Paying for a plan signs the <a href=\"/agreement\">service agreement</a>.",
+    terms:"12-month plan: $0 setup and 12 monthly payments; it can&#39;t be cancelled before the 12th, and after that it continues month to month. Month to month: cancel any time with 30 days&#39; notice. Yearly: paid once a year, not refunded, and it renews unless you cancel 30 days before. Paying for a plan signs the <a href=\"/agreement\">service agreement</a>.",
     howK:"How it works", howH:"Live in about a week", s1h:"We build a free sample", s1p:"From your sign, your photos and your reviews.", s2h:"You pick a plan", s2p:"Pay securely with Stripe, right from your phone.", s3h:"We launch it", s3p:"On your own domain, and we keep it up to date.",
     faqH:"Questions", q1:"Who owns the domain?", a1:"You do. We register it in your business's name, and you can take it with you whenever you want.",
-    q2:"What if I want to cancel?", a2:"Text or email us 30 days before. On the 12-month plan, leaving early means paying only the unused part of the setup fee: for example, leaving Starter after 8 months is 4/12 of $99, or $33. Month to month, there is nothing extra to pay.",
+    q2:"What if I want to cancel?", a2:"Month to month: text or email us 30 days before, with nothing extra to pay. The 12-month plan can&#39;t be cancelled before the 12th payment; after that it continues month to month and you can cancel with 30 days&#39; notice. A yearly plan isn&#39;t refunded, but you can stop the renewal by cancelling at least 30 days before the year ends.",
     q3:"Do you speak Spanish?", a3:"Sí. Every site we build is in English and Spanish, and we work with you in either language.",
     q4:"How do changes work?", a4:"Send us a text with what you want changed. Starter includes 1 change a month, Professional 2 a month, and Premium gets same-week changes.",
     foot:"Websites for Chicago small businesses · A CoverSmart LLC company", footAgr:"Service agreement",
     offerK:"Your plans", offerFor:"Website plans for {b}",
+    plansP2:"Ready-made designs, set up for your business. Every plan includes your own domain, hosting, security and changes by text. You pay nothing until you approve your website.",
+    copNote:"Prices in Colombian pesos (COP).",
+    a3t2:"Sí. We work with you in English or Spanish. Max sites come in both languages; Mini and Plus in the one you choose.",
+    a4t2:"Send us a text with what you want changed. Mini includes 1 change every 3 months, Plus 1 a month, and Max 2 a month.",
+    footT2:"Websites for small businesses · A CoverSmart LLC company",
     signK:"Your choice", signToday:"Today", signThen:"Then", signTermsH:"What you are agreeing to", signRead:"Read the full agreement",
     signAgree:"I have read and agree to the Website Service Agreement.", signNote:"Paying is your signature. You will type your full name at checkout.", signPay:"Sign and pay", close:"Close",
     signWaiver:"The agreement includes a waiver: we do not guarantee results, and our responsibility is limited.",
     sign:{
       zero:{ name:"12-month plan", now:"{m}", nowNote:"First month · $0 setup", next:"{m} a month",
-        terms:["We waive the {fee} setup fee because you agree to 12 months.", "After 12 months it continues month to month at the same price until you cancel.", "If you leave before 12 months, you pay only the unused part of the {fee} setup fee: 1/12 for each month left.", "Cancel with 30 days' notice by text or email."] },
+        terms:["We waive the {fee} setup fee because you agree to 12 monthly payments.", "It can't be cancelled before your 12th payment. If payments stop early, the payments left are still owed and can be charged to your card.", "After 12 payments it continues month to month at the same price, and you can cancel with 30 days' notice by text or email."] },
       m2m:{ name:"Month to month", now:"{t}", nowNote:"{fee} setup + {m} first month", next:"{m} a month",
         terms:["No minimum term. The {fee} setup fee is paid once, today.", "It renews every month at {m} until you cancel.", "Cancel any time with 30 days' notice by text or email. Nothing extra to pay."] },
       year:{ name:"Yearly", now:"{p}", nowNote:"12 months, 2 of them free", next:"{p} a year, from next year",
-        terms:["One payment of {p} covers 12 months.", "It renews every year at {p} unless you cancel at least 30 days before the year ends. We remind you 30 to 60 days before.", "If you cancel early, the year you paid for is not refunded, and your website stays up until it ends."] } } },
+        terms:["One payment of {p} covers 12 months. It can't be cancelled or refunded.", "It renews every year at {p} unless you cancel at least 30 days before the year ends. We remind you 30 to 60 days before.", "If you cancel the renewal, your website stays up until the year you paid for ends."] } } },
   es:{ h1:"Páginas web que traen clientes <em>a su puerta.</em>", heroP:"Páginas bilingües para negocios del South Side de Chicago. Primero la construimos — usted la ve antes de pagar.",
     ctaPlans:"Ver planes", ctaWork:"Ver trabajos", p1:"Inglés y español", p2:"Su propio dominio", p3:"Desde $39/mes",
     workK:"Trabajos", workH:"Hechas para negocios como el suyo", workP:"Toque una página para abrirla. Deslícela en su celular — así verán sus clientes la suya.",
     tag1:"Salón de uñas · Archer Ave · muestra de concepto", desc1:"Una manicure que se pinta sola al deslizar, una escena de spa y un gran ¡Hablamos español!", open:"Abrir la página",
     plansK:"Planes", plansH:"Escoja su plan", plansP:"Todos los planes incluyen una página en inglés y español, su propio dominio, hosting, seguridad y cambios por texto. No paga nada hasta que apruebe su página.",
-    tZero:"$0 instalación", tM2m:"Mes a mes", per:"/ mes", setupFee:"+ ${fee} de instalación (una vez)", noSetup:"$0 de instalación · plan de 12 meses", tYear:"Anual", perYr:"/ año", yearNote:"Pago anual · 2 meses gratis", pop:"El más popular", choose:"Escoger ",
+    tZero:"$0 instalación", tM2m:"Mes a mes", per:"/ mes", setupFee:"+ {fee} de instalación (una vez)", noSetup:"$0 de instalación · plan de 12 meses", tYear:"Anual", perYr:"/ año", yearNote:"Pago anual · 2 meses gratis", pop:"El más popular", choose:"Escoger ",
     addon:"Extra: diseños mensuales para redes sociales, $99/mes.",
-    terms:"Plan de 12 meses: $0 de instalación, y después de 12 meses sigue mes a mes. Si lo deja antes de 12 meses, paga solo la parte no usada de la instalación. Mes a mes: cancele cuando quiera con 30 días de aviso. Los planes anuales se renuevan cada año a menos que cancele 30 días antes. Al pagar un plan, usted firma el <a href=\"/agreement#es\">contrato de servicio</a>.",
+    terms:"Plan de 12 meses: $0 de instalación y 12 pagos mensuales; no se puede cancelar antes del pago 12, y después sigue mes a mes. Mes a mes: cancele cuando quiera con 30 días de aviso. Anual: un pago al año, sin reembolso, y se renueva a menos que cancele 30 días antes. Al pagar un plan, usted firma el <a href=\"/agreement#es\">contrato de servicio</a>.",
     howK:"Cómo funciona", howH:"Lista en una semana, más o menos", s1h:"Hacemos una muestra gratis", s1p:"Con su letrero, sus fotos y sus reseñas.", s2h:"Usted escoge un plan", s2p:"Paga seguro con Stripe, desde su celular.", s3h:"La publicamos", s3p:"En su propio dominio, y la mantenemos al día.",
     faqH:"Preguntas", q1:"¿De quién es el dominio?", a1:"Suyo. Lo registramos a nombre de su negocio y se lo puede llevar cuando quiera.",
-    q2:"¿Y si quiero cancelar?", a2:"Escríbanos 30 días antes. En el plan de 12 meses, si se va antes paga solo la parte no usada de la instalación: por ejemplo, dejar Starter después de 8 meses son 4/12 de $99, o sea $33. Mes a mes, no hay nada extra que pagar.",
+    q2:"¿Y si quiero cancelar?", a2:"Mes a mes: escríbanos 30 días antes, sin nada extra que pagar. El plan de 12 meses no se puede cancelar antes del pago número 12; después sigue mes a mes y puede cancelar con 30 días de aviso. Un plan anual no se reembolsa, pero puede detener la renovación cancelando al menos 30 días antes de que termine el año.",
     q3:"¿Hablan español?", a3:"Sí. Todas nuestras páginas son en inglés y español, y trabajamos con usted en cualquiera de los dos.",
     q4:"¿Cómo funcionan los cambios?", a4:"Mándenos un texto con lo que quiere cambiar. Starter incluye 1 cambio al mes, Professional 2 al mes y Premium cambios en la misma semana.",
     foot:"Páginas web para pequeños negocios de Chicago · Una empresa de CoverSmart LLC", footAgr:"Contrato de servicio",
     offerK:"Sus planes", offerFor:"Planes de página web para {b}",
+    plansP2:"Diseños listos, adaptados a su negocio. Todos los planes incluyen su propio dominio, hosting, seguridad y cambios por mensaje. No paga nada hasta que apruebe su página.",
+    copNote:"Precios en pesos colombianos (COP).",
+    a3t2:"Sí. Trabajamos con usted en español o en inglés. Las páginas Max vienen en los dos idiomas; Mini y Plus, en el que usted escoja.",
+    a4t2:"Mándenos un mensaje con lo que quiere cambiar. Mini incluye 1 cambio cada 3 meses, Plus 1 al mes y Max 2 al mes.",
+    footT2:"Páginas web para pequeños negocios · Una empresa de CoverSmart LLC",
     signK:"Su elección", signToday:"Hoy", signThen:"Después", signTermsH:"Lo que usted acepta", signRead:"Leer el contrato completo",
     signAgree:"Leí y acepto el Contrato de servicio de página web.", signNote:"Pagar es su firma. Escribirá su nombre completo al pagar.", signPay:"Firmar y pagar", close:"Cerrar",
     signWaiver:"El contrato incluye una exención: no garantizamos resultados y nuestra responsabilidad es limitada.",
     sign:{
       zero:{ name:"Plan de 12 meses", now:"{m}", nowNote:"Primer mes · $0 de instalación", next:"{m} al mes",
-        terms:["No le cobramos la instalación de {fee} porque usted acepta 12 meses.", "Después de 12 meses sigue mes a mes al mismo precio hasta que usted cancele.", "Si lo deja antes de 12 meses, paga solo la parte no usada de la instalación de {fee}: 1/12 por cada mes que falte.", "Cancele con 30 días de aviso, por texto o correo."] },
+        terms:["No le cobramos la instalación de {fee} porque usted acepta 12 pagos mensuales.", "No se puede cancelar antes de su pago número 12. Si los pagos se detienen antes, los pagos que faltan se deben igual y se pueden cobrar a su tarjeta.", "Después de 12 pagos sigue mes a mes al mismo precio, y puede cancelar con 30 días de aviso por texto o correo."] },
       m2m:{ name:"Mes a mes", now:"{t}", nowNote:"{fee} de instalación + {m} del primer mes", next:"{m} al mes",
         terms:["Sin plazo mínimo. La instalación de {fee} se paga una sola vez, hoy.", "Se renueva cada mes por {m} hasta que usted cancele.", "Cancele cuando quiera con 30 días de aviso, por texto o correo. No hay nada extra que pagar."] },
       year:{ name:"Anual", now:"{p}", nowNote:"12 meses, 2 de ellos gratis", next:"{p} al año, a partir del próximo año",
-        terms:["Un pago de {p} cubre 12 meses.", "Se renueva cada año por {p}, a menos que cancele al menos 30 días antes de que termine el año. Le avisamos entre 30 y 60 días antes.", "Si cancela antes, el año ya pagado no se reembolsa y su página sigue en línea hasta que termine."] } } }
+        terms:["Un pago de {p} cubre 12 meses. No se puede cancelar ni reembolsar.", "Se renueva cada año por {p}, a menos que cancele al menos 30 días antes de que termine el año. Le avisamos entre 30 y 60 días antes.", "Si cancela la renovación, su página sigue en línea hasta que termine el año que pagó."] } } }
 };
 var lang = "en", mode = "zero", chosen = null;
-// The offer link the CRM sends: /offer?d=<deal id>&b=<business name>. Both are optional.
+// The offer link the CRM sends: /offer?d=<deal id>&b=<business name>&l=<price list>. All are optional.
 var OFFER = (function(){
   if (location.pathname.replace(/\/+$/, "") !== "/offer") return null;
-  var q = new URLSearchParams(location.search), d = q.get("d") || "";
-  return { deal: /^\d{1,12}$/.test(d) ? d : "", biz: (q.get("b") || "").replace(/\s+/g, " ").trim().slice(0, 80) };
+  var q = new URLSearchParams(location.search), d = q.get("d") || "", l = q.get("l") || "";
+  return { deal: /^\d{1,12}$/.test(d) ? d : "", biz: (q.get("b") || "").replace(/\s+/g, " ").trim().slice(0, 80),
+    list: l === "lite" || l === "co" ? l : "main" };
 })();
+var LISTS = {
+  main:{ cur:"usd", plans:PLANS, addon:true },
+  lite:{ cur:"usd", plans:tier2("lite"), tier2:true },
+  co:{ cur:"cop", plans:tier2("co"), tier2:true, lang:"es" }
+};
+var LIST = LISTS[OFFER ? OFFER.list : "main"];
 var dlg = document.getElementById("sign"), signOk = document.getElementById("signOk"), signPay = document.getElementById("signPay");
-function usd(n){ return "$" + n.toLocaleString("en-US"); }
-function planOf(id){ return PLANS.filter(function(p){ return p.id === id; })[0]; }
+// Pesos are written the Colombian way: $79.000.
+function money(n){ return "$" + n.toLocaleString(LIST.cur === "cop" ? "es-CO" : "en-US"); }
+function planOf(id){ return LIST.plans.filter(function(p){ return p.id === id; })[0]; }
 // The Stripe checkout for a plan: in the page's language, and tied to the deal so the CRM marks it won.
 function payUrl(link){
   var u = new URL(link);
@@ -400,7 +448,7 @@ function renderSign(){
   document.getElementById("signClose").setAttribute("aria-label", t.close);
   document.getElementById("signRead").setAttribute("href", lang === "es" ? "/agreement#es" : "/agreement");
   if (!p) return;
-  var s = t.sign[mode], amounts = { fee: usd(p.m2m.fee), m: usd(p.zero.month), p: usd(p.year.price), t: usd(p.m2m.fee + p.m2m.month) };
+  var s = t.sign[mode], amounts = { fee: money(p.m2m.fee), m: money(p.zero.month), p: money(p.year.price), t: money(p.m2m.fee + p.m2m.month) };
   var fill = function(text){ return text.replace(/\{(\w+)\}/g, function(_, k){ return amounts[k] || ""; }); };
   document.getElementById("signPlan").textContent = p.name;
   document.getElementById("signWay").textContent = s.name;
@@ -410,23 +458,23 @@ function renderSign(){
 }
 function mark(note){
   var i = note.indexOf(" · ");
-  if (/\$[\d,]+/.test(note) && !(mode === "zero" && i > 0)) return note.replace(/\$[\d,]+/, function(m){ return '<span class="hl">' + m + '</span>'; });
+  if (/\$\d[\d.,]*\d|\$\d/.test(note) && !(mode === "zero" && i > 0)) return note.replace(/\$\d[\d.,]*\d|\$\d/, function(m){ return '<span class="hl">' + m + '</span>'; });
   if (i > 0) return mode === "year" ? note.slice(0, i + 3) + '<span class="hl">' + note.slice(i + 3) + '</span>' : '<span class="hl">' + note.slice(0, i) + '</span>' + note.slice(i);
   return note;
 }
 function renderPlans(){
   var t = T[lang], html = "";
-  PLANS.forEach(function(p){
+  LIST.plans.forEach(function(p){
     var c = p[lang], yr = mode === "year", o = yr ? p.year : p[mode];
     var amount = yr ? p.year.price : o.month;
-    var note = yr ? t.yearNote : (o.fee ? t.setupFee.replace("{fee}", o.fee.toLocaleString("en-US")) : t.noSetup);
+    var note = yr ? t.yearNote : (o.fee ? t.setupFee.replace("{fee}", money(o.fee)) : t.noSetup);
     var per = (yr ? t.perYr : t.per).replace(" ", "");
     html += '<article class="plan">' +
       '<div class="ptop"><h3>' + p.name + (p.star ? '<span class="pop">' + t.pop + '</span>' : "") + '</h3>' +
-      '<p class="price"><b>$' + amount.toLocaleString("en-US") + '</b>' + per + '</p>' +
+      '<p class="price"><b>' + money(amount) + '</b>' + per + '</p>' +
       '<div class="pcopy"><p>' + c.tag + '</p><span class="setup">' + mark(note) + '</span></div></div>' +
       '<ul>' + c.items.map(function(i){ return "<li>" + i + "</li>"; }).join("") + '</ul>' +
-      '<div class="pbot"><a class="pbtn" href="' + payUrl(o.link) + '" rel="noopener" data-plan="' + p.id + '">' + t.choose + p.name + '</a></div></article>';
+      '<div class="pbot"><a class="pbtn" href="' + (o.link ? payUrl(o.link) : "#plans") + '" rel="noopener" data-plan="' + p.id + '">' + t.choose + p.name + '</a></div></article>';
   });
   document.getElementById("plansGrid").innerHTML = html;
 }
@@ -436,6 +484,13 @@ function render(){
   document.querySelectorAll("[data-i]").forEach(function(e){ var k = e.getAttribute("data-i"); if (t[k] != null) e.innerHTML = t[k]; });
   document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false"); });
   document.querySelectorAll(".toggle button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-mode") === mode ? "true" : "false"); });
+  if (LIST.tier2) {
+    document.querySelector('[data-i="plansP"]').innerHTML = t.plansP2 + (LIST.cur === "cop" ? " " + t.copNote : "");
+    document.querySelector('[data-i="a3"]').innerHTML = t.a3t2;
+    document.querySelector('[data-i="a4"]').innerHTML = t.a4t2;
+    document.querySelector('[data-i="foot"]').innerHTML = t.footT2;
+  }
+  document.querySelector(".addon").hidden = !LIST.addon;
   if (OFFER) {
     // textContent, never innerHTML: the business name comes from the link.
     document.querySelector("#plans .kicker").textContent = OFFER.biz ? t.offerFor.replace("{b}", function(){ return OFFER.biz; }) : t.offerK;
@@ -461,9 +516,9 @@ dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); })
 signOk.addEventListener("change", function(){ signPay.disabled = !signOk.checked; });
 signPay.addEventListener("click", function(){
   var p = chosen && planOf(chosen);
-  if (p && signOk.checked) location.href = payUrl(p[mode].link);
+  if (p && signOk.checked && p[mode].link) location.href = payUrl(p[mode].link);
 });
-try{ var s = localStorage.getItem("lang"); if (s === "en" || s === "es") lang = s; else if ((navigator.language || "").slice(0,2) === "es") lang = "es"; }catch(e){}
+try{ var s = localStorage.getItem("lang"); if (s === "en" || s === "es") lang = s; else if (LIST.lang) lang = LIST.lang; else if ((navigator.language || "").slice(0,2) === "es") lang = "es"; }catch(e){ if (LIST.lang) lang = LIST.lang; }
 render();
 </script>
 </body>
