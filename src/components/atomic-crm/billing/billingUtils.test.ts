@@ -2,17 +2,23 @@ import { describe, expect, it } from "vitest";
 
 import {
   businessName,
+  customerMoney,
   formatCents,
   groupPlans,
   offerLinkFor,
   offerMessage,
+  paidTotals,
   paymentLinkFor,
   paymentMessage,
   planSummary,
+  priceListOf,
   tilePrice,
   tileTerms,
 } from "./billingUtils";
-import type { BillingPlan } from "./types";
+import type { BillingPlan, Payment } from "./types";
+
+// Intl puts a no-break space between "COP" and the amount.
+const plain = (text: string) => text.replace(/\u00a0/g, " ");
 
 const plan: BillingPlan = {
   id: "basico",
@@ -157,5 +163,96 @@ describe("billing utils", () => {
     expect(offerMessage("https://offer.test/x")).toBe(
       "Your website – your plans are ready. Pick the one you want here; paying signs the agreement: https://offer.test/x",
     );
+  });
+
+  it("offers the cheaper plans as their own price list in the link", () => {
+    // Act
+    const lite = new URL(offerLinkFor(42, "Website – Taller Luna", "lite"));
+    const co = new URL(offerLinkFor(42, "Website – Taller Luna", "co"));
+
+    // Assert: the main list keeps the short link the offer page already reads.
+    expect(lite.searchParams.get("l")).toBe("lite");
+    expect(co.searchParams.get("l")).toBe("co");
+    expect(offerLinkFor(42, null, "main")).toBe(
+      "https://design.coversmart.io/offer?d=42",
+    );
+  });
+
+  it("writes the Colombia offer text in Spanish", () => {
+    expect(
+      offerMessage("https://offer.test/x", "Website – Taller Luna", "co"),
+    ).toBe(
+      "Página web de Taller Luna: sus planes están listos. Escoja el que quiera aquí; al pagar, firma el contrato: https://offer.test/x",
+    );
+    expect(offerMessage("https://offer.test/x", null, "lite")).toBe(
+      "Your website – your plans are ready. Pick the one you want here; paying signs the agreement: https://offer.test/x",
+    );
+  });
+
+  it("shows pesos in the CRM and the Colombian way to the customer", () => {
+    expect(plain(formatCents(7900000, "cop"))).toBe("COP 79,000");
+    expect(customerMoney(7900000, "cop")).toBe("$79.000");
+    expect(customerMoney(119000000, "cop")).toBe("$1.190.000");
+    expect(customerMoney(1900, "usd")).toBe("$19");
+  });
+
+  it("sends a Colombia plan's payment text in Spanish, in pesos", () => {
+    // Arrange
+    const coPlus: BillingPlan = {
+      id: "co-plus-m2m",
+      label: "Plus · Month to month",
+      setup_cents: 29900000,
+      monthly_cents: 11900000,
+      payment_link_url: "https://buy.stripe.com/test_co",
+      sort: 62,
+      active: true,
+      currency: "cop",
+      price_list: "co",
+    };
+
+    // Act
+    const text = paymentMessage(coPlus, "https://pay.test/x", "Taller Luna");
+
+    // Assert
+    expect(priceListOf(coPlus)).toBe("co");
+    expect(text).toBe(
+      "Página web de Taller Luna – plan Plus ($299.000 hoy + $119.000 al mes). Pague seguro aquí: https://pay.test/x",
+    );
+    expect(plain(tilePrice(coPlus))).toBe("COP 119,000/mo");
+  });
+
+  it("puts a plan without a known price list in the main list", () => {
+    expect(priceListOf(plan)).toBe("main");
+    expect(priceListOf({ ...plan, price_list: "other" })).toBe("main");
+  });
+
+  it("never adds pesos to dollars in the totals", () => {
+    // Arrange
+    const now = new Date("2026-12-08T12:00:00Z");
+    const pay = (
+      amount_cents: number,
+      currency: string,
+      status = "paid",
+    ): Payment =>
+      ({
+        id: `${currency}-${amount_cents}-${status}`,
+        amount_cents,
+        currency,
+        status,
+        paid_at: "2026-12-02T12:00:00Z",
+      }) as Payment;
+    const payments = [
+      pay(3900, "usd"),
+      pay(11900000, "cop"),
+      pay(1900, "usd", "failed"),
+    ];
+
+    // Act
+    const usd = paidTotals(payments, now);
+    const cop = paidTotals(payments, now, "cop");
+
+    // Assert
+    expect(usd.allTime).toBe(3900);
+    expect(cop.allTime).toBe(11900000);
   });
 });

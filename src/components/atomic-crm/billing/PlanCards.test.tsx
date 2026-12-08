@@ -20,6 +20,18 @@ const DATA = {
       sort: 1,
       active: true,
     },
+    {
+      id: "co-plus-12",
+      label: "Plus · 12 months",
+      setup_cents: 0,
+      monthly_cents: 11900000,
+      yearly_cents: null,
+      payment_link_url: "https://buy.stripe.com/test_co_plus",
+      sort: 62,
+      active: true,
+      currency: "cop",
+      price_list: "co",
+    },
   ],
   deals: [
     { id: 42, name: "Website – Lupita's Bakery", archived_at: null },
@@ -120,5 +132,38 @@ describe("PlanCards: send all plans", () => {
     await expect
       .element(page.getByRole("link", { name: "Pay here now" }))
       .toBeVisible();
+  });
+
+  it("sends the Colombia plans in Spanish, with only Colombia's tiles shown", async () => {
+    // Arrange
+    await render(<PlanCards dealId={42} />, { wrapper: Wrapper });
+    await expect
+      .element(page.getByRole("button", { name: "Send Starter payment link" }))
+      .toBeVisible();
+
+    // Act
+    await page.getByRole("button", { name: "Colombia" }).click();
+
+    // Assert: the tiles switch to the peso plans.
+    await expect
+      .element(page.getByRole("button", { name: "Send Plus payment link" }))
+      .toBeVisible();
+    await expect
+      .element(page.getByRole("button", { name: "Send Starter payment link" }))
+      .not.toBeInTheDocument();
+
+    // Act
+    await page.getByRole("button", { name: "Send all plans" }).click();
+
+    // Assert: the offer link opens the Colombia list and the text is in Spanish.
+    const link = `${OFFER}?d=42&b=Lupita%27s+Bakery&l=co`;
+    await expect.element(page.getByText(link)).toBeVisible();
+    const href = page
+      .getByRole("link", { name: "Text it" })
+      .element()
+      .getAttribute("href");
+    expect(decodeURIComponent(href ?? "")).toBe(
+      `sms:?&body=Página web de Lupita's Bakery: sus planes están listos. Escoja el que quiera aquí; al pagar, firma el contrato: ${link}`,
+    );
   });
 });

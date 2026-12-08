@@ -290,7 +290,9 @@ create table public.billing_plans (
     payment_link_url text,
     stripe_payment_link_id text,
     sort smallint not null default 0,
-    active boolean not null default true
+    active boolean not null default true,
+    currency text not null default 'usd',
+    price_list text not null default 'main'
 );
 
 create table public.payments (

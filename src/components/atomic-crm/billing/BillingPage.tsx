@@ -8,22 +8,47 @@ import { PaymentRows } from "./PaymentRows";
 import { PlanCards } from "./PlanCards";
 import type { Payment } from "./types";
 
-const Totals = ({ payments }: { payments: Payment[] }) => {
-  const { thisMonth, allTime } = paidTotals(payments);
+const TotalsRow = ({
+  payments,
+  currency,
+  label,
+}: {
+  payments: Payment[];
+  currency: string;
+  label?: string;
+}) => {
+  const { thisMonth, allTime } = paidTotals(payments, new Date(), currency);
   return (
     <div className="grid grid-cols-2 gap-3">
       <div className="rounded-lg border border-border p-3">
-        <div className="text-xs text-muted-foreground">This month</div>
+        <div className="text-xs text-muted-foreground">
+          This month{label ? ` · ${label}` : ""}
+        </div>
         <div className="text-2xl font-semibold tabular-nums">
-          {formatCents(thisMonth)}
+          {formatCents(thisMonth, currency)}
         </div>
       </div>
       <div className="rounded-lg border border-border p-3">
-        <div className="text-xs text-muted-foreground">All time</div>
+        <div className="text-xs text-muted-foreground">
+          All time{label ? ` · ${label}` : ""}
+        </div>
         <div className="text-2xl font-semibold tabular-nums">
-          {formatCents(allTime)}
+          {formatCents(allTime, currency)}
         </div>
       </div>
+    </div>
+  );
+};
+
+// Dollars and pesos are never added together: pesos get their own row once any arrive.
+const Totals = ({ payments }: { payments: Payment[] }) => {
+  const hasPesos = payments.some((p) => p.currency.toLowerCase() === "cop");
+  return (
+    <div className="flex flex-col gap-3">
+      <TotalsRow payments={payments} currency="usd" />
+      {hasPesos ? (
+        <TotalsRow payments={payments} currency="cop" label="Colombia" />
+      ) : null}
     </div>
   );
 };

@@ -10,6 +10,10 @@ export type BillingPlan = {
   payment_link_url: string | null;
   sort: number;
   active: boolean;
+  /** Lowercase ISO code of the plan's prices: "usd" or "cop". */
+  currency?: string;
+  /** Which price list the plan belongs to: "main", "lite" or "co". */
+  price_list?: string;
 };
 
 export type Payment = {
