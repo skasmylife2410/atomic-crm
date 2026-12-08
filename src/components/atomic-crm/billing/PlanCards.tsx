@@ -18,8 +18,8 @@ const PLAN_QUERY = {
 
 const LIST_NOTE: Record<PriceListId, string> = {
   main: "One link with every plan. They pick one and sign by paying.",
-  lite: "The cheaper plans, in US dollars. They pick one and sign by paying.",
-  co: "The cheaper plans in Colombian pesos, sent in Spanish. They pick one and sign by paying.",
+  lite: "The cheaper Lite plan, in US dollars. They pick how to pay and sign by paying.",
+  co: "The Colombia plan in pesos, sent in Spanish: 12 months or yearly, no month to month. They sign by paying.",
 };
 
 export const PlanCards = ({ dealId }: { dealId?: Identifier }) => {

@@ -1,33 +1,14 @@
 type PlanDetails = { tagline: string; items: string[]; popular?: boolean };
 
-// The second tier: ready-made designs, sold in US dollars (lite-*) and Colombian pesos (co-*).
-const MINI: PlanDetails = {
+// The second tier: one ready-made plan, "Lite", sold in US dollars (lite-*) and,
+// cheaper, in Colombian pesos (co-*: 12 months or yearly only).
+const LITE: PlanDetails = {
   tagline: "Be found online.",
   items: [
     "1-page site from our ready-made designs",
     "Mobile-friendly, with tap-to-call, WhatsApp, map and hours",
     "Site in English or Spanish",
     "1 change every 3 months",
-  ],
-};
-const PLUS: PlanDetails = {
-  tagline: "Show what you sell.",
-  popular: true,
-  items: [
-    "Everything in Mini, up to 3 sections",
-    "Photo gallery, menu or price list",
-    "Google Business Profile setup",
-    "1 change a month",
-  ],
-};
-const MAX: PlanDetails = {
-  tagline: "Get more customers.",
-  items: [
-    "Everything in Plus, up to 5 sections",
-    "Site in English and Spanish",
-    "Booking button",
-    "Review QR code to print",
-    "2 changes a month",
   ],
 };
 
@@ -37,12 +18,8 @@ const MAX: PlanDetails = {
  * A plan without an entry still gets a tile, just without the tagline and the list.
  */
 export const PLAN_DETAILS: Record<string, PlanDetails> = {
-  "lite-mini": MINI,
-  "lite-plus": PLUS,
-  "lite-max": MAX,
-  "co-mini": MINI,
-  "co-plus": PLUS,
-  "co-max": MAX,
+  lite: LITE,
+  co: LITE,
   starter: {
     tagline: "Get your business online.",
     items: [

@@ -112,7 +112,12 @@ export const PlanTiles = ({
           ))}
         </div>
       ) : null}
-      <div className="mt-6 grid gap-5 @2xl:grid-cols-3 @2xl:gap-2.5">
+      <div
+        className={cn(
+          "mt-6 grid gap-5 @2xl:grid-cols-3 @2xl:gap-2.5",
+          groups.length === 1 && "mx-auto max-w-sm @2xl:grid-cols-1",
+        )}
+      >
         {groups.map((group) => (
           <PlanTile key={group.key} group={group} mode={mode} onSend={onSend} />
         ))}

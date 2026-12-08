@@ -190,35 +190,35 @@ describe("billing utils", () => {
   });
 
   it("shows pesos in the CRM and the Colombian way to the customer", () => {
-    expect(plain(formatCents(7900000, "cop"))).toBe("COP 79,000");
-    expect(customerMoney(7900000, "cop")).toBe("$79.000");
-    expect(customerMoney(119000000, "cop")).toBe("$1.190.000");
+    expect(plain(formatCents(4900000, "cop"))).toBe("COP 49,000");
+    expect(customerMoney(4900000, "cop")).toBe("$49.000");
+    expect(customerMoney(129000000, "cop")).toBe("$1.290.000");
     expect(customerMoney(1900, "usd")).toBe("$19");
   });
 
   it("sends a Colombia plan's payment text in Spanish, in pesos", () => {
     // Arrange
-    const coPlus: BillingPlan = {
-      id: "co-plus-m2m",
-      label: "Plus · Month to month",
-      setup_cents: 29900000,
-      monthly_cents: 11900000,
+    const coPlan: BillingPlan = {
+      id: "co-12",
+      label: "Lite · 12 months",
+      setup_cents: 0,
+      monthly_cents: 4900000,
       payment_link_url: "https://buy.stripe.com/test_co",
-      sort: 62,
+      sort: 61,
       active: true,
       currency: "cop",
       price_list: "co",
     };
 
     // Act
-    const text = paymentMessage(coPlus, "https://pay.test/x", "Taller Luna");
+    const text = paymentMessage(coPlan, "https://pay.test/x", "Taller Luna");
 
     // Assert
-    expect(priceListOf(coPlus)).toBe("co");
+    expect(priceListOf(coPlan)).toBe("co");
     expect(text).toBe(
-      "Página web de Taller Luna – plan Plus ($299.000 hoy + $119.000 al mes). Pague seguro aquí: https://pay.test/x",
+      "Página web de Taller Luna – plan Lite ($49.000 al mes, sin costo de instalación). Pague seguro aquí: https://pay.test/x",
     );
-    expect(plain(tilePrice(coPlus))).toBe("COP 119,000/mo");
+    expect(plain(tilePrice(coPlan))).toBe("COP 49,000/mo");
   });
 
   it("puts a plan without a known price list in the main list", () => {

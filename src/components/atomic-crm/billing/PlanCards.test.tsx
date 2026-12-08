@@ -21,12 +21,24 @@ const DATA = {
       active: true,
     },
     {
-      id: "co-plus-12",
-      label: "Plus · 12 months",
+      id: "co-12",
+      label: "Lite · 12 months",
       setup_cents: 0,
-      monthly_cents: 11900000,
+      monthly_cents: 4900000,
       yearly_cents: null,
-      payment_link_url: "https://buy.stripe.com/test_co_plus",
+      payment_link_url: "https://buy.stripe.com/test_co_12",
+      sort: 61,
+      active: true,
+      currency: "cop",
+      price_list: "co",
+    },
+    {
+      id: "co-year",
+      label: "Lite · Yearly",
+      setup_cents: 0,
+      monthly_cents: 0,
+      yearly_cents: 49000000,
+      payment_link_url: "https://buy.stripe.com/test_co_year",
       sort: 62,
       active: true,
       currency: "cop",
@@ -134,7 +146,7 @@ describe("PlanCards: send all plans", () => {
       .toBeVisible();
   });
 
-  it("sends the Colombia plans in Spanish, with only Colombia's tiles shown", async () => {
+  it("sends the Colombia plan in Spanish, with no month to month to offer", async () => {
     // Arrange
     await render(<PlanCards dealId={42} />, { wrapper: Wrapper });
     await expect
@@ -144,10 +156,16 @@ describe("PlanCards: send all plans", () => {
     // Act
     await page.getByRole("button", { name: "Colombia" }).click();
 
-    // Assert: the tiles switch to the peso plans.
+    // Assert: the tiles switch to the peso plan, paid over 12 months or yearly only.
     await expect
-      .element(page.getByRole("button", { name: "Send Plus payment link" }))
+      .element(page.getByRole("button", { name: "Send Lite payment link" }))
       .toBeVisible();
+    await expect
+      .element(page.getByRole("button", { name: "Yearly" }))
+      .toBeVisible();
+    await expect
+      .element(page.getByRole("button", { name: "Month to month" }))
+      .not.toBeInTheDocument();
     await expect
       .element(page.getByRole("button", { name: "Send Starter payment link" }))
       .not.toBeInTheDocument();

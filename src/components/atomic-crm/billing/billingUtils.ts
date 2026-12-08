@@ -36,7 +36,7 @@ export const planSummaryEs = (plan: BillingPlan) => {
   const monthly = `${money(plan.monthly_cents)} al mes`;
   return plan.setup_cents > 0
     ? `${money(plan.setup_cents)} hoy + ${monthly}`
-    : `${monthly}, sin instalación`;
+    : `${monthly}, sin costo de instalación`;
 };
 
 export type PriceListId = "main" | "lite" | "co";
