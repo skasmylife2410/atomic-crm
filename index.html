@@ -72,6 +72,7 @@ h2{font-weight:900;font-size:clamp(30px,7vw,48px);line-height:1.04;letter-spacin
 .toggle{display:inline-flex;margin-top:28px;padding:4px;border-radius:999px;background:#E6E6E3}
 .toggle button{all:unset;cursor:pointer;font-size:15px;font-weight:600;line-height:20px;padding:8px 16px;border-radius:999px;color:var(--ink);white-space:nowrap}
 .toggle button[aria-pressed="true"]{background:var(--paper)}
+.toggle button[hidden]{display:none}
 .plans{display:flex;justify-content:center;margin-top:64px;text-align:left}
 .plan{display:flex;flex-direction:column;width:310px;min-height:540px;padding:40px;border-radius:20px;background:var(--paper)}
 .plan:not(:last-child){margin-right:20px}
@@ -326,34 +327,31 @@ var PLANS = [
     en:{ tag:"Get booked.", items:["Everything in Professional","Online booking or ordering","30-second promo video for site &amp; social","Photo shoot every 3 months (10 edited photos)","Same-week changes"] },
     es:{ tag:"Que le reserven.", items:["Todo lo de Professional","Reservas o pedidos en línea","Video promocional de 30 segundos para su página y redes","Sesión de fotos cada 3 meses (10 fotos editadas)","Cambios en la misma semana"] } }
 ];
-// The second tier: ready-made designs at a lower price. It is not on the home page;
-// it is sent by link: /offer?l=lite (US dollars) or /offer?l=co (Colombian pesos).
+// The second tier: one ready-made plan at a lower price. It is not on the home page;
+// it is sent by link: /offer?l=lite (US dollars) or /offer?l=co (Colombian pesos,
+// cheaper, and only as the 12-month plan or yearly: no month to month).
 var TIER2 = [
-  { id:"mini", name:"Mini", star:false,
+  { id:"lite", name:"Lite", star:false,
     en:{ tag:"Be found online.", items:["1-page site from our ready-made designs","Mobile-friendly, with tap-to-call, WhatsApp, map and hours","Site in English or Spanish","1 change every 3 months"] },
-    es:{ tag:"Aparezca en internet.", items:["Página de 1 sección con nuestros diseños listos","Lista para celular, con llamar con un toque, WhatsApp, mapa y horario","Página en español o en inglés","1 cambio cada 3 meses"] } },
-  { id:"plus", name:"Plus", star:true,
-    en:{ tag:"Show what you sell.", items:["Everything in Mini, up to 3 sections","Photo gallery, menu or price list","Google Business Profile setup","1 change a month"] },
-    es:{ tag:"Muestre lo que vende.", items:["Todo lo de Mini, hasta 3 secciones","Galería de fotos, menú o lista de precios","Configuración de su Perfil de Google","1 cambio al mes"] } },
-  { id:"max", name:"Max", star:false,
-    en:{ tag:"Get more customers.", items:["Everything in Plus, up to 5 sections","Site in English and Spanish","Booking button","Review QR code to print","2 changes a month"] },
-    es:{ tag:"Consiga más clientes.", items:["Todo lo de Plus, hasta 5 secciones","Página en español e inglés","Botón para reservar","Código QR de reseñas para imprimir","2 cambios al mes"] } }
+    es:{ tag:"Aparezca en internet.", items:["Página de 1 sección con nuestros diseños listos","Lista para celular, con llamar con un toque, WhatsApp, mapa y horario","Página en español o en inglés","1 cambio cada 3 meses"] } }
 ];
-// Monthly price, one-time setup fee (month to month) and yearly price (10 months) for each price list.
+// Monthly price, one-time setup fee for month to month (none: not offered) and yearly price (10 months).
 var TIER2_PRICES = {
-  lite:{ mini:{ month:19, fee:49, year:190 }, plus:{ month:29, fee:79, year:290 }, max:{ month:49, fee:129, year:490 } },
-  co:{ mini:{ month:79000, fee:199000, year:790000 }, plus:{ month:119000, fee:299000, year:1190000 }, max:{ month:199000, fee:499000, year:1990000 } }
+  lite:{ lite:{ month:19, fee:49, year:190 } },
+  co:{ lite:{ month:49000, year:490000 } }
 };
 // Stripe payment links for the second tier, filled in when they are created.
 var TIER2_LINKS = {
-  lite:{ mini:{ zero:"", m2m:"", year:"" }, plus:{ zero:"", m2m:"", year:"" }, max:{ zero:"", m2m:"", year:"" } },
-  co:{ mini:{ zero:"", m2m:"", year:"" }, plus:{ zero:"", m2m:"", year:"" }, max:{ zero:"", m2m:"", year:"" } }
+  lite:{ lite:{ zero:"", m2m:"", year:"" } },
+  co:{ lite:{ zero:"", year:"" } }
 };
 function tier2(list){
   return TIER2.map(function(p){
     var x = TIER2_PRICES[list][p.id], l = TIER2_LINKS[list][p.id];
     return { id:p.id, name:p.name, star:p.star, en:p.en, es:p.es,
-      zero:{ month:x.month, fee:0, link:l.zero }, m2m:{ month:x.month, fee:x.fee, link:l.m2m }, year:{ price:x.year, link:l.year } };
+      zero:{ month:x.month, fee:0, link:l.zero },
+      m2m:x.fee ? { month:x.month, fee:x.fee, link:l.m2m } : null,
+      year:{ price:x.year, link:l.year } };
   });
 }
 var T = {
@@ -372,10 +370,13 @@ var T = {
     q4:"How do changes work?", a4:"Send us a text with what you want changed. Starter includes 1 change a month, Professional 2 a month, and Premium gets same-week changes.",
     foot:"Websites for Chicago small businesses · A CoverSmart LLC company", footAgr:"Service agreement",
     offerK:"Your plans", offerFor:"Website plans for {b}",
-    plansP2:"Ready-made designs, set up for your business. Every plan includes your own domain, hosting, security and changes by text. You pay nothing until you approve your website.",
+    plansP2:"A ready-made design, set up for your business, with your own domain, hosting, security and changes by text. You pay nothing until you approve your website.",
     copNote:"Prices in Colombian pesos (COP).",
-    a3t2:"Sí. We work with you in English or Spanish. Max sites come in both languages; Mini and Plus in the one you choose.",
-    a4t2:"Send us a text with what you want changed. Mini includes 1 change every 3 months, Plus 1 a month, and Max 2 a month.",
+    a3t2:"Sí. We work with you in English or Spanish, and your site comes in the language you choose.",
+    a4t2:"Send us a text with what you want changed. Lite includes 1 change every 3 months.",
+    termsCo:"12-month plan: $0 setup and 12 monthly payments; it can&#39;t be cancelled before the 12th, and after that it continues month to month. Yearly: paid once a year, not refunded, and it renews unless you cancel 30 days before. Paying for a plan signs the <a href=\"/agreement\">service agreement</a>.",
+    a2Co:"The 12-month plan can't be cancelled before the 12th payment; after that it continues month to month and you can cancel with 30 days' notice. A yearly plan isn't refunded, but you can stop the renewal by cancelling at least 30 days before the year ends.",
+    signFreeSetup:"Setup is free because you agree to 12 monthly payments.",
     footT2:"Websites for small businesses · A CoverSmart LLC company",
     signK:"Your choice", signToday:"Today", signThen:"Then", signTermsH:"What you are agreeing to", signRead:"Read the full agreement",
     signAgree:"I have read and agree to the Website Service Agreement.", signNote:"Paying is your signature. You will type your full name at checkout.", signPay:"Sign and pay", close:"Close",
@@ -402,10 +403,13 @@ var T = {
     q4:"¿Cómo funcionan los cambios?", a4:"Mándenos un texto con lo que quiere cambiar. Starter incluye 1 cambio al mes, Professional 2 al mes y Premium cambios en la misma semana.",
     foot:"Páginas web para pequeños negocios de Chicago · Una empresa de CoverSmart LLC", footAgr:"Contrato de servicio",
     offerK:"Sus planes", offerFor:"Planes de página web para {b}",
-    plansP2:"Diseños listos, adaptados a su negocio. Todos los planes incluyen su propio dominio, hosting, seguridad y cambios por mensaje. No paga nada hasta que apruebe su página.",
+    plansP2:"Un diseño listo, adaptado a su negocio, con su propio dominio, hosting, seguridad y cambios por mensaje. No paga nada hasta que apruebe su página.",
     copNote:"Precios en pesos colombianos (COP).",
-    a3t2:"Sí. Trabajamos con usted en español o en inglés. Las páginas Max vienen en los dos idiomas; Mini y Plus, en el que usted escoja.",
-    a4t2:"Mándenos un mensaje con lo que quiere cambiar. Mini incluye 1 cambio cada 3 meses, Plus 1 al mes y Max 2 al mes.",
+    a3t2:"Sí. Trabajamos con usted en español o en inglés, y su página sale en el idioma que usted escoja.",
+    a4t2:"Mándenos un mensaje con lo que quiere cambiar. Lite incluye 1 cambio cada 3 meses.",
+    termsCo:"Plan de 12 meses: $0 de instalación y 12 pagos mensuales; no se puede cancelar antes del pago 12, y después sigue mes a mes. Anual: un pago al año, sin reembolso, y se renueva a menos que cancele 30 días antes. Al pagar un plan, usted firma el <a href=\"/agreement#es\">contrato de servicio</a>.",
+    a2Co:"El plan de 12 meses no se puede cancelar antes del pago número 12; después sigue mes a mes y puede cancelar con 30 días de aviso. Un plan anual no se reembolsa, pero puede detener la renovación cancelando al menos 30 días antes de que termine el año.",
+    signFreeSetup:"La instalación es gratis porque usted acepta 12 pagos mensuales.",
     footT2:"Páginas web para pequeños negocios · Una empresa de CoverSmart LLC",
     signK:"Su elección", signToday:"Hoy", signThen:"Después", signTermsH:"Lo que usted acepta", signRead:"Leer el contrato completo",
     signAgree:"Leí y acepto el Contrato de servicio de página web.", signNote:"Pagar es su firma. Escribirá su nombre completo al pagar.", signPay:"Firmar y pagar", close:"Cerrar",
@@ -429,7 +433,7 @@ var OFFER = (function(){
 var LISTS = {
   main:{ cur:"usd", plans:PLANS, addon:true },
   lite:{ cur:"usd", plans:tier2("lite"), tier2:true },
-  co:{ cur:"cop", plans:tier2("co"), tier2:true, lang:"es" }
+  co:{ cur:"cop", plans:tier2("co"), tier2:true, lang:"es", modes:["zero", "year"] }
 };
 var LIST = LISTS[OFFER ? OFFER.list : "main"];
 var dlg = document.getElementById("sign"), signOk = document.getElementById("signOk"), signPay = document.getElementById("signPay");
@@ -448,13 +452,15 @@ function renderSign(){
   document.getElementById("signClose").setAttribute("aria-label", t.close);
   document.getElementById("signRead").setAttribute("href", lang === "es" ? "/agreement#es" : "/agreement");
   if (!p) return;
-  var s = t.sign[mode], amounts = { fee: money(p.m2m.fee), m: money(p.zero.month), p: money(p.year.price), t: money(p.m2m.fee + p.m2m.month) };
+  var s = t.sign[mode], amounts = { fee: p.m2m ? money(p.m2m.fee) : "", m: money(p.zero.month), p: money(p.year.price), t: p.m2m ? money(p.m2m.fee + p.m2m.month) : "" };
+  // Without a month-to-month price there is no setup fee to name.
+  var terms = mode === "zero" && !p.m2m ? [t.signFreeSetup].concat(s.terms.slice(1)) : s.terms;
   var fill = function(text){ return text.replace(/\{(\w+)\}/g, function(_, k){ return amounts[k] || ""; }); };
   document.getElementById("signPlan").textContent = p.name;
   document.getElementById("signWay").textContent = s.name;
   document.getElementById("signNow").innerHTML = "<b>" + fill(s.now) + "</b><small>" + fill(s.nowNote) + "</small>";
   document.getElementById("signNext").innerHTML = "<b>" + fill(s.next) + "</b>";
-  document.getElementById("signTerms").innerHTML = s.terms.concat([t.signWaiver]).map(function(line){ return "<li>" + fill(line) + "</li>"; }).join("");
+  document.getElementById("signTerms").innerHTML = terms.concat([t.signWaiver]).map(function(line){ return "<li>" + fill(line) + "</li>"; }).join("");
 }
 function mark(note){
   var i = note.indexOf(" · ");
@@ -480,10 +486,18 @@ function renderPlans(){
 }
 function render(){
   var t = T[lang];
+  if (LIST.modes && LIST.modes.indexOf(mode) < 0) mode = "zero";
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i]").forEach(function(e){ var k = e.getAttribute("data-i"); if (t[k] != null) e.innerHTML = t[k]; });
   document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false"); });
-  document.querySelectorAll(".toggle button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-mode") === mode ? "true" : "false"); });
+  document.querySelectorAll(".toggle button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-mode") === mode ? "true" : "false");
+    b.hidden = !!LIST.modes && LIST.modes.indexOf(b.getAttribute("data-mode")) < 0;
+  });
+  if (LIST.modes) {
+    document.querySelector('[data-i="terms"]').innerHTML = t.termsCo;
+    document.querySelector('[data-i="a2"]').innerHTML = t.a2Co;
+  }
   if (LIST.tier2) {
     document.querySelector('[data-i="plansP"]').innerHTML = t.plansP2 + (LIST.cur === "cop" ? " " + t.copNote : "");
     document.querySelector('[data-i="a3"]').innerHTML = t.a3t2;
