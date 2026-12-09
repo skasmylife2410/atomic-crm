@@ -9,14 +9,27 @@ body{margin:0;background:#fff;color:#111;font:17px/1.6 -apple-system,BlinkMacSys
 main{max-width:720px;margin:0 auto;padding:28px 20px 60px}
 a{color:#111;font-weight:700}
 h1{font-size:30px;line-height:1.1;margin:10px 0 6px}
-h2{font-size:21px;margin:30px 0 8px}
+h2{font-size:21px;line-height:1.25;margin:34px 0 8px}
 p,li{color:#222}
 ul,ol{padding-left:20px}
 li{margin:6px 0}
-.renew{border:2px solid #111;border-radius:12px;padding:14px 16px;font-weight:700;margin:14px 0}
 .top{display:flex;justify-content:space-between;align-items:center;font-size:15px}
 .muted{color:#5C5C5C;font-size:15px}
 hr{border:0;border-top:1px solid #E3E3E0;margin:40px 0}
+.tw{margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border:1px solid #D9D9D6;color:#222}
+th{font-weight:700;color:#111;background:#F5F5F3}
+td:first-child{font-weight:700;color:#111}
+@media (max-width:600px){
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tr{border:1px solid #D9D9D6;border-radius:12px;padding:10px 14px;margin:10px 0}
+  td{border:0;padding:4px 0}
+  td::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:#5C5C5C}
+  td[data-l=""]::before{content:none}
+  td:first-child{font-size:17px;padding-bottom:6px}
+}
 </style>
 </head>
 <body>
@@ -24,111 +37,1165 @@ hr{border:0;border-top:1px solid #E3E3E0;margin:40px 0}
 <div class="top"><a href="/">← Killer Design</a><a href="#es">Español</a></div>
 
 <h1>Website Service Agreement</h1>
-<p class="muted">Between CoverSmart LLC, doing business as Killer Design ("we"), and the business that signs up for a plan ("you"). Last updated December 8, 2026.</p>
+<p class="muted">Between CoverSmart LLC, doing business as Killer Design ("we"), and the business that signs up for a plan ("you"). Last updated December 9, 2026.</p>
 
-<h2>1. Plan and price</h2>
-<p>We build your website first, and you pay nothing until you approve it. Your plan, setup fee (if any) and monthly or yearly fee are the ones shown on the plans page you chose from when you paid, in the currency shown there (US dollars or Colombian pesos). What each plan includes is listed there and is part of this agreement. Your start date is the day your website goes live.</p>
-
-<h2>2. Term and cancellation</h2>
-<p>When you sign up, you choose one of three ways to pay:</p>
+<h2 id="short">The short version</h2>
+<p>The 12-month and yearly plans are one-year deals, and leaving early never costs more than the yearly price of your plan. The numbered sections below are the full terms; if they say something different from this table, the sections control.</p>
+<div class="tw"><table>
+<thead><tr>
+<th>Way to pay</th>
+<th>Where</th>
+<th>Minimum</th>
+<th>If you leave early</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="Way to pay">12-month plan, $0 setup</td>
+<td data-l="Where">US and Colombia</td>
+<td data-l="Minimum">12 monthly payments</td>
+<td data-l="If you leave early">You settle up at the yearly price: you pay the yearly price minus what you have already paid. Your website stays online until month 12.</td>
+</tr>
+<tr>
+<td data-l="Way to pay">Yearly, 2 months free</td>
+<td data-l="Where">US and Colombia</td>
+<td data-l="Minimum">1 year, paid up front</td>
+<td data-l="If you leave early">No refund. Your website stays online until the year ends.</td>
+</tr>
+<tr>
+<td data-l="Way to pay">Month to month, with a setup fee</td>
+<td data-l="Where">US only</td>
+<td data-l="Minimum">None</td>
+<td data-l="If you leave early">30 days' notice. Nothing extra to pay.</td>
+</tr>
+</tbody></table></div>
 <ul>
-<li><strong>12-month plan ($0 setup):</strong> 12 monthly payments with no setup fee. We waive the setup fee because you agree to the full 12 months.</li>
-<li><strong>Month to month:</strong> a one-time setup fee (the amount shown for your plan) and no minimum term. Plans in Colombian pesos are offered only as the 12-month plan or yearly.</li>
-<li><strong>Yearly:</strong> 12 months paid up front, with 2 months free.</li>
-</ul>
-<div class="renew">AUTOMATIC RENEWAL: your plan keeps going until you cancel. After its first 12 months, the 12-month plan continues month to month at the same price. A yearly plan renews by itself for another year at the same price; to stop it, cancel at least 30 days before the year ends. We will text or email you a reminder 30 to 60 days before that deadline, and you can cancel by replying to it.</div>
-<ul>
-<li><strong>Only month to month can be cancelled at any time.</strong> Cancel with 30 days' written notice by text or email. Your website stays up and billing continues through those 30 days. There is no extra fee.</li>
-<li><strong>The 12-month plan cannot be cancelled before your 12th monthly payment.</strong> If you ask to leave early or your payments stop, the monthly payments left in the 12 months are still owed, and you allow us to charge them to the card on file. After 12 payments it continues month to month at the same price, and you can then cancel with 30 days' notice.</li>
-<li><strong>A yearly plan cannot be cancelled or refunded</strong> for the year you paid for. You can stop the renewal at any time before it happens, as long as you cancel at least 30 days before the year ends, and your website stays up until that year ends.</li>
-<li><strong>We can end your plan</strong> with 30 days' notice. If we do for any reason other than unpaid fees, you owe nothing further and we help you move your domain and content.</li>
+<li>The yearly price equals 10 monthly payments. So on the 12-month plan, leaving early means paying through your 10th payment, and months 11 and 12 are free.</li>
+<li>On the 12-month and yearly plans, finish your 12 months and the website becomes yours. If you cancel before that, it stays ours. On the month-to-month plan it stays ours.</li>
+<li>Moving up to a higher plan is never a cancellation. There is no settle-up amount, and your 12 months keep counting.</li>
+<li>Payments are not refunded when you cancel early.</li>
+<li>Every month you pay for includes your plan's changes: 1 on Starter, 2 on Professional, same-week changes on Premium. We cannot charge extra for them. Section 2 says what counts as a change.</li>
+<li>If your business closes for good, what you still owe is cut in half. If the owner dies or becomes seriously ill, it is cancelled.</li>
+<li>Your domain, business name, logo, photos and text are always yours, even if you owe us money.</li>
 </ul>
 
-<h2>3. Payments, ownership and the rest</h2>
+<h2>1. Who this is between</h2>
+<p>This agreement is between CoverSmart LLC, doing business as Killer Design ("we"), and the business that signs up for a plan ("you").</p>
 <ul>
-<li><strong>Payments:</strong> your card is charged automatically through Stripe, in your plan's currency, each month or, on a yearly plan, each year. If a payment fails and isn't fixed within 15 days, we may pause your website until it is.</li>
-<li><strong>What's included:</strong> the items on your plan, including your domain, hosting and the changes listed. Extra work is quoted and approved by you before we start.</li>
-<li><strong>Your content:</strong> you own your business name, logo, photos, text and domain. We register the domain in your business's name, and you can take it with you whenever you leave.</li>
-<li><strong>Our work:</strong> we own the design code and templates. While your plan is active, you have full use of your website.</li>
-<li><strong>Your part:</strong> you send photos, prices and information on time, and you confirm that everything on your site is true (for example, licenses, insurance and services offered).</li>
-<li><strong>Law:</strong> this agreement is governed by Illinois law.</li>
+<li><strong>What it covers.</strong> Your website, its domain and hosting, and the other items listed for your plan.</li>
+<li><strong>How you accept it.</strong> You type your full name at checkout and pay for a plan. Section 12 explains why that counts as your signature.</li>
+<li><strong>Who signs.</strong> You confirm you own the business or have its permission to sign for it.</li>
+<li><strong>Start date.</strong> Your plan starts the day of your first payment. We build your website first, and you pay nothing until you approve it.</li>
+<li><strong>What else is part of it.</strong> The plans page you chose from when you paid: your plan, its price, its currency and what it includes.</li>
 </ul>
 
-<h2 id="waiver">4. Waiver and release</h2>
+<h2>2. What you get</h2>
+<p>Every plan includes a website in English and Spanish, your own domain, hosting, security and changes by text.</p>
+<div class="tw"><table>
+<thead><tr>
+<th>Plan</th>
+<th>What it includes</th>
+<th>Changes</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="Plan">Starter</td>
+<td data-l="What it includes">1-page website. Mobile-friendly, with tap-to-call, map and hours. Google Business Profile setup.</td>
+<td data-l="Changes">1 a month</td>
+</tr>
+<tr>
+<td data-l="Plan">Professional</td>
+<td data-l="What it includes">Everything in Starter, up to 5 sections. Scroll animations. Short video at the top. Review QR card for your counter. Booking button.</td>
+<td data-l="Changes">2 a month</td>
+</tr>
+<tr>
+<td data-l="Plan">Premium</td>
+<td data-l="What it includes">Everything in Professional. Online booking or ordering. 30-second promo video. Photo shoot every 3 months (10 edited photos).</td>
+<td data-l="Changes">Same week</td>
+</tr>
+</tbody></table></div>
+<p><strong>Changes included in every month you pay for</strong></p>
+<div class="tw"><table>
+<thead><tr>
+<th>Plan</th>
+<th>Changes included</th>
+<th>When we finish them</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="Plan">Starter</td>
+<td data-l="Changes included">1 a month</td>
+<td data-l="When we finish them">Within 5 business days</td>
+</tr>
+<tr>
+<td data-l="Plan">Professional</td>
+<td data-l="Changes included">2 a month</td>
+<td data-l="When we finish them">Within 5 business days</td>
+</tr>
+<tr>
+<td data-l="Plan">Premium</td>
+<td data-l="Changes included">No set number. One request at a time.</td>
+<td data-l="When we finish them">The same week</td>
+</tr>
+</tbody></table></div>
+<p>The same number applies however you pay: 12-month plan, month to month or yearly.</p>
+<p><strong>What counts as one change.</strong> One request, sent in one text or email, for one of these on a part of your website that already exists:</p>
+<ul>
+<li><strong>Text.</strong> Change, add or remove wording, such as a new service, a new paragraph or a new staff name.</li>
+<li><strong>Prices, menu or service list.</strong> Update the items and prices in one list.</li>
+<li><strong>Hours, phone, address or links.</strong> Update them everywhere they appear.</li>
+<li><strong>Photos.</strong> Swap or add up to 5 photos you send us.</li>
+<li><strong>A notice.</strong> Add or remove a banner, such as a holiday closing or a special offer.</li>
+<li><strong>Reviews.</strong> Add or replace up to 5 reviews.</li>
+</ul>
+<p><strong>What does not count as a change.</strong> These are extra work. We quote them first and start only after you approve the price:</p>
+<ul>
+<li>a new section or a new page;</li>
+<li>a new design, layout or colors;</li>
+<li>a new feature, such as booking, ordering or a form;</li>
+<li>a new logo or other graphic design;</li>
+<li>writing your content from scratch;</li>
+<li>photo or video shoots beyond the ones in Premium.</li>
+</ul>
+<p><strong>How changes are counted</strong></p>
+<ul>
+<li><strong>No extra charge.</strong> An included change costs nothing beyond your regular payment. We cannot charge more for it, and we cannot charge a setup fee again.</li>
+<li><strong>Your month.</strong> A month runs from one payment date to the next. On a yearly plan it runs from the day of the month your plan started.</li>
+<li><strong>Several updates in one message.</strong> Each kind of update in the list above counts as one change. We tell you the count before we start.</li>
+<li><strong>Both languages.</strong> We put every change in English and Spanish at no extra cost.</li>
+<li><strong>Our mistakes.</strong> Fixing something we got wrong never counts as a change.</li>
+<li><strong>Unused changes.</strong> They do not carry over to the next month.</li>
+<li><strong>If you need more.</strong> You can wait for your next month, move up a plan, or buy an extra change for $25 in the United States or $50.000 in Colombia. We charge it only after you say yes.</li>
+<li><strong>When the time starts.</strong> The time to finish a change starts when we have the text, photos or details it needs.</li>
+<li><strong>Payments up to date.</strong> We make changes while your payments are up to date.</li>
+</ul>
+<p><strong>Add-on (US).</strong> Monthly social media graphics cost $99 a month. The add-on is month to month and ends with 30 days' notice.</p>
+
+<h2>3. Plans, prices and payment</h2>
+<p>You choose one plan and one way to pay. The price you pay is the one shown on the plans page on the day you paid.</p>
+<p><strong>United States (US dollars)</strong></p>
+<div class="tw"><table>
+<thead><tr>
+<th>Plan</th>
+<th>12-month plan, $0 setup</th>
+<th>Month to month</th>
+<th>Yearly, paid up front</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="Plan">Starter</td>
+<td data-l="12-month plan, $0 setup">$39 a month</td>
+<td data-l="Month to month">$39 a month + $99 setup</td>
+<td data-l="Yearly, paid up front">$390 a year</td>
+</tr>
+<tr>
+<td data-l="Plan">Professional</td>
+<td data-l="12-month plan, $0 setup">$79 a month</td>
+<td data-l="Month to month">$79 a month + $199 setup</td>
+<td data-l="Yearly, paid up front">$790 a year</td>
+</tr>
+<tr>
+<td data-l="Plan">Premium</td>
+<td data-l="12-month plan, $0 setup">$149 a month</td>
+<td data-l="Month to month">$149 a month + $399 setup</td>
+<td data-l="Yearly, paid up front">$1,490 a year</td>
+</tr>
+</tbody></table></div>
+<p><strong>Colombia (Colombian pesos, COP)</strong></p>
+<div class="tw"><table>
+<thead><tr>
+<th>Plan</th>
+<th>12-month plan, $0 setup</th>
+<th>Yearly, paid up front</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="Plan">Starter</td>
+<td data-l="12-month plan, $0 setup">$79.000 a month</td>
+<td data-l="Yearly, paid up front">$790.000 a year</td>
+</tr>
+<tr>
+<td data-l="Plan">Professional</td>
+<td data-l="12-month plan, $0 setup">$159.000 a month</td>
+<td data-l="Yearly, paid up front">$1.590.000 a year</td>
+</tr>
+<tr>
+<td data-l="Plan">Premium</td>
+<td data-l="12-month plan, $0 setup">$299.000 a month</td>
+<td data-l="Yearly, paid up front">$2.990.000 a year</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>12-month plan.</strong> 12 monthly payments and no setup fee. We waive the setup fee because you agree to the 12 payments.</li>
+<li><strong>Month to month (US only).</strong> A one-time setup fee and no minimum number of months. It is still an agreement, and it binds us too: each monthly payment covers that month's hosting, domain and included changes. We cannot charge you more for them, and the setup fee is charged only once, for as long as your plan stays active. If you move up a plan, you pay only the difference between the two setup fees.</li>
+<li><strong>Yearly.</strong> One payment covers 12 months. It costs the same as 10 monthly payments.</li>
+<li><strong>How you pay.</strong> Your card is charged automatically through Stripe, in your plan's currency, on the same day each month or each year.</li>
+<li><strong>Receipts.</strong> Stripe emails a receipt for every payment.</li>
+<li><strong>Price lock.</strong> Your price does not change during your first 12 months. In Colombia it stays the same in pesos even if the exchange rate moves.</li>
+<li><strong>Card on file.</strong> You allow us to charge the card on file for the amounts this agreement says you owe. We tell you the amount at least 5 days before any charge that is not your regular payment.</li>
+</ul>
+
+<h2 id="cancel">4. If you want to cancel</h2>
+<p>You can always leave. What it costs depends on how you pay and on when you leave.</p>
+<p><strong>How to cancel.</strong> Text or email us and say you want to cancel. You do not have to call or give a reason. We answer within 2 business days with your end date and the exact amount, if any.</p>
+<p><strong>No refunds.</strong> Payments you have already made are not refunded when you cancel early. This includes the setup fee and a yearly payment.</p>
+<p><strong>The website stays ours.</strong> On the 12-month and yearly plans, if you cancel before you finish your 12 months, the website we built stays ours. Section 7 explains what is yours and what is ours.</p>
+<p><strong>12-month plan: you settle up at the yearly price.</strong> Leaving before your 12th payment works like this:</p>
+<ol>
+<li>Take the yearly price of your plan.</li>
+<li>Subtract the monthly payments you have already made.</li>
+<li>What is left is your settle-up amount. From your 10th payment on, it is zero.</li>
+</ol>
+<p>You can pay the settle-up amount in one payment, or keep your monthly payments going until it is covered. Either way:</p>
+<ul>
+<li>your monthly charges stop once it is covered;</li>
+<li>your website stays online until the end of your 12 months, unless you ask us to take it down sooner;</li>
+<li>the plan then ends and does not renew.</li>
+</ul>
+<p>Settle-up amount in the United States (US dollars):</p>
+<div class="tw"><table>
+<thead><tr>
+<th>Monthly payments made</th>
+<th>Starter</th>
+<th>Professional</th>
+<th>Premium</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="Monthly payments made">1</td>
+<td data-l="Starter">$351</td>
+<td data-l="Professional">$711</td>
+<td data-l="Premium">$1,341</td>
+</tr>
+<tr>
+<td data-l="Monthly payments made">3</td>
+<td data-l="Starter">$273</td>
+<td data-l="Professional">$553</td>
+<td data-l="Premium">$1,043</td>
+</tr>
+<tr>
+<td data-l="Monthly payments made">6</td>
+<td data-l="Starter">$156</td>
+<td data-l="Professional">$316</td>
+<td data-l="Premium">$596</td>
+</tr>
+<tr>
+<td data-l="Monthly payments made">9</td>
+<td data-l="Starter">$39</td>
+<td data-l="Professional">$79</td>
+<td data-l="Premium">$149</td>
+</tr>
+<tr>
+<td data-l="Monthly payments made">10 or more</td>
+<td data-l="Starter">$0</td>
+<td data-l="Professional">$0</td>
+<td data-l="Premium">$0</td>
+</tr>
+</tbody></table></div>
+<p>Settle-up amount in Colombia (Colombian pesos):</p>
+<div class="tw"><table>
+<thead><tr>
+<th>Monthly payments made</th>
+<th>Starter</th>
+<th>Professional</th>
+<th>Premium</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="Monthly payments made">1</td>
+<td data-l="Starter">$711.000</td>
+<td data-l="Professional">$1.431.000</td>
+<td data-l="Premium">$2.691.000</td>
+</tr>
+<tr>
+<td data-l="Monthly payments made">3</td>
+<td data-l="Starter">$553.000</td>
+<td data-l="Professional">$1.113.000</td>
+<td data-l="Premium">$2.093.000</td>
+</tr>
+<tr>
+<td data-l="Monthly payments made">6</td>
+<td data-l="Starter">$316.000</td>
+<td data-l="Professional">$636.000</td>
+<td data-l="Premium">$1.196.000</td>
+</tr>
+<tr>
+<td data-l="Monthly payments made">9</td>
+<td data-l="Starter">$79.000</td>
+<td data-l="Professional">$159.000</td>
+<td data-l="Premium">$299.000</td>
+</tr>
+<tr>
+<td data-l="Monthly payments made">10 or more</td>
+<td data-l="Starter">$0</td>
+<td data-l="Professional">$0</td>
+<td data-l="Premium">$0</td>
+</tr>
+</tbody></table></div>
+<p>The settle-up amount is not a fine. It is the price of the yearly plan, and you get the full year of service for it.</p>
+<p><strong>After your first 12 payments.</strong> The website is yours. The 12-month plan continues month to month at the same price, and from then on you can cancel with 30 days' notice and nothing extra to pay.</p>
+<p><strong>Yearly plan.</strong> The year you paid for is not refunded, and your website stays online until that year ends. The website becomes yours on the last day of that year. To stop the next year, cancel at least 30 days before your year ends. We remind you by text or email 30 to 60 days before that deadline, and you can cancel by replying.</p>
+<p><strong>Month to month (US).</strong> Cancel with 30 days' notice. Your website stays up and billing continues through those 30 days. The setup fee is not refunded. On this plan the website stays ours, as section 7 explains.</p>
+<p><strong>Moving up is not cancelling.</strong> You can leave your current plan for a higher one at any time. There is no settle-up amount, you do not lose your website, and the payments you have made keep counting. Section 5 explains.</p>
+<p><strong>When you owe less or nothing.</strong> Section 5 covers a business that closes and an owner who dies or becomes seriously ill. Section 8 covers what happens if we do not keep our side.</p>
+
+<h2>5. Other ways to change or end your plan</h2>
+<p>Cancelling is not the only choice. These apply in the US and in Colombia.</p>
+<div class="tw"><table>
+<thead><tr>
+<th>Situation</th>
+<th>What you can do</th>
+<th>What it costs</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="Situation">A slow season or a hard month</td>
+<td data-l="What you can do">Put the plan on hold for up to 2 months</td>
+<td data-l="What it costs">Nothing. The months on hold are added to the end.</td>
+</tr>
+<tr>
+<td data-l="Situation">You sell the business</td>
+<td data-l="What you can do">Hand the plan over to the new owner</td>
+<td data-l="What it costs">Nothing</td>
+</tr>
+<tr>
+<td data-l="Situation">You want more</td>
+<td data-l="What you can do">Move up a plan at any time</td>
+<td data-l="What it costs">The new price from your next payment. On month to month, also the difference between the two setup fees.</td>
+</tr>
+<tr>
+<td data-l="Situation">You want less</td>
+<td data-l="What you can do">Move down a plan after your first 12 payments, or at your yearly renewal</td>
+<td data-l="What it costs">Nothing</td>
+</tr>
+<tr>
+<td data-l="Situation">Your business closes for good</td>
+<td data-l="What you can do">End the plan</td>
+<td data-l="What it costs">Half of your settle-up amount</td>
+</tr>
+<tr>
+<td data-l="Situation">The owner dies or becomes seriously ill</td>
+<td data-l="What you can do">End the plan</td>
+<td data-l="What it costs">Nothing</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Hold.</strong> You can use a hold once every 12 months, after your 3rd payment. Ask at least 5 days before your next payment. While on hold you are not charged, and your domain shows a simple page with your business name, phone, address and hours. A hold does not reduce the 12 payments.</li>
+<li><strong>Handing over.</strong> The new owner signs this agreement and takes over your price and the time left. You stay responsible for the plan until they sign.</li>
+<li><strong>Moving up.</strong> Moving to a higher plan (Starter to Professional or Premium, or Professional to Premium) is never a cancellation. Your current plan ends with no settle-up amount, and you do not lose your website. Payments you already made count toward your 12, and the new price starts with your next payment. From then on, your settle-up amount uses the yearly price of the new plan. On a yearly plan you pay the difference for the months left. On the month-to-month plan you also pay the difference between the two setup fees, once: $100 from Starter to Professional, $200 from Professional to Premium and $300 from Starter to Premium.</li>
+<li><strong>Closing for good.</strong> This means the business has stopped operating and is not reopening under another name or owner. We may ask for simple proof, such as a photo of the closed location. Your settle-up amount is cut in half and we take the website down. On a yearly plan nothing more is owed and nothing is refunded.</li>
+<li><strong>Death or serious illness.</strong> If the owner dies, or an illness or injury stops them from running the business, the plan ends with nothing more to pay. On a yearly plan we refund the full months not used.</li>
+</ul>
+
+<h2>6. If a payment fails</h2>
+<p>A failed payment does not end your plan right away. You have 45 days to fix it.</p>
+<div class="tw"><table>
+<thead><tr>
+<th>When</th>
+<th>What happens</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="When">Day 0</td>
+<td data-l="What happens">The card is declined. We text or email you, and the card is tried again over the next days.</td>
+</tr>
+<tr>
+<td data-l="When">Day 15</td>
+<td data-l="What happens">If it is still unpaid, we may pause your website. Your domain shows a simple "back soon" page.</td>
+</tr>
+<tr>
+<td data-l="When">Day 45</td>
+<td data-l="What happens">If it is still unpaid, the plan ends as if you had cancelled that day.</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Bringing it back.</strong> Pay what is overdue before day 45 and your website returns the same day. We charge no late fee and no interest.</li>
+<li><strong>What you owe if the plan ends this way.</strong> On the 12-month plan, your settle-up amount from section 4. Once it is paid, your website comes back online until the end of your 12 months. On month to month, the unpaid month. On a yearly renewal, nothing: the new year does not start.</li>
+<li><strong>Collecting.</strong> If an amount is still unpaid 30 days after the plan ends, we may charge the card on file, use a collection agency or go to small claims court. Where the law allows it, you pay the reasonable cost of collecting.</li>
+<li><strong>Disputing a charge with your bank.</strong> Talk to us first. We refund a real mistake within 5 business days. If you dispute a charge this agreement allows, we may pause your website while the bank decides. If the bank agrees with us, you also owe the fee the bank charged us.</li>
+<li><strong>Your domain is never held.</strong> Even when money is owed, we do not hold back your domain or your content. Section 7 explains.</li>
+</ul>
+
+<h2 id="ownership">7. Who owns the website, and when your plan ends</h2>
+<p>Your domain and your content are always yours. On the 12-month and yearly plans, the website we built becomes yours once you finish your 12 months. If you cancel before that, it stays ours. On the month-to-month plan it stays ours.</p>
+<ul>
+<li><strong>12-month and yearly plans: stay 12 months and the website is yours.</strong> It becomes yours on the day you make the 12th monthly payment of a 12-month plan or, on a yearly plan, on the last day of your first paid year. From then on it is yours for good, whether you stay with us or leave.</li>
+<li><strong>Cancel earlier and it stays ours.</strong> If you cancel before then, including when you settle up early under section 4, or your plan ends before then for any other reason, the website stays ours. It goes offline when your plan ends, and you do not get a copy. The one exception is in section 8: when we end your plan and the reason is not unpaid fees or misuse.</li>
+<li><strong>Month-to-month plan: the website stays ours.</strong> On the plan that starts with a setup fee, you have full use of your website while the plan is active, and it goes offline when the plan ends. To own your website, switch to the 12-month plan at any time. Your 12 payments count from the day you switch. A 12-month plan that continues month to month after its 12 payments is different: that website is already yours.</li>
+<li><strong>If we reuse the design.</strong> We first take out your business name, logo, photos and text. Those stay yours.</li>
+<li><strong>What "the website" means.</strong> The finished pages, design and code we built for your business. Our templates and tools stay ours, and we can use them in other websites. Fonts, maps and other parts that come from other companies stay under those companies' terms.</li>
+</ul>
+<div class="tw"><table>
+<thead><tr>
+<th>What</th>
+<th>Whose it is</th>
+<th>What happens when your plan ends</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="What">Your domain</td>
+<td data-l="Whose it is">Yours, always</td>
+<td data-l="What happens when your plan ends">It stays in your business's name. We send the transfer code within 5 business days of you asking.</td>
+</tr>
+<tr>
+<td data-l="What">Business name, logo, photos, text, reviews</td>
+<td data-l="Whose it is">Yours, always</td>
+<td data-l="What happens when your plan ends">We send you a copy on request, free, for 30 days after the end.</td>
+</tr>
+<tr>
+<td data-l="What">Photos and video we made for you</td>
+<td data-l="Whose it is">Yours to keep</td>
+<td data-l="What happens when your plan ends">You can keep using them anywhere.</td>
+</tr>
+<tr>
+<td data-l="What">Google Business Profile, booking or ordering accounts</td>
+<td data-l="Whose it is">Yours, always</td>
+<td data-l="What happens when your plan ends">They stay yours. We remove our access.</td>
+</tr>
+<tr>
+<td data-l="What">The website, once you have finished 12 months on a 12-month or yearly plan</td>
+<td data-l="Whose it is">Yours</td>
+<td data-l="What happens when your plan ends">We send you a full copy on request, free, to host anywhere.</td>
+</tr>
+<tr>
+<td data-l="What">The website, if that plan ends earlier, or on the month-to-month plan</td>
+<td data-l="Whose it is">Ours</td>
+<td data-l="What happens when your plan ends">It goes offline. You do not get a copy.</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Going offline.</strong> When you leave, your website goes offline on the end date. For the next 30 days your domain shows a simple page with your business name, phone, address and hours, so customers can still find you.</li>
+<li><strong>Your copy, once the website is yours.</strong> You can ask for a full copy at any time while your plan is active, and for 30 days after it ends. The copy is free. It is delivered as it is, without hosting, changes or support.</li>
+<li><strong>We keep your website for 30 days.</strong> Come back within 30 days and it returns as it was.</li>
+<li><strong>Coming back.</strong> After a 12-month plan you ended early, starting again costs a restart fee of two monthly payments, and then the regular price. Whenever you come back after an early end, your 12 months start again. After the 30 days, rebuilding the website is quoted as extra work.</li>
+<li><strong>Domain renewal.</strong> While your plan is active we pay your domain's yearly renewal. After it ends, renewing is up to you, and we tell you the expiry date. Registrars do not allow a transfer in the first 60 days after a domain is registered.</li>
+<li><strong>Money owed does not change this.</strong> We never hold back your domain or your content because of an unpaid amount.</li>
+</ul>
+
+<h2>8. Our side</h2>
+<p>We build your website, keep it online and make the changes your plan includes. If we do not, you can leave without paying anything.</p>
+<ul>
+<li><strong>We fix what we build.</strong> If something we built is broken, we fix it at no cost.</li>
+<li><strong>We keep it online.</strong> If your website is offline for more than 72 hours in a row for a reason we control, your next month is free. On a yearly plan we add a month.</li>
+<li><strong>If we do not keep our side.</strong> Tell us by text or email what is wrong. If we have not fixed it within 10 business days, you can end your plan with nothing to pay. On a yearly plan we refund the full months not used.</li>
+<li><strong>When we can end your plan.</strong> We can end it with 30 days' notice. If the reason is not unpaid fees or misuse, you owe nothing further, we refund any full months you paid for and did not use, and the website becomes yours and we give you a copy at no cost.</li>
+<li><strong>Misuse.</strong> We can take a website offline at once if it is used for something illegal, breaks someone else's rights or puts other customers at risk. We tell you why the same day.</li>
+</ul>
+
+<h2>9. Refunds, renewal and price changes</h2>
+<p>Payments are not refunded, and that includes when you cancel early. The only exceptions are in this table.</p>
+<div class="tw"><table>
+<thead><tr>
+<th>Payment</th>
+<th>Refunded?</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="Payment">Monthly payments and the setup fee</td>
+<td data-l="Refunded?">No</td>
+</tr>
+<tr>
+<td data-l="Payment">A yearly payment</td>
+<td data-l="Refunded?">No, except under sections 5 and 8</td>
+</tr>
+<tr>
+<td data-l="Payment">A charge made by mistake</td>
+<td data-l="Refunded?">Yes, within 5 business days</td>
+</tr>
+<tr>
+<td data-l="Payment">In Colombia, a first payment you withdraw from under section 13</td>
+<td data-l="Refunded?">Yes, where the law gives that right</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>How refunds are paid.</strong> Refunds go back to the card that paid. Banks can take up to 10 business days to show them.</li>
+<li><strong>Renewal.</strong> Your plan keeps going until you cancel. After 12 payments, the 12-month plan continues month to month at the same price. A yearly plan renews for another year at the same price unless you cancel at least 30 days before the year ends.</li>
+<li><strong>Renewal reminder.</strong> We text or email you 30 to 60 days before a yearly cancellation deadline. You can cancel by replying.</li>
+<li><strong>Price changes.</strong> After your first 12 months we can change your price with 60 days' notice by text or email. You can cancel before the new price starts with nothing extra to pay. A yearly price changes only at renewal.</li>
+</ul>
+
+<h2>10. Your part</h2>
+<p>You give us what we need to build your website, and you stand behind what it says.</p>
+<ul>
+<li><strong>Information on time.</strong> You send photos, prices, hours and other information when we ask.</li>
+<li><strong>True facts.</strong> You confirm that everything on your website is true: prices, hours, licenses, insurance and services.</li>
+<li><strong>Rights to your content.</strong> You confirm you have the right to use every photo, logo, review and text you give us.</li>
+<li><strong>Lawful use.</strong> You use your website only for your lawful business.</li>
+<li><strong>Our work.</strong> Until the website becomes yours under section 7, we own its design and code, and you have full use of it while your plan is active. Our templates and tools stay ours.</li>
+</ul>
+
+<h2 id="waiver">11. Waiver and release</h2>
 <p>By signing, you accept these limits on what we are responsible for. None of them limits anything the law does not allow to be limited.</p>
 <ol>
 <li><strong>No guaranteed results.</strong> We don't promise Google rankings, calls, bookings or sales. If something we built is broken, we fix it at no cost.</li>
-<li><strong>Your content.</strong> You confirm you have the right to use every photo, logo, review and text you give us, and that your website's facts are true: prices, hours, licenses, insurance and services. If someone makes a claim against us over content you supplied, you cover our reasonable costs.</li>
+<li><strong>Your content.</strong> If someone makes a claim against us over content you supplied, you cover our reasonable costs.</li>
 <li><strong>Other companies' services.</strong> Your website depends on services we don't control, such as the domain registrar, hosting, Stripe, Google and maps. We aren't responsible for their outages, changes or decisions, but we work to bring your website back as fast as we can.</li>
 <li><strong>No indirect losses.</strong> Neither of us is responsible to the other for lost profits, lost business or other indirect losses, including while the website is down.</li>
-<li><strong>Limit.</strong> Our total responsibility under this agreement is limited to the fees you paid in the last 3 months.</li>
+<li><strong>Limit.</strong> Our total responsibility under this agreement is limited to the fees you paid in the last 3 months. Refunds this agreement promises are separate from this limit.</li>
 <li><strong>Showing your website.</strong> You allow us to show your website, business name and logo in our portfolio and sales materials. You can ask us to stop at any time by text or email.</li>
 <li><strong>Release.</strong> You give up claims against CoverSmart LLC and Killer Design that points 1 to 5 exclude. This does not cover harm we cause on purpose or through gross negligence, or any claim the law does not allow to be waived.</li>
 </ol>
 
-<h2 id="sign">5. How you sign</h2>
+<h2 id="sign">12. How you sign</h2>
+<p>Paying is your signature. You type your full name at checkout and pay for a plan, and that counts the same as signing on paper.</p>
 <ul>
-<li><strong>Paying is your signature.</strong> You sign this agreement electronically: you type your full name at checkout and pay for a plan. That counts the same as signing on paper.</li>
-<li><strong>Who signs.</strong> You confirm you own the business or have its permission to sign for it.</li>
+<li><strong>What you see before you pay.</strong> The checkout screen shows your plan, what you pay today, what you pay after, the settle-up rule, the ownership rule and a link to this agreement. You tick a box to confirm you read it.</li>
 <li><strong>Electronic records.</strong> You agree to receive this agreement, your receipts and our notices by text or email. You can ask us for a copy at any time.</li>
 <li><strong>Our record.</strong> We keep the name you typed, your plan, the date and the payment as the record of your signature.</li>
 </ul>
-<p>By typing your name and paying for a plan, you sign this agreement, including the waiver and release in section 4.</p>
+<p>By typing your name and paying for a plan, you sign this agreement, including the settle-up rule in section 4, the ownership rule in section 7 and the waiver and release in section 11.</p>
+
+<h2>13. Country terms</h2>
+<p>The country your plan is billed in decides the currency, the law and the version of this agreement that controls.</p>
+<div class="tw"><table>
+<thead><tr>
+<th></th>
+<th>United States</th>
+<th>Colombia</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="">Currency</td>
+<td data-l="United States">US dollars</td>
+<td data-l="Colombia">Colombian pesos (COP)</td>
+</tr>
+<tr>
+<td data-l="">Ways to pay</td>
+<td data-l="United States">12-month plan, month to month, yearly</td>
+<td data-l="Colombia">12-month plan, yearly</td>
+</tr>
+<tr>
+<td data-l="">Right of withdrawal</td>
+<td data-l="United States">None</td>
+<td data-l="Colombia">5 business days, where consumer law applies</td>
+</tr>
+<tr>
+<td data-l="">Version that controls</td>
+<td data-l="United States">English</td>
+<td data-l="Colombia">Spanish</td>
+</tr>
+<tr>
+<td data-l="">Law</td>
+<td data-l="United States">Illinois</td>
+<td data-l="Colombia">Colombia</td>
+</tr>
+<tr>
+<td data-l="">Where disputes go</td>
+<td data-l="United States">Courts of Cook County, Illinois, including small claims</td>
+<td data-l="Colombia">Conciliation first, then the courts of your city</td>
+</tr>
+</tbody></table></div>
+<p><strong>United States</strong></p>
+<ul>
+<li><strong>Taxes.</strong> If a sales tax applies to your plan, it is shown at checkout before you pay.</li>
+<li><strong>Electronic signature.</strong> Your signature is valid under the federal E-SIGN Act and the Illinois Uniform Electronic Transactions Act.</li>
+</ul>
+<p><strong>Colombia</strong></p>
+<ul>
+<li><strong>Minimum term.</strong> You expressly accept the 12-month minimum in exchange for the $0 setup, the price of your plan and the website becoming yours after 12 months.</li>
+<li><strong>Right of withdrawal (derecho de retracto).</strong> If Colombian consumer law gives you this right, you can cancel within 5 business days of your first payment and get that payment back. Your website then goes offline and stays ours.</li>
+<li><strong>Consumer law.</strong> If Colombian consumer law (Ley 1480 de 2011) applies to you, nothing in this agreement takes away a right it gives you.</li>
+<li><strong>Bank charges.</strong> Your card is charged in pesos by a company outside Colombia. Your bank may add its own fees or taxes, and those are not ours.</li>
+<li><strong>Personal data.</strong> You authorize us to use your name, phone, email, business details and payment record to provide the service, bill you and contact you about your plan, under Ley 1581 de 2012. You can ask to see, correct or delete your data at any time by text or email.</li>
+<li><strong>Electronic signature.</strong> Your signature is valid under Ley 527 de 1999.</li>
+</ul>
+
+<h2>14. General terms</h2>
+<p>These apply to every plan in both countries.</p>
+<ul>
+<li><strong>Whole agreement.</strong> This agreement and the plans page on the day you paid are the whole deal. Nothing said in person changes it unless we confirm it by text or email.</li>
+<li><strong>Written notice.</strong> A text or an email counts as written notice, sent to the number or address we have been using with each other.</li>
+<li><strong>Changes to this agreement.</strong> We can update it with 30 days' notice. A change does not apply to you during your first 12 months or a year you already paid for, unless it is in your favor.</li>
+<li><strong>Talk first.</strong> Before any claim, each side gives the other 30 days in writing to fix the problem.</li>
+<li><strong>Things outside our control.</strong> Neither side is responsible for delays caused by events it cannot control, such as outages at other companies or disasters. If one lasts more than 30 days, either side can end the plan with nothing more to pay.</li>
+<li><strong>If part of this is not valid.</strong> The rest still applies. If a court finds an amount in this agreement too high, it is reduced to the highest amount the law allows.</li>
+<li><strong>Extra time.</strong> If we give you extra time or let something go once, the agreement does not change.</li>
+<li><strong>Transfer by us.</strong> We can transfer this agreement to a company that takes over the service on the same terms.</li>
+<li><strong>Your information.</strong> We use your contact and payment details only to provide the service, bill you and contact you about your plan. We do not sell them. Your card number is held by Stripe, not by us.</li>
+<li><strong>What continues after the end.</strong> Amounts owed, sections 7 and 11, and this section continue after your plan ends.</li>
+</ul>
+<p><strong>Contact.</strong> Killer Design, a CoverSmart LLC company. Text or email us at the number and address on your receipt.</p>
 
 <hr>
 
 <section id="es" lang="es">
 <h1>Contrato de servicio de página web</h1>
-<p class="muted">Entre CoverSmart LLC, que opera como Killer Design ("nosotros"), y el negocio que contrata un plan ("usted"). Si hay alguna diferencia con la versión en inglés, rige la versión en inglés. Última actualización: 8 de diciembre de 2026.</p>
+<p class="muted">Entre CoverSmart LLC, que opera como Killer Design ("nosotros"), y el negocio que contrata un plan ("usted"). Última actualización: 9 de diciembre de 2026.</p>
 
-<h2>1. Plan y precio</h2>
-<p>Primero construimos su página, y no paga nada hasta que la apruebe. Su plan, el costo de instalación (si aplica) y la mensualidad o anualidad son los que aparecían en la página de planes donde escogió cuando pagó, en la moneda que se mostraba allí (dólares estadounidenses o pesos colombianos). Lo que incluye cada plan aparece allí y forma parte de este contrato. La fecha de inicio es el día en que su página sale al aire.</p>
-
-<h2>2. Plazo y cancelación</h2>
-<p>Al contratar, usted escoge una de tres formas de pago:</p>
+<h2 id="corta">La versión corta</h2>
+<p>Los planes de 12 meses y anual son acuerdos de un año, y salir antes nunca cuesta más que el precio anual de su plan. Las secciones numeradas de abajo son las condiciones completas; si dicen algo distinto a esta tabla, rigen las secciones.</p>
+<div class="tw"><table>
+<thead><tr>
+<th>Forma de pago</th>
+<th>Dónde</th>
+<th>Mínimo</th>
+<th>Si sale antes</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="Forma de pago">Plan de 12 meses, $0 de instalación</td>
+<td data-l="Dónde">EE. UU. y Colombia</td>
+<td data-l="Mínimo">12 pagos mensuales</td>
+<td data-l="Si sale antes">Usted liquida al precio anual: paga el precio anual menos lo que ya pagó. Su página sigue en línea hasta el mes 12.</td>
+</tr>
+<tr>
+<td data-l="Forma de pago">Anual, 2 meses gratis</td>
+<td data-l="Dónde">EE. UU. y Colombia</td>
+<td data-l="Mínimo">1 año, pagado por adelantado</td>
+<td data-l="Si sale antes">Sin reembolso. Su página sigue en línea hasta que termine el año.</td>
+</tr>
+<tr>
+<td data-l="Forma de pago">Mes a mes, con costo de instalación</td>
+<td data-l="Dónde">Solo EE. UU.</td>
+<td data-l="Mínimo">Ninguno</td>
+<td data-l="Si sale antes">30 días de aviso. Nada extra que pagar.</td>
+</tr>
+</tbody></table></div>
 <ul>
-<li><strong>Plan de 12 meses ($0 de instalación):</strong> 12 pagos mensuales sin costo de instalación. No le cobramos la instalación porque usted acepta los 12 meses completos.</li>
-<li><strong>Mes a mes:</strong> una instalación única (el monto que aparece para su plan) y sin plazo mínimo. Los planes en pesos colombianos solo se ofrecen como plan de 12 meses o anual.</li>
-<li><strong>Anual:</strong> 12 meses pagados por adelantado, con 2 meses gratis.</li>
-</ul>
-<div class="renew">RENOVACIÓN AUTOMÁTICA: su plan sigue hasta que usted cancele. Después de sus primeros 12 meses, el plan de 12 meses continúa mes a mes al mismo precio. Un plan anual se renueva solo por otro año al mismo precio; para evitarlo, cancele al menos 30 días antes de que termine el año. Le enviaremos un recordatorio por texto o correo entre 30 y 60 días antes de esa fecha límite, y puede cancelar respondiendo a ese mensaje.</div>
-<ul>
-<li><strong>Solo el plan mes a mes se puede cancelar en cualquier momento.</strong> Cancele con 30 días de aviso por escrito, por texto o correo. Su página sigue en línea y el cobro continúa durante esos 30 días. No hay cargo extra.</li>
-<li><strong>El plan de 12 meses no se puede cancelar antes de su pago mensual número 12.</strong> Si pide salir antes o sus pagos se detienen, los pagos mensuales que faltan para completar los 12 se deben igual, y usted nos autoriza a cobrarlos a la tarjeta registrada. Después de 12 pagos sigue mes a mes al mismo precio, y desde entonces puede cancelar con 30 días de aviso.</li>
-<li><strong>Un plan anual no se puede cancelar ni reembolsar</strong> por el año ya pagado. Puede detener la renovación en cualquier momento antes de que ocurra, siempre que cancele al menos 30 días antes de que termine el año, y su página sigue en línea hasta que ese año termine.</li>
-<li><strong>Nosotros podemos terminar su plan</strong> con 30 días de aviso. Si lo hacemos por un motivo que no sea falta de pago, usted no debe nada más y le ayudamos a mover su dominio y su contenido.</li>
+<li>El precio anual es igual a 10 pagos mensuales. Por eso, en el plan de 12 meses, salir antes significa pagar hasta su pago número 10, y los meses 11 y 12 son gratis.</li>
+<li>En los planes de 12 meses y anual, complete sus 12 meses y la página pasa a ser suya. Si cancela antes, sigue siendo nuestra. En el plan mes a mes sigue siendo nuestra.</li>
+<li>Subir a un plan más alto nunca es una cancelación. No hay monto de liquidación, y sus 12 meses siguen contando.</li>
+<li>Los pagos no se reembolsan cuando usted cancela antes de tiempo.</li>
+<li>Cada mes que usted paga incluye los cambios de su plan: 1 en Starter, 2 en Professional y cambios en la misma semana en Premium. No podemos cobrarle extra por ellos. La sección 2 dice qué cuenta como un cambio.</li>
+<li>Si su negocio cierra definitivamente, lo que todavía debe se reduce a la mitad. Si el dueño fallece o se enferma de gravedad, se cancela.</li>
+<li>Su dominio, el nombre de su negocio, su logo, sus fotos y sus textos son siempre suyos, aunque nos deba dinero.</li>
 </ul>
 
-<h2>3. Pagos, propiedad y lo demás</h2>
+<h2>1. Entre quiénes es este contrato</h2>
+<p>Este contrato es entre CoverSmart LLC, que opera como Killer Design ("nosotros"), y el negocio que contrata un plan ("usted").</p>
 <ul>
-<li><strong>Pagos:</strong> su tarjeta se cobra automáticamente a través de Stripe, en la moneda de su plan, cada mes o, en un plan anual, cada año. Si un pago falla y no se corrige en 15 días, podemos pausar su página hasta que se arregle.</li>
-<li><strong>Qué incluye:</strong> lo que trae su plan, incluyendo su dominio, el hosting y los cambios indicados. Trabajo adicional se cotiza y usted lo aprueba antes de empezar.</li>
-<li><strong>Su contenido:</strong> usted es dueño del nombre de su negocio, logo, fotos, textos y dominio. Registramos el dominio a nombre de su negocio y se lo puede llevar cuando quiera.</li>
-<li><strong>Nuestro trabajo:</strong> somos dueños del código y las plantillas de diseño. Mientras su plan esté activo, usted tiene pleno uso de su página.</li>
-<li><strong>Su parte:</strong> usted envía fotos, precios e información a tiempo, y confirma que todo lo que aparece en su página es cierto (por ejemplo, licencias, seguros y servicios).</li>
-<li><strong>Ley aplicable:</strong> este contrato se rige por las leyes de Illinois.</li>
+<li><strong>Qué cubre.</strong> Su página web, su dominio y hosting, y lo demás que incluye su plan.</li>
+<li><strong>Cómo lo acepta.</strong> Usted escribe su nombre completo al pagar y paga un plan. La sección 12 explica por qué eso cuenta como su firma.</li>
+<li><strong>Quién firma.</strong> Usted confirma que es dueño del negocio o que tiene su permiso para firmar por él.</li>
+<li><strong>Fecha de inicio.</strong> Su plan empieza el día de su primer pago. Primero construimos su página, y no paga nada hasta que la apruebe.</li>
+<li><strong>Qué más forma parte.</strong> La página de planes donde escogió cuando pagó: su plan, su precio, su moneda y lo que incluye.</li>
 </ul>
 
-<h2 id="exencion">4. Exención y liberación de responsabilidad</h2>
+<h2>2. Qué recibe usted</h2>
+<p>Todos los planes incluyen una página en inglés y español, su propio dominio, hosting, seguridad y cambios por texto.</p>
+<div class="tw"><table>
+<thead><tr>
+<th>Plan</th>
+<th>Qué incluye</th>
+<th>Cambios</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="Plan">Starter</td>
+<td data-l="Qué incluye">Página web de 1 sección. Lista para celular, con llamar con un toque, mapa y horario. Configuración de su Perfil de Negocio de Google.</td>
+<td data-l="Cambios">1 al mes</td>
+</tr>
+<tr>
+<td data-l="Plan">Professional</td>
+<td data-l="Qué incluye">Todo lo de Starter, hasta 5 secciones. Animaciones al deslizar. Video corto al inicio. Tarjeta QR de reseñas para su mostrador. Botón para reservar.</td>
+<td data-l="Cambios">2 al mes</td>
+</tr>
+<tr>
+<td data-l="Plan">Premium</td>
+<td data-l="Qué incluye">Todo lo de Professional. Reservas o pedidos en línea. Video promocional de 30 segundos. Sesión de fotos cada 3 meses (10 fotos editadas).</td>
+<td data-l="Cambios">En la misma semana</td>
+</tr>
+</tbody></table></div>
+<p><strong>Cambios incluidos en cada mes que usted paga</strong></p>
+<div class="tw"><table>
+<thead><tr>
+<th>Plan</th>
+<th>Cambios incluidos</th>
+<th>Cuándo los terminamos</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="Plan">Starter</td>
+<td data-l="Cambios incluidos">1 al mes</td>
+<td data-l="Cuándo los terminamos">En 5 días hábiles</td>
+</tr>
+<tr>
+<td data-l="Plan">Professional</td>
+<td data-l="Cambios incluidos">2 al mes</td>
+<td data-l="Cuándo los terminamos">En 5 días hábiles</td>
+</tr>
+<tr>
+<td data-l="Plan">Premium</td>
+<td data-l="Cambios incluidos">Sin número fijo. Una solicitud a la vez.</td>
+<td data-l="Cuándo los terminamos">En la misma semana</td>
+</tr>
+</tbody></table></div>
+<p>El mismo número aplica sin importar cómo pague: plan de 12 meses, mes a mes o anual.</p>
+<p><strong>Qué cuenta como un cambio.</strong> Una solicitud, enviada en un solo texto o correo, para una de estas cosas en una parte de su página que ya existe:</p>
+<ul>
+<li><strong>Textos.</strong> Cambiar, agregar o quitar palabras, como un servicio nuevo, un párrafo nuevo o el nombre de un empleado nuevo.</li>
+<li><strong>Precios, menú o lista de servicios.</strong> Actualizar los productos y precios de una lista.</li>
+<li><strong>Horario, teléfono, dirección o enlaces.</strong> Actualizarlos en todos los lugares donde aparecen.</li>
+<li><strong>Fotos.</strong> Cambiar o agregar hasta 5 fotos que usted nos envía.</li>
+<li><strong>Un aviso.</strong> Poner o quitar un anuncio, como un cierre por día festivo o una oferta especial.</li>
+<li><strong>Reseñas.</strong> Agregar o reemplazar hasta 5 reseñas.</li>
+</ul>
+<p><strong>Qué no cuenta como un cambio.</strong> Esto es trabajo adicional. Lo cotizamos primero y empezamos solo después de que usted apruebe el precio:</p>
+<ul>
+<li>una sección nueva o una página nueva;</li>
+<li>un diseño, una distribución o colores nuevos;</li>
+<li>una función nueva, como reservas, pedidos o un formulario;</li>
+<li>un logo nuevo u otro diseño gráfico;</li>
+<li>escribir su contenido desde cero;</li>
+<li>sesiones de fotos o video fuera de las que incluye Premium.</li>
+</ul>
+<p><strong>Cómo se cuentan los cambios</strong></p>
+<ul>
+<li><strong>Sin cobro extra.</strong> Un cambio incluido no cuesta nada aparte de su pago normal. No podemos cobrarle más por él, y no podemos cobrarle la instalación otra vez.</li>
+<li><strong>Su mes.</strong> Un mes va de una fecha de pago a la siguiente. En un plan anual va desde el día del mes en que empezó su plan.</li>
+<li><strong>Varias actualizaciones en un mensaje.</strong> Cada tipo de actualización de la lista de arriba cuenta como un cambio. Le decimos cuántos son antes de empezar.</li>
+<li><strong>Los dos idiomas.</strong> Ponemos cada cambio en inglés y en español sin costo extra.</li>
+<li><strong>Nuestros errores.</strong> Arreglar algo que hicimos mal nunca cuenta como un cambio.</li>
+<li><strong>Cambios sin usar.</strong> No se acumulan para el mes siguiente.</li>
+<li><strong>Si necesita más.</strong> Puede esperar a su siguiente mes, subir de plan o comprar un cambio extra por $25 en Estados Unidos o $50.000 en Colombia. Lo cobramos solo después de que usted diga que sí.</li>
+<li><strong>Cuándo empieza el plazo.</strong> El plazo para terminar un cambio empieza cuando tenemos los textos, las fotos o los datos que necesita.</li>
+<li><strong>Pagos al día.</strong> Hacemos cambios mientras sus pagos estén al día.</li>
+</ul>
+<p><strong>Extra (EE. UU.).</strong> Los diseños mensuales para redes sociales cuestan $99 al mes. El extra es mes a mes y termina con 30 días de aviso.</p>
+
+<h2>3. Planes, precios y pago</h2>
+<p>Usted escoge un plan y una forma de pago. El precio que paga es el que aparecía en la página de planes el día que pagó.</p>
+<p><strong>Estados Unidos (dólares estadounidenses)</strong></p>
+<div class="tw"><table>
+<thead><tr>
+<th>Plan</th>
+<th>Plan de 12 meses, $0 de instalación</th>
+<th>Mes a mes</th>
+<th>Anual, pagado por adelantado</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="Plan">Starter</td>
+<td data-l="Plan de 12 meses, $0 de instalación">$39 al mes</td>
+<td data-l="Mes a mes">$39 al mes + $99 de instalación</td>
+<td data-l="Anual, pagado por adelantado">$390 al año</td>
+</tr>
+<tr>
+<td data-l="Plan">Professional</td>
+<td data-l="Plan de 12 meses, $0 de instalación">$79 al mes</td>
+<td data-l="Mes a mes">$79 al mes + $199 de instalación</td>
+<td data-l="Anual, pagado por adelantado">$790 al año</td>
+</tr>
+<tr>
+<td data-l="Plan">Premium</td>
+<td data-l="Plan de 12 meses, $0 de instalación">$149 al mes</td>
+<td data-l="Mes a mes">$149 al mes + $399 de instalación</td>
+<td data-l="Anual, pagado por adelantado">$1,490 al año</td>
+</tr>
+</tbody></table></div>
+<p><strong>Colombia (pesos colombianos, COP)</strong></p>
+<div class="tw"><table>
+<thead><tr>
+<th>Plan</th>
+<th>Plan de 12 meses, $0 de instalación</th>
+<th>Anual, pagado por adelantado</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="Plan">Starter</td>
+<td data-l="Plan de 12 meses, $0 de instalación">$79.000 al mes</td>
+<td data-l="Anual, pagado por adelantado">$790.000 al año</td>
+</tr>
+<tr>
+<td data-l="Plan">Professional</td>
+<td data-l="Plan de 12 meses, $0 de instalación">$159.000 al mes</td>
+<td data-l="Anual, pagado por adelantado">$1.590.000 al año</td>
+</tr>
+<tr>
+<td data-l="Plan">Premium</td>
+<td data-l="Plan de 12 meses, $0 de instalación">$299.000 al mes</td>
+<td data-l="Anual, pagado por adelantado">$2.990.000 al año</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Plan de 12 meses.</strong> 12 pagos mensuales y sin costo de instalación. No cobramos la instalación porque usted acepta los 12 pagos.</li>
+<li><strong>Mes a mes (solo EE. UU.).</strong> Una instalación que se paga una sola vez, y sin número mínimo de meses. Sigue siendo un contrato, y también nos obliga a nosotros: cada pago mensual cubre el hosting, el dominio y los cambios incluidos de ese mes. No podemos cobrarle más por ellos, y la instalación se cobra una sola vez mientras su plan siga activo. Si sube de plan, paga solo la diferencia entre las dos instalaciones.</li>
+<li><strong>Anual.</strong> Un pago cubre 12 meses. Cuesta lo mismo que 10 pagos mensuales.</li>
+<li><strong>Cómo paga.</strong> Su tarjeta se cobra automáticamente a través de Stripe, en la moneda de su plan, el mismo día de cada mes o de cada año.</li>
+<li><strong>Recibos.</strong> Stripe le envía un recibo por correo con cada pago.</li>
+<li><strong>Precio fijo.</strong> Su precio no cambia durante sus primeros 12 meses. En Colombia se mantiene igual en pesos aunque cambie la tasa de cambio.</li>
+<li><strong>Tarjeta registrada.</strong> Usted nos permite cobrar a la tarjeta registrada los montos que este contrato dice que debe. Le avisamos el monto al menos 5 días antes de cualquier cobro que no sea su pago normal.</li>
+</ul>
+
+<h2 id="cancelar">4. Si quiere cancelar</h2>
+<p>Usted siempre puede salir. Lo que cuesta depende de cómo paga y de cuándo sale.</p>
+<p><strong>Cómo cancelar.</strong> Escríbanos por texto o correo y diga que quiere cancelar. No tiene que llamar ni dar un motivo. Le respondemos en 2 días hábiles con su fecha de terminación y el monto exacto, si lo hay.</p>
+<p><strong>Sin reembolsos.</strong> Los pagos que ya hizo no se reembolsan cuando usted cancela antes de tiempo. Esto incluye la instalación y el pago anual.</p>
+<p><strong>La página sigue siendo nuestra.</strong> En los planes de 12 meses y anual, si cancela antes de completar sus 12 meses, la página que construimos sigue siendo nuestra. La sección 7 explica qué es suyo y qué es nuestro.</p>
+<p><strong>Plan de 12 meses: usted liquida al precio anual.</strong> Salir antes de su pago número 12 funciona así:</p>
+<ol>
+<li>Tome el precio anual de su plan.</li>
+<li>Reste los pagos mensuales que ya hizo.</li>
+<li>Lo que queda es su monto de liquidación. Desde su pago número 10 en adelante, es cero.</li>
+</ol>
+<p>Puede pagar el monto de liquidación en un solo pago, o seguir con sus pagos mensuales hasta cubrirlo. En los dos casos:</p>
+<ul>
+<li>sus cobros mensuales paran cuando quede cubierto;</li>
+<li>su página sigue en línea hasta el final de sus 12 meses, a menos que nos pida bajarla antes;</li>
+<li>el plan termina entonces y no se renueva.</li>
+</ul>
+<p><strong>Monto de liquidación en Estados Unidos (dólares estadounidenses):</strong></p>
+<div class="tw"><table>
+<thead><tr>
+<th>Pagos mensuales hechos</th>
+<th>Starter</th>
+<th>Professional</th>
+<th>Premium</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="Pagos mensuales hechos">1</td>
+<td data-l="Starter">$351</td>
+<td data-l="Professional">$711</td>
+<td data-l="Premium">$1,341</td>
+</tr>
+<tr>
+<td data-l="Pagos mensuales hechos">3</td>
+<td data-l="Starter">$273</td>
+<td data-l="Professional">$553</td>
+<td data-l="Premium">$1,043</td>
+</tr>
+<tr>
+<td data-l="Pagos mensuales hechos">6</td>
+<td data-l="Starter">$156</td>
+<td data-l="Professional">$316</td>
+<td data-l="Premium">$596</td>
+</tr>
+<tr>
+<td data-l="Pagos mensuales hechos">9</td>
+<td data-l="Starter">$39</td>
+<td data-l="Professional">$79</td>
+<td data-l="Premium">$149</td>
+</tr>
+<tr>
+<td data-l="Pagos mensuales hechos">10 o más</td>
+<td data-l="Starter">$0</td>
+<td data-l="Professional">$0</td>
+<td data-l="Premium">$0</td>
+</tr>
+</tbody></table></div>
+<p><strong>Monto de liquidación en Colombia (pesos colombianos):</strong></p>
+<div class="tw"><table>
+<thead><tr>
+<th>Pagos mensuales hechos</th>
+<th>Starter</th>
+<th>Professional</th>
+<th>Premium</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="Pagos mensuales hechos">1</td>
+<td data-l="Starter">$711.000</td>
+<td data-l="Professional">$1.431.000</td>
+<td data-l="Premium">$2.691.000</td>
+</tr>
+<tr>
+<td data-l="Pagos mensuales hechos">3</td>
+<td data-l="Starter">$553.000</td>
+<td data-l="Professional">$1.113.000</td>
+<td data-l="Premium">$2.093.000</td>
+</tr>
+<tr>
+<td data-l="Pagos mensuales hechos">6</td>
+<td data-l="Starter">$316.000</td>
+<td data-l="Professional">$636.000</td>
+<td data-l="Premium">$1.196.000</td>
+</tr>
+<tr>
+<td data-l="Pagos mensuales hechos">9</td>
+<td data-l="Starter">$79.000</td>
+<td data-l="Professional">$159.000</td>
+<td data-l="Premium">$299.000</td>
+</tr>
+<tr>
+<td data-l="Pagos mensuales hechos">10 o más</td>
+<td data-l="Starter">$0</td>
+<td data-l="Professional">$0</td>
+<td data-l="Premium">$0</td>
+</tr>
+</tbody></table></div>
+<p>El monto de liquidación no es una multa. Es el precio del plan anual, y usted recibe el año completo de servicio por él.</p>
+<p><strong>Después de sus primeros 12 pagos.</strong> La página es suya. El plan de 12 meses sigue mes a mes al mismo precio, y desde entonces puede cancelar con 30 días de aviso y sin nada extra que pagar.</p>
+<p><strong>Plan anual.</strong> El año que pagó no se reembolsa, y su página sigue en línea hasta que ese año termine. La página pasa a ser suya el último día de ese año. Para detener el año siguiente, cancele al menos 30 días antes de que termine su año. Le enviamos un recordatorio por texto o correo entre 30 y 60 días antes de esa fecha límite, y puede cancelar respondiendo.</p>
+<p><strong>Mes a mes (EE. UU.).</strong> Cancele con 30 días de aviso. Su página sigue en línea y el cobro continúa durante esos 30 días. La instalación no se reembolsa. En este plan la página sigue siendo nuestra, como explica la sección 7.</p>
+<p><strong>Subir de plan no es cancelar.</strong> Usted puede dejar su plan actual por uno más alto en cualquier momento. No hay monto de liquidación, no pierde su página, y los pagos que ya hizo siguen contando. La sección 5 lo explica.</p>
+<p><strong>Cuando debe menos o nada.</strong> La sección 5 cubre el negocio que cierra y el dueño que fallece o se enferma de gravedad. La sección 8 cubre lo que pasa si nosotros no cumplimos nuestra parte.</p>
+
+<h2>5. Otras formas de cambiar o terminar su plan</h2>
+<p>Cancelar no es la única opción. Estas aplican en Estados Unidos y en Colombia.</p>
+<div class="tw"><table>
+<thead><tr>
+<th>Situación</th>
+<th>Qué puede hacer</th>
+<th>Qué cuesta</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="Situación">Una temporada baja o un mes difícil</td>
+<td data-l="Qué puede hacer">Poner el plan en pausa hasta por 2 meses</td>
+<td data-l="Qué cuesta">Nada. Los meses en pausa se agregan al final.</td>
+</tr>
+<tr>
+<td data-l="Situación">Vende el negocio</td>
+<td data-l="Qué puede hacer">Pasar el plan al nuevo dueño</td>
+<td data-l="Qué cuesta">Nada</td>
+</tr>
+<tr>
+<td data-l="Situación">Quiere más</td>
+<td data-l="Qué puede hacer">Subir de plan en cualquier momento</td>
+<td data-l="Qué cuesta">El precio nuevo desde su siguiente pago. En mes a mes, también la diferencia entre las dos instalaciones.</td>
+</tr>
+<tr>
+<td data-l="Situación">Quiere menos</td>
+<td data-l="Qué puede hacer">Bajar de plan después de sus primeros 12 pagos, o en su renovación anual</td>
+<td data-l="Qué cuesta">Nada</td>
+</tr>
+<tr>
+<td data-l="Situación">Su negocio cierra definitivamente</td>
+<td data-l="Qué puede hacer">Terminar el plan</td>
+<td data-l="Qué cuesta">La mitad de su monto de liquidación</td>
+</tr>
+<tr>
+<td data-l="Situación">El dueño fallece o se enferma de gravedad</td>
+<td data-l="Qué puede hacer">Terminar el plan</td>
+<td data-l="Qué cuesta">Nada</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Pausa.</strong> Puede usar una pausa una vez cada 12 meses, después de su tercer pago. Pídala al menos 5 días antes de su siguiente pago. Durante la pausa no se le cobra, y su dominio muestra una página sencilla con el nombre de su negocio, teléfono, dirección y horario. Una pausa no reduce los 12 pagos.</li>
+<li><strong>Traspaso.</strong> El nuevo dueño firma este contrato y se queda con su precio y con el tiempo que falta. Usted sigue siendo responsable del plan hasta que el nuevo dueño firme.</li>
+<li><strong>Subir de plan.</strong> Pasar a un plan más alto (de Starter a Professional o Premium, o de Professional a Premium) nunca es una cancelación. Su plan actual termina sin monto de liquidación, y usted no pierde su página. Los pagos que ya hizo cuentan para sus 12, y el precio nuevo empieza con su siguiente pago. Desde entonces, su monto de liquidación usa el precio anual del plan nuevo. En un plan anual, usted paga la diferencia por los meses que faltan. En el plan mes a mes, usted también paga una sola vez la diferencia entre las dos instalaciones: $100 de Starter a Professional, $200 de Professional a Premium y $300 de Starter a Premium.</li>
+<li><strong>Cierre definitivo.</strong> Significa que el negocio dejó de operar y no va a reabrir con otro nombre ni con otro dueño. Podemos pedir una prueba sencilla, como una foto del local cerrado. Su monto de liquidación se reduce a la mitad y bajamos la página. En un plan anual no se debe nada más y no se reembolsa nada.</li>
+<li><strong>Fallecimiento o enfermedad grave.</strong> Si el dueño fallece, o una enfermedad o lesión le impide manejar el negocio, el plan termina sin nada más que pagar. En un plan anual reembolsamos los meses completos que no se usaron.</li>
+</ul>
+
+<h2>6. Si un pago falla</h2>
+<p>Un pago fallido no termina su plan de inmediato. Usted tiene 45 días para arreglarlo.</p>
+<div class="tw"><table>
+<thead><tr>
+<th>Cuándo</th>
+<th>Qué pasa</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="Cuándo">Día 0</td>
+<td data-l="Qué pasa">La tarjeta es rechazada. Le avisamos por texto o correo, y el cobro se intenta de nuevo en los días siguientes.</td>
+</tr>
+<tr>
+<td data-l="Cuándo">Día 15</td>
+<td data-l="Qué pasa">Si sigue sin pagarse, podemos pausar su página. Su dominio muestra una página sencilla de "volvemos pronto".</td>
+</tr>
+<tr>
+<td data-l="Cuándo">Día 45</td>
+<td data-l="Qué pasa">Si sigue sin pagarse, el plan termina como si usted hubiera cancelado ese día.</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Para recuperarla.</strong> Pague lo atrasado antes del día 45 y su página vuelve el mismo día. No cobramos recargo por mora ni intereses.</li>
+<li><strong>Qué debe si el plan termina así.</strong> En el plan de 12 meses, su monto de liquidación de la sección 4. Una vez pagado, su página vuelve a estar en línea hasta el final de sus 12 meses. En mes a mes, el mes sin pagar. En una renovación anual, nada: el año nuevo no empieza.</li>
+<li><strong>Cobro.</strong> Si un monto sigue sin pagarse 30 días después de que termine el plan, podemos cobrarlo a la tarjeta registrada, usar una agencia de cobranza o reclamarlo ante un juez. Donde la ley lo permita, usted paga el costo razonable del cobro.</li>
+<li><strong>Si disputa un cobro con su banco.</strong> Hable primero con nosotros. Reembolsamos un error real en 5 días hábiles. Si usted disputa un cobro que este contrato permite, podemos pausar su página mientras el banco decide. Si el banco nos da la razón, usted también debe la tarifa que el banco nos cobró.</li>
+<li><strong>Su dominio nunca se retiene.</strong> Aunque se deba dinero, no retenemos su dominio ni su contenido. La sección 7 lo explica.</li>
+</ul>
+
+<h2 id="propiedad">7. De quién es la página, y cuando su plan termina</h2>
+<p>Su dominio y su contenido son siempre suyos. En los planes de 12 meses y anual, la página que construimos pasa a ser suya cuando usted completa sus 12 meses. Si cancela antes, sigue siendo nuestra. En el plan mes a mes sigue siendo nuestra.</p>
+<ul>
+<li><strong>Planes de 12 meses y anual: quédese 12 meses y la página es suya.</strong> Pasa a ser suya el día en que hace el pago mensual número 12 de un plan de 12 meses o, en un plan anual, el último día de su primer año pagado. Desde entonces es suya para siempre, siga con nosotros o no.</li>
+<li><strong>Si cancela antes, sigue siendo nuestra.</strong> Si usted cancela antes de ese día, incluso cuando liquida antes de tiempo según la sección 4, o si su plan termina antes de ese día por cualquier otro motivo, la página sigue siendo nuestra. Sale de línea cuando su plan termina, y usted no recibe una copia. La única excepción está en la sección 8: cuando nosotros terminamos su plan y el motivo no es falta de pago ni mal uso.</li>
+<li><strong>Plan mes a mes: la página sigue siendo nuestra.</strong> En el plan que empieza con un costo de instalación, usted tiene pleno uso de su página mientras el plan esté activo, y la página sale de línea cuando el plan termina. Para ser dueño de su página, pase al plan de 12 meses cuando quiera. Sus 12 pagos se cuentan desde el día del cambio. Un plan de 12 meses que sigue mes a mes después de sus 12 pagos es distinto: esa página ya es suya.</li>
+<li><strong>Si reutilizamos el diseño.</strong> Primero le quitamos el nombre de su negocio, su logo, sus fotos y sus textos. Esos siguen siendo suyos.</li>
+<li><strong>Qué quiere decir "la página".</strong> Las páginas terminadas, el diseño y el código que construimos para su negocio. Nuestras plantillas y herramientas siguen siendo nuestras, y podemos usarlas en otras páginas. Las fuentes, los mapas y otras partes que vienen de otras empresas siguen bajo las condiciones de esas empresas.</li>
+</ul>
+<div class="tw"><table>
+<thead><tr>
+<th>Qué</th>
+<th>De quién es</th>
+<th>Qué pasa cuando su plan termina</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="Qué">Su dominio</td>
+<td data-l="De quién es">Suyo, siempre</td>
+<td data-l="Qué pasa cuando su plan termina">Sigue a nombre de su negocio. Le enviamos el código de transferencia dentro de los 5 días hábiles siguientes a su solicitud.</td>
+</tr>
+<tr>
+<td data-l="Qué">Nombre del negocio, logo, fotos, textos, reseñas</td>
+<td data-l="De quién es">Suyos, siempre</td>
+<td data-l="Qué pasa cuando su plan termina">Le enviamos una copia si la pide, gratis, durante 30 días después de la terminación.</td>
+</tr>
+<tr>
+<td data-l="Qué">Fotos y video que hicimos para usted</td>
+<td data-l="De quién es">Suyos para conservar</td>
+<td data-l="Qué pasa cuando su plan termina">Puede seguir usándolos donde quiera.</td>
+</tr>
+<tr>
+<td data-l="Qué">Perfil de Negocio de Google, cuentas de reservas o pedidos</td>
+<td data-l="De quién es">Suyos, siempre</td>
+<td data-l="Qué pasa cuando su plan termina">Siguen siendo suyos. Retiramos nuestro acceso.</td>
+</tr>
+<tr>
+<td data-l="Qué">La página, cuando ya completó 12 meses en un plan de 12 meses o anual</td>
+<td data-l="De quién es">Suya</td>
+<td data-l="Qué pasa cuando su plan termina">Le enviamos una copia completa si la pide, gratis, para alojarla donde quiera.</td>
+</tr>
+<tr>
+<td data-l="Qué">La página, si ese plan termina antes, o en el plan mes a mes</td>
+<td data-l="De quién es">Nuestra</td>
+<td data-l="Qué pasa cuando su plan termina">Sale de línea. Usted no recibe una copia.</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Salida de línea.</strong> Cuando usted se va, su página sale de línea en la fecha de terminación. Durante los 30 días siguientes, su dominio muestra una página sencilla con el nombre de su negocio, teléfono, dirección y horario, para que sus clientes lo sigan encontrando.</li>
+<li><strong>Su copia, cuando la página ya es suya.</strong> Puede pedir una copia completa en cualquier momento mientras su plan esté activo, y durante 30 días después de que termine. La copia es gratis. Se entrega tal como está, sin hosting, cambios ni soporte.</li>
+<li><strong>Guardamos su página 30 días.</strong> Si vuelve dentro de esos 30 días, su página regresa tal como estaba.</li>
+<li><strong>Si vuelve.</strong> Después de un plan de 12 meses que usted terminó antes de tiempo, empezar de nuevo cuesta un cargo de reinicio de dos pagos mensuales, y después el precio normal. Siempre que vuelva después de una terminación anticipada, sus 12 meses empiezan de nuevo. Pasados los 30 días, reconstruir la página se cotiza como trabajo adicional.</li>
+<li><strong>Renovación del dominio.</strong> Mientras su plan está activo, nosotros pagamos la renovación anual de su dominio. Cuando termina, renovarlo le corresponde a usted, y le avisamos la fecha de vencimiento. Los registradores no permiten transferir un dominio en los primeros 60 días después de registrarlo.</li>
+<li><strong>El dinero que se deba no cambia esto.</strong> Nunca retenemos su dominio ni su contenido por un monto sin pagar.</li>
+</ul>
+
+<h2>8. Nuestra parte</h2>
+<p>Construimos su página, la mantenemos en línea y hacemos los cambios que incluye su plan. Si no cumplimos, usted puede salir sin pagar nada.</p>
+<ul>
+<li><strong>Arreglamos lo que construimos.</strong> Si algo que construimos falla, lo arreglamos sin costo.</li>
+<li><strong>La mantenemos en línea.</strong> Si su página está fuera de línea más de 72 horas seguidas por una causa que nosotros controlamos, su siguiente mes es gratis. En un plan anual agregamos un mes.</li>
+<li><strong>Si no cumplimos nuestra parte.</strong> Díganos por texto o correo qué está mal. Si no lo hemos arreglado en 10 días hábiles, puede terminar su plan sin nada que pagar. En un plan anual reembolsamos los meses completos que no se usaron.</li>
+<li><strong>Cuándo podemos terminar su plan.</strong> Podemos terminarlo con 30 días de aviso. Si el motivo no es falta de pago ni mal uso, usted no debe nada más, le reembolsamos los meses completos que pagó y no usó, y la página pasa a ser suya y le damos una copia sin costo.</li>
+<li><strong>Mal uso.</strong> Podemos sacar una página de línea de inmediato si se usa para algo ilegal, viola los derechos de otra persona o pone en riesgo a otros clientes. Le decimos el motivo el mismo día.</li>
+</ul>
+
+<h2>9. Reembolsos, renovación y cambios de precio</h2>
+<p>Los pagos no se reembolsan, tampoco cuando usted cancela antes de tiempo. Las únicas excepciones están en esta tabla.</p>
+<div class="tw"><table>
+<thead><tr>
+<th>Pago</th>
+<th>¿Se reembolsa?</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="Pago">Pagos mensuales e instalación</td>
+<td data-l="¿Se reembolsa?">No</td>
+</tr>
+<tr>
+<td data-l="Pago">Un pago anual</td>
+<td data-l="¿Se reembolsa?">No, salvo en los casos de las secciones 5 y 8</td>
+</tr>
+<tr>
+<td data-l="Pago">Un cobro hecho por error</td>
+<td data-l="¿Se reembolsa?">Sí, en 5 días hábiles</td>
+</tr>
+<tr>
+<td data-l="Pago">En Colombia, un primer pago del que usted se retracta según la sección 13</td>
+<td data-l="¿Se reembolsa?">Sí, cuando la ley da ese derecho</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Cómo se pagan los reembolsos.</strong> Los reembolsos vuelven a la tarjeta con la que pagó. Los bancos pueden tardar hasta 10 días hábiles en mostrarlos.</li>
+<li><strong>Renovación.</strong> Su plan sigue hasta que usted cancele. Después de 12 pagos, el plan de 12 meses sigue mes a mes al mismo precio. Un plan anual se renueva por otro año al mismo precio, a menos que cancele al menos 30 días antes de que termine el año.</li>
+<li><strong>Recordatorio de renovación.</strong> Le escribimos por texto o correo entre 30 y 60 días antes de la fecha límite para cancelar un plan anual. Puede cancelar respondiendo.</li>
+<li><strong>Cambios de precio.</strong> Después de sus primeros 12 meses podemos cambiar su precio con 60 días de aviso por texto o correo. Puede cancelar antes de que empiece el precio nuevo sin nada extra que pagar. Un precio anual solo cambia en la renovación.</li>
+</ul>
+
+<h2>10. Su parte</h2>
+<p>Usted nos da lo que necesitamos para construir su página, y responde por lo que dice.</p>
+<ul>
+<li><strong>Información a tiempo.</strong> Usted envía fotos, precios, horario y demás información cuando se la pedimos.</li>
+<li><strong>Datos ciertos.</strong> Usted confirma que todo lo que aparece en su página es cierto: precios, horario, licencias, seguros y servicios.</li>
+<li><strong>Derechos sobre su contenido.</strong> Usted confirma que tiene derecho a usar cada foto, logo, reseña y texto que nos da.</li>
+<li><strong>Uso legal.</strong> Usted usa su página solo para su negocio legal.</li>
+<li><strong>Nuestro trabajo.</strong> Hasta que la página pase a ser suya según la sección 7, somos dueños de su diseño y su código, y usted tiene pleno uso de ella mientras su plan esté activo. Nuestras plantillas y herramientas siguen siendo nuestras.</li>
+</ul>
+
+<h2 id="exencion">11. Exención y liberación de responsabilidad</h2>
 <p>Al firmar, usted acepta estos límites de nuestra responsabilidad. Ninguno limita lo que la ley no permite limitar.</p>
 <ol>
 <li><strong>Sin garantía de resultados.</strong> No prometemos posiciones en Google, llamadas, citas ni ventas. Si algo que construimos falla, lo arreglamos sin costo.</li>
-<li><strong>Su contenido.</strong> Usted confirma que tiene derecho a usar cada foto, logo, reseña y texto que nos da, y que los datos de su página son ciertos: precios, horarios, licencias, seguros y servicios. Si alguien nos reclama por contenido que usted nos dio, usted cubre nuestros costos razonables.</li>
+<li><strong>Su contenido.</strong> Si alguien nos reclama por contenido que usted nos dio, usted cubre nuestros costos razonables.</li>
 <li><strong>Servicios de otras empresas.</strong> Su página depende de servicios que no controlamos, como el registrador del dominio, el hosting, Stripe, Google y los mapas. No somos responsables de sus fallas, cambios o decisiones, pero trabajamos para restablecer su página lo antes posible.</li>
 <li><strong>Sin pérdidas indirectas.</strong> Ninguna de las partes responde ante la otra por ganancias perdidas, negocio perdido u otras pérdidas indirectas, incluso mientras la página esté caída.</li>
-<li><strong>Límite.</strong> Nuestra responsabilidad total bajo este contrato se limita a lo que usted pagó en los últimos 3 meses.</li>
+<li><strong>Límite.</strong> Nuestra responsabilidad total bajo este contrato se limita a lo que usted pagó en los últimos 3 meses. Los reembolsos que este contrato promete son aparte de este límite.</li>
 <li><strong>Mostrar su página.</strong> Usted nos permite mostrar su página, el nombre de su negocio y su logo en nuestro portafolio y materiales de venta. Puede pedirnos que dejemos de hacerlo en cualquier momento, por texto o correo.</li>
 <li><strong>Liberación.</strong> Usted renuncia a los reclamos contra CoverSmart LLC y Killer Design que los puntos 1 a 5 excluyen. Esto no cubre daños que causemos a propósito o por negligencia grave, ni ningún reclamo al que la ley no permita renunciar.</li>
 </ol>
 
-<h2 id="firma">5. Cómo firma usted</h2>
+<h2 id="firma">12. Cómo firma usted</h2>
+<p>Pagar es su firma. Usted escribe su nombre completo al pagar y paga un plan, y eso vale igual que firmar en papel.</p>
 <ul>
-<li><strong>Pagar es su firma.</strong> Usted firma este contrato electrónicamente: escribe su nombre completo al pagar y paga un plan. Eso vale igual que firmar en papel.</li>
-<li><strong>Quién firma.</strong> Usted confirma que es dueño del negocio o que tiene su permiso para firmar por él.</li>
+<li><strong>Qué ve antes de pagar.</strong> La pantalla de pago muestra su plan, lo que paga hoy, lo que paga después, la regla de liquidación, la regla de propiedad y un enlace a este contrato. Usted marca una casilla para confirmar que lo leyó.</li>
 <li><strong>Registros electrónicos.</strong> Usted acepta recibir este contrato, sus recibos y nuestros avisos por texto o correo. Puede pedirnos una copia en cualquier momento.</li>
 <li><strong>Nuestro registro.</strong> Guardamos el nombre que escribió, su plan, la fecha y el pago como registro de su firma.</li>
 </ul>
-<p>Al escribir su nombre y pagar un plan, usted firma este contrato, incluida la exención y liberación de la sección 4.</p>
+<p>Al escribir su nombre y pagar un plan, usted firma este contrato, incluidas la regla de liquidación de la sección 4, la regla de propiedad de la sección 7 y la exención y liberación de la sección 11.</p>
+
+<h2>13. Condiciones por país</h2>
+<p>El país donde se factura su plan define la moneda, la ley y la versión de este contrato que rige.</p>
+<div class="tw"><table>
+<thead><tr>
+<th></th>
+<th>Estados Unidos</th>
+<th>Colombia</th>
+</tr></thead>
+<tbody>
+<tr>
+<td data-l="">Moneda</td>
+<td data-l="Estados Unidos">Dólares estadounidenses</td>
+<td data-l="Colombia">Pesos colombianos (COP)</td>
+</tr>
+<tr>
+<td data-l="">Formas de pago</td>
+<td data-l="Estados Unidos">Plan de 12 meses, mes a mes, anual</td>
+<td data-l="Colombia">Plan de 12 meses, anual</td>
+</tr>
+<tr>
+<td data-l="">Derecho de retracto</td>
+<td data-l="Estados Unidos">No hay</td>
+<td data-l="Colombia">5 días hábiles, cuando aplica la ley del consumidor</td>
+</tr>
+<tr>
+<td data-l="">Versión que rige</td>
+<td data-l="Estados Unidos">Inglés</td>
+<td data-l="Colombia">Español</td>
+</tr>
+<tr>
+<td data-l="">Ley</td>
+<td data-l="Estados Unidos">Illinois</td>
+<td data-l="Colombia">Colombia</td>
+</tr>
+<tr>
+<td data-l="">Dónde se resuelven las disputas</td>
+<td data-l="Estados Unidos">Cortes del condado de Cook, Illinois, incluida la de reclamos menores</td>
+<td data-l="Colombia">Primero conciliación, luego los jueces de su ciudad</td>
+</tr>
+</tbody></table></div>
+<p><strong>Estados Unidos</strong></p>
+<ul>
+<li><strong>Impuestos.</strong> Si algún impuesto sobre las ventas aplica a su plan, se muestra antes de que pague.</li>
+<li><strong>Firma electrónica.</strong> Su firma es válida según la ley federal E-SIGN y la Ley Uniforme de Transacciones Electrónicas de Illinois.</li>
+</ul>
+<p><strong>Colombia</strong></p>
+<ul>
+<li><strong>Plazo mínimo.</strong> Usted acepta de forma expresa el plazo mínimo de 12 meses a cambio de la instalación en $0, del precio de su plan y de que la página pase a ser suya después de 12 meses.</li>
+<li><strong>Derecho de retracto.</strong> Si la ley colombiana del consumidor le da este derecho, usted puede cancelar dentro de los 5 días hábiles siguientes a su primer pago y recibir ese pago de vuelta. Su página sale entonces de línea y sigue siendo nuestra.</li>
+<li><strong>Ley del consumidor.</strong> Si el Estatuto del Consumidor (Ley 1480 de 2011) le aplica, nada en este contrato le quita un derecho que esa ley le da.</li>
+<li><strong>Cargos del banco.</strong> Su tarjeta se cobra en pesos por una empresa de fuera de Colombia. Su banco puede sumar sus propios cargos o impuestos, y esos no son nuestros.</li>
+<li><strong>Datos personales.</strong> Usted nos autoriza a usar su nombre, teléfono, correo, datos del negocio y registro de pagos para prestar el servicio, cobrarle y contactarlo sobre su plan, según la Ley 1581 de 2012. Puede pedir conocer, corregir o eliminar sus datos en cualquier momento, por texto o correo.</li>
+<li><strong>Firma electrónica.</strong> Su firma es válida según la Ley 527 de 1999.</li>
+</ul>
+
+<h2>14. Condiciones generales</h2>
+<p>Estas aplican a todos los planes en los dos países.</p>
+<ul>
+<li><strong>Contrato completo.</strong> Este contrato y la página de planes del día en que pagó son todo el acuerdo. Nada de lo dicho en persona lo cambia, a menos que lo confirmemos por texto o correo.</li>
+<li><strong>Aviso por escrito.</strong> Un texto o un correo cuenta como aviso por escrito, enviado al número o a la dirección que hemos venido usando entre nosotros.</li>
+<li><strong>Cambios a este contrato.</strong> Podemos actualizarlo con 30 días de aviso. Un cambio no le aplica durante sus primeros 12 meses ni durante un año que ya pagó, a menos que sea a su favor.</li>
+<li><strong>Primero hablamos.</strong> Antes de cualquier reclamo, cada parte le da a la otra 30 días, por escrito, para arreglar el problema.</li>
+<li><strong>Cosas fuera de nuestro control.</strong> Ninguna de las partes responde por retrasos causados por hechos que no puede controlar, como fallas de otras empresas o desastres. Si uno dura más de 30 días, cualquiera de las partes puede terminar el plan sin nada más que pagar.</li>
+<li><strong>Si una parte no es válida.</strong> El resto sigue aplicando. Si un juez encuentra que un monto de este contrato es demasiado alto, se reduce al monto más alto que la ley permita.</li>
+<li><strong>Tiempo extra.</strong> Si le damos tiempo extra o dejamos pasar algo una vez, el contrato no cambia.</li>
+<li><strong>Cesión por nuestra parte.</strong> Podemos ceder este contrato a una empresa que asuma el servicio en las mismas condiciones.</li>
+<li><strong>Su información.</strong> Usamos sus datos de contacto y de pago solo para prestar el servicio, cobrarle y contactarlo sobre su plan. No los vendemos. El número de su tarjeta lo guarda Stripe, no nosotros.</li>
+<li><strong>Qué sigue después de la terminación.</strong> Los montos que se deban, las secciones 7 y 11 y esta sección siguen vigentes después de que termine su plan.</li>
+</ul>
+<p><strong>Contacto.</strong> Killer Design, una empresa de CoverSmart LLC. Escríbanos por texto o correo al número y a la dirección que aparecen en su recibo.</p>
 </section>
 </main>
 </body>
