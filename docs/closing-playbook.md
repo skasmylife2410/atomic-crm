@@ -6,7 +6,7 @@ For one person selling door-to-door around 60638, working from a phone. Plans ar
 
 The preview is already built, so the only thing left to sell is the decision. Keep the gap between "yes" and "paid" under five minutes and never leave with "I'll send you something".
 
-**Lead with Professional on the 12-month plan ($79/mo, $0 setup).** It is the smallest decision an owner can make at the counter: nothing today but the first month, and if they leave early they pay only the unused part of the setup fee. Offer **Starter ($39/mo)** as the single alternative when price is the worry. Two options, never four. Bring up Premium only when they ask for online booking or ordering, a promo video or photos, and month to month or yearly only when they ask about commitment or paying once.
+**Lead with Professional on the 12-month plan ($79/mo, $0 setup).** It is the smallest decision an owner can make at the counter: nothing today but the first month, and after 12 payments the website is theirs. If they leave early they settle up at the yearly price (the yearly price minus what they have paid, nothing after the 10th payment) and the website stays ours. Offer **Starter ($39/mo)** as the single alternative when price is the worry. Two options, never four. Bring up Premium only when they ask for online booking or ordering, a promo video or photos, and month to month or yearly only when they ask about commitment or paying once.
 
 ### The six steps
 
@@ -29,7 +29,7 @@ The preview is already built, so the only thing left to sell is the decision. Ke
 
 - **"Let me think about it."** "Of course. The preview stays at this link for seven days. What would need to change for you to say yes today?" Fix the small thing on the spot if you can. Otherwise pick a day and hour ("Thursday at 10?") and log it as Follow up. Never leave with "I'll come by sometime".
 - **"I need to ask my partner."** "Let's send it to them right now." Share the preview from the Websites tab to the partner's phone while you stand there, then "When do you two talk? I'll text you Wednesday morning." If the partner is in the back, ask to show them now.
-- **"It's too expensive."** Find out which number hurts. Monthly: "Starter is $39 a month, still in English and Spanish on your own domain." The 12 months: "Then go month to month: a one-time $199 setup, and you can cancel any time with 30 days' notice." Then reframe: "$79 a month is under $3 a day, less than one customer a month." Do not discount below the plans; if it is still no, log Not interested with the reason.
+- **"It's too expensive."** Find out which number hurts. Monthly: "Starter is $39 a month, still in English and Spanish on your own domain." The 12 months: "Then go month to month: a one-time $199 setup, and you can cancel any time with 30 days' notice." Say the trade-off plainly: on month to month the website stays ours, and they can switch to the 12-month plan whenever they want to own it. Then reframe: "$79 a month is under $3 a day, less than one customer a month." Do not discount below the plans; if it is still no, log Not interested with the reason.
 
 Spanish: "Claro, la vista previa se queda en este enlace siete días. ¿Qué tendría que cambiar para decir sí hoy?" / "Mandémoselo a su socio ahora mismo." / "$79 al mes son menos de $3 al día, menos de un cliente al mes."
 
@@ -41,11 +41,11 @@ Spanish: "Claro, la vista previa se queda en este enlace siete días. ¿Qué ten
 
 **The page must say:**
 
-- Included: up to N pages, hosting, SSL, mobile layout, one forwarding email address, small updates (hours, prices, photos). New pages or redesigns quoted separately.
-- Price: setup fee (month to month only) today; monthly fee, or the yearly fee on a yearly plan, charged by card through Stripe; price changes with 30 days' notice.
-- Failed payment: site stays up 10 days, then paused until paid.
-- Ownership: the client owns the domain and everything they give you (text, logo, photos). Killer Design owns the design and code and licenses it while the plan is active.
-- Cancellation (as in the agreement on the site, /agreement): 30 days' notice by text or email. 12-month plan: leaving early means paying only the unused part of the setup fee. Month to month: nothing extra. Yearly: the paid year is not refunded and the site stays up until it ends. Domain handed over (unlock + authorization code) within 10 days of request; if registered less than 60 days ago, ICANN rules delay the transfer until day 60.
+- Included: up to N pages, hosting, SSL, mobile layout, one forwarding email address, and the plan's changes every month: 1 on Starter and 2 on Professional (done within 5 business days), same-week changes on Premium. A change updates something already on the site (text, prices or a menu, hours, phone or address, up to 5 photos, a notice, up to 5 reviews). Included changes never cost extra; an extra one is $25, and new pages, sections, features or redesigns are quoted first.
+- Price: setup fee (month to month only) today; monthly fee, or the yearly fee on a yearly plan, charged by card through Stripe. The setup fee is charged once and never again while the plan is active. The price is locked for the first 12 months; after that, changes need 60 days' notice.
+- Failed payment: the card is retried; the site may be paused after 15 days and the plan ends after 45, as if they had cancelled that day. No late fee.
+- Ownership: the client always owns the domain and everything they give you (text, logo, photos). The website itself becomes theirs once they finish 12 months on the 12-month or yearly plan. If they cancel before that, or on month to month, it stays ours and goes offline when the plan ends.
+- Cancellation (as in the agreement on the site, /agreement): by text or email, never through a form. 12-month plan: they settle up at the yearly price, which is the yearly price minus the monthly payments already made (nothing after the 10th payment), and the site stays online until month 12. Month to month: 30 days' notice, nothing extra. Yearly: the paid year is not refunded and the site stays up until it ends. Payments already made are never refunded for an early cancellation. Moving up a plan is never a cancellation: no settle-up, and on month to month they pay only the difference between the two setup fees. Domain handed over (unlock + authorization code) within 5 business days of request; if registered less than 60 days ago, ICANN rules delay the transfer until day 60.
 - Hosting on Cloudflare, best-effort uptime, no promise of Google rankings. Support by text or WhatsApp, reply within one business day.
 
 Sources: https://docs.stripe.com/payment-links/customize, https://docs.stripe.com/payments/checkout/customization/policies, https://www.signwell.com/pricing, https://www.docuseal.com/pricing
@@ -130,7 +130,7 @@ A Google Doc template, duplicated per client, exported to PDF or published as a 
 - Live address with a QR code, and the `www` version.
 - Their new email address and where it arrives ("in your Gmail").
 - What the plan includes and how to request a change (your number; hours and prices same day).
-- Billing: amount, day of the month, "receipts come from Stripe with Killer Design on them", and the customer portal link to update the card or cancel.
+- Billing: amount, day of the month, "receipts come from Stripe with Killer Design on them", and the customer portal link to update the card. To cancel they text or email you, so the rules above apply.
 - Their Google review link and a sentence to text customers.
 - The 30-day check-in date.
 
@@ -139,7 +139,7 @@ A Google Doc template, duplicated per client, exported to PDF or published as a 
 - **Branding:** Settings > Branding: icon and logo, brand color (receipts, invoices, portal), accent color (email and page backgrounds). This styles checkout, payment links, receipts, invoices and the portal at once.
 - **Public details:** Settings > Business > Public details: name "Killer Design", support phone and email, statement descriptor so the card statement reads KILLER DESIGN, and the terms of service URL that enables the checkbox from section 1.
 - **Receipts:** Settings > Business > Customer emails > Successful payments on (and Refunds). Settings > Billing > Subscriptions and emails: renewal, failed-payment and card-expiring emails on, and Subscription management on so those emails carry a manage link.
-- **Customer portal:** Settings > Billing > Customer portal > Activate link. Customers enter their email, Stripe sends a login link, and they can update the card, see invoices and cancel. Put the link on the welcome page. It comes with Billing, which already runs your subscriptions.
+- **Customer portal:** Settings > Billing > Customer portal > Activate link. Customers enter their email, Stripe sends a login link, and they can update the card and see invoices. Turn off "Cancel subscriptions" in the portal settings: cancelling goes by text or email, so the settle-up and ownership rules in the agreement apply. Put the link on the welcome page. It comes with Billing, which already runs your subscriptions.
 - **Invoicing:** every subscription payment produces an invoice and receipt automatically, sent by Stripe and recorded in the CRM by the webhook. Avoid cash and Zelle; if someone insists, create a one-off invoice in Stripe so the CRM still sees it.
 
 ### 30-day check-in

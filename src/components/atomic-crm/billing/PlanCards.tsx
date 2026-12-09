@@ -18,7 +18,7 @@ const PLAN_QUERY = {
 
 const LIST_NOTE: Record<PriceListId, string> = {
   main: "One link with every plan. They pick one and sign by paying.",
-  co: "The same plans, cheaper, in Colombian pesos and sent in Spanish. 12 months or yearly only: no month to month, no cancelling.",
+  co: "The same plans, cheaper, in Colombian pesos and sent in Spanish. 12 months or yearly only, no month to month. Leaving early means settling up at the yearly price.",
 };
 
 export const PlanCards = ({ dealId }: { dealId?: Identifier }) => {
