@@ -6,7 +6,7 @@ import type {
 } from "ra-core";
 import { CustomRoutes, localStorageStore, Resource } from "ra-core";
 import { useEffect, useMemo } from "react";
-import { Route } from "react-router";
+import { Navigate, Route } from "react-router";
 import { QueryClient } from "@tanstack/react-query";
 import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
@@ -67,9 +67,7 @@ import { ContactListMobile } from "../contacts/ContactList.tsx";
 import { ContactShow } from "../contacts/ContactShow.tsx";
 import { CompanyShow } from "../companies/CompanyShow.tsx";
 import { NoteShowPage } from "../notes/NoteShowPage.tsx";
-import { MoreMenuMobile } from "../mobile/MoreMenuMobile";
 import { UsersListMobile } from "../mobile/UsersListMobile";
-import { PipelineMobile } from "../mobile/PipelineMobile";
 import { ProspectListMobile } from "../mobile/ProspectListMobile";
 
 const defaultStore = localStorageStore(undefined, "CRM");
@@ -364,7 +362,7 @@ const MobileAdmin = (
           <Route path={ChangelogPage.path} element={<ChangelogPage />} />
           <Route path={PlaybookPage.path} element={<PlaybookPage />} />
           <Route path={AgentsPage.path} element={<AgentsPage />} />
-          <Route path={MoreMenuMobile.path} element={<MoreMenuMobile />} />
+          <Route path="/more" element={<Navigate to="/" replace />} />
           <Route
             path={`${OptionsPageMobile.path}/:category?`}
             element={<OptionsPageMobile />}
@@ -383,7 +381,10 @@ const MobileAdmin = (
           list={ProspectListMobile}
           show={CompanyShow}
         />
-        <Resource name="deals" list={PipelineMobile} />
+        <Resource
+          name="deals"
+          list={() => <Navigate to="/companies" replace />}
+        />
         <Resource name="deal_notes" />
         <Resource name="tasks" list={MobileTasksList} />
         <Resource name="websites" list={WebsiteListMobile} />

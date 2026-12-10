@@ -20,7 +20,7 @@ export const UsersListMobile = () => {
   return (
     <>
       <MobileHeader>
-        <MobileBackButton to="/more" />
+        <MobileBackButton to="/" />
         <h1 className="flex-1 text-xl font-semibold">Users</h1>
       </MobileHeader>
       <MobileContent>

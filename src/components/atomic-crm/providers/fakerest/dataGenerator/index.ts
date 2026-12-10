@@ -1,4 +1,5 @@
 import { generateAgentRequests } from "./agentRequests";
+import { generateBillingPlans } from "./billingPlans";
 import { generateCompanies } from "./companies";
 import { generateContactNotes } from "./contactNotes";
 import { generateContacts } from "./contacts";
@@ -27,6 +28,7 @@ export default (): Db => {
   db.tasks = generateTasks(db);
   db.websites = generateWebsites(db);
   db.payments = generatePayments(db);
+  db.billing_plans = generateBillingPlans();
   db.configuration = [
     {
       id: 1,

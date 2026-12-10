@@ -5,7 +5,7 @@ import { DashboardActivityLog } from "./DashboardActivityLog";
 import { todayLabel } from "./dashboardData";
 import { DashboardStats } from "./DashboardStats";
 import { FollowUpsPanel } from "./FollowUpsPanel";
-import { PipelineSummary } from "./PipelineSummary";
+import { SendToday } from "./SendToday";
 import { SmartLists } from "./SmartLists";
 
 const Wrapper = ({ children }: { children: React.ReactNode }) => {
@@ -32,14 +32,17 @@ const Wrapper = ({ children }: { children: React.ReactNode }) => {
   );
 };
 
+/** Today on the phone, in the order to work it: send, call, follow up. The stages live in Prospects. */
 export const MobileDashboard = () => (
   <Wrapper>
     <div className="flex flex-col gap-6">
-      <p className="text-sm text-muted-foreground">Today · {todayLabel()}</p>
-      <DashboardStats />
-      <FollowUpsPanel />
+      <div className="flex flex-col gap-1">
+        <p className="text-sm text-muted-foreground">Today · {todayLabel()}</p>
+        <DashboardStats />
+      </div>
+      <SendToday />
       <SmartLists />
-      <PipelineSummary />
+      <FollowUpsPanel />
       <DashboardActivityLog />
     </div>
   </Wrapper>

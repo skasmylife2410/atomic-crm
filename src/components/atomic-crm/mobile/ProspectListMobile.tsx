@@ -1,14 +1,15 @@
-import { ChevronRight, Search, SlidersHorizontal } from "lucide-react";
+import {
+  Mail,
+  MessageSquare,
+  Plus,
+  Search,
+  SlidersHorizontal,
+} from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router";
 import { Confirm } from "@/components/admin/confirm";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-import { CallButton } from "../calling/CallButton";
-import { CallMark, WebsiteMark } from "../calling/CallMarks";
-import { MobileContent } from "../layout/MobileContent";
-import MobileHeader from "../layout/MobileHeader";
 import { EmailBusinessesDialog } from "../companies/EmailBusinessesDialog";
 import { ProspectFilters } from "../companies/ProspectFilters";
 import {
@@ -16,51 +17,74 @@ import {
   type ProspectFilter,
 } from "../companies/prospectFilters";
 import { useAddToPipeline } from "../deals/useAddToPipeline";
+import { TextBusinessesDialog } from "../interactions/TextBusinessesDialog";
+import { MobileContent } from "../layout/MobileContent";
+import MobileHeader from "../layout/MobileHeader";
 import { LEAD_STATUSES, byLeadStatus } from "../leads/leadStatus";
-import { LeadDot } from "../leads/LeadStatusPicker";
-import type { Company, LeadStatus } from "../types";
-import { PriorityMark } from "./PriorityMark";
-import { priorityOf, summaryOf } from "./priority";
 import { useConfigurationContext } from "../root/ConfigurationContext";
-import { useStageLabel } from "./StageLabel";
-import { useProspects } from "./useProspects";
+import { useSendBoard } from "../send/useSendBoard";
+import type { Company, LeadStatus } from "../types";
+import { ProspectRow } from "./ProspectRow";
 
-type Filter = "all" | LeadStatus | "unrated";
-const FILTERS: { value: Filter; label: string }[] = [
-  { value: "all", label: "All" },
+const CHIP = "shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium";
+const CHIP_ON = "border-foreground bg-foreground text-background";
+
+type Heat = "all" | LeadStatus | "unrated";
+const HEATS: { value: Heat; label: string }[] = [
+  { value: "all", label: "Any rating" },
   ...LEAD_STATUSES.map((s) => ({ value: s.value, label: s.label })),
   { value: "unrated", label: "Not rated" },
 ];
 
-const matches = (c: Company, f: Filter): boolean =>
-  f === "all" || (f === "unrated" ? !c.lead_status : c.lead_status === f);
+const hasHeat = (c: Company, heat: Heat): boolean =>
+  heat === "all" ||
+  (heat === "unrated" ? !c.lead_status : c.lead_status === heat);
 
+const ALL_STAGES = "all";
+
+/**
+ * Every business in one list, filtered by where it stands in the pipeline.
+ * A business that has no card yet counts in the first stage.
+ */
 export const ProspectListMobile = () => {
-  const { companies, dealByCompany, isPending } = useProspects();
-  const stageLabel = useStageLabel();
-  const { homeZipcode } = useConfigurationContext();
-  const [filter, setFilter] = useState<Filter>("all");
+  const { others, ready, waiting, paid, byCompany, isPending } = useSendBoard();
+  const { homeZipcode, dealStages } = useConfigurationContext();
+  const firstStageValue = dealStages[0]?.value ?? "";
+  const [stage, setStage] = useState<string>(ALL_STAGES);
+  const [heat, setHeat] = useState<Heat>("all");
   const [query, setQuery] = useState("");
   const [more, setMore] = useState<ProspectFilter>({});
   const [showMore, setShowMore] = useState(false);
-  const moreCount = Object.values(more).filter((v) => v !== undefined).length;
+  const moreCount =
+    Object.values(more).filter((v) => v !== undefined).length +
+    (heat === "all" ? 0 : 1);
   const { addToPipeline, isPending: isAdding, firstStage } = useAddToPipeline();
   const [confirmAdd, setConfirmAdd] = useState(false);
-  const [emailing, setEmailing] = useState(false);
+  const [reaching, setReaching] = useState<"email" | "text" | null>(null);
 
-  const inRange = companies.filter((c) =>
-    matchesProspectFilter(c, more, homeZipcode),
+  // The board keeps the businesses in research-priority order within each group.
+  const companies = [...ready, ...waiting, ...others, ...paid].map(
+    (business) => business.company,
   );
-  const counts = Object.fromEntries(
-    FILTERS.map((f) => [
-      f.value,
-      inRange.filter((c) => matches(c, f.value)).length,
-    ]),
+  const stageOf = (c: Company) =>
+    byCompany.get(c.id)?.deal?.stage ?? firstStageValue;
+  // Most businesses sit in the first stage, so a row only names its stage
+  // once the business has moved on, and not when the list shows one stage.
+  const stageNote = (c: Company) => {
+    const value = stageOf(c);
+    if (stage !== ALL_STAGES || value === firstStageValue) return undefined;
+    return dealStages.find((s) => s.value === value)?.label;
+  };
+
+  const inRange = companies.filter(
+    (c) => matchesProspectFilter(c, more, homeZipcode) && hasHeat(c, heat),
   );
+  const countIn = (value: string) =>
+    inRange.filter((c) => stageOf(c) === value).length;
   const q = query.trim().toLowerCase();
   const visible = inRange.filter(
     (c) =>
-      matches(c, filter) &&
+      (stage === ALL_STAGES || stageOf(c) === stage) &&
       (!q ||
         c.name.toLowerCase().includes(q) ||
         (c.address ?? "").toLowerCase().includes(q) ||
@@ -68,7 +92,7 @@ export const ProspectListMobile = () => {
   );
   // Stable sort keeps the research priority order inside each lead status.
   visible.sort(byLeadStatus);
-  const newcomers = visible.filter((c) => !dealByCompany.has(c.id));
+  const newcomers = visible.filter((c) => !byCompany.get(c.id)?.deal);
 
   return (
     <>
@@ -87,14 +111,19 @@ export const ProspectListMobile = () => {
             className="h-11 w-full rounded-lg border border-input bg-background pl-9 pr-3 text-base"
           />
         </label>
-        <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1">
+        <div
+          role="group"
+          aria-label="Stage"
+          className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1"
+        >
           <button
             type="button"
             onClick={() => setShowMore((value) => !value)}
             aria-expanded={showMore}
             aria-label="More filters"
             className={cn(
-              "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium",
+              CHIP,
+              "inline-flex items-center gap-1.5",
               moreCount > 0 ? "border-foreground" : "border-border",
             )}
           >
@@ -103,54 +132,91 @@ export const ProspectListMobile = () => {
               <span className="tabular-nums">{moreCount}</span>
             ) : null}
           </button>
-          {FILTERS.map((f) => (
+          {[{ value: ALL_STAGES, label: "All" }, ...dealStages].map((s) => (
             <button
-              key={f.value}
+              key={s.value}
               type="button"
-              onClick={() => setFilter(f.value)}
-              aria-pressed={filter === f.value}
+              onClick={() => setStage(s.value)}
+              aria-pressed={stage === s.value}
               className={cn(
-                "shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium",
-                filter === f.value
-                  ? "border-foreground bg-foreground text-background"
-                  : "border-border",
+                CHIP,
+                stage === s.value ? CHIP_ON : "border-border",
               )}
             >
-              {f.label}{" "}
-              <span className="tabular-nums opacity-70">{counts[f.value]}</span>
+              {s.label}{" "}
+              <span className="tabular-nums opacity-70">
+                {s.value === ALL_STAGES ? inRange.length : countIn(s.value)}
+              </span>
             </button>
           ))}
         </div>
         {showMore ? (
-          <div className="mb-3">
+          <div className="mb-3 flex flex-col gap-2">
+            <div
+              role="group"
+              aria-label="Lead rating"
+              className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1"
+            >
+              {HEATS.map((h) => (
+                <button
+                  key={h.value}
+                  type="button"
+                  onClick={() => setHeat(h.value)}
+                  aria-pressed={heat === h.value}
+                  className={cn(
+                    CHIP,
+                    heat === h.value ? CHIP_ON : "border-border",
+                  )}
+                >
+                  {h.label}
+                </button>
+              ))}
+            </div>
             <ProspectFilters filter={more} onChange={setMore} />
           </div>
         ) : null}
         {visible.length > 0 ? (
-          <div className="mb-3 grid grid-cols-2 gap-2">
-            <Button
-              variant="outline"
-              className="h-11"
-              disabled={newcomers.length === 0}
-              onClick={() => setConfirmAdd(true)}
-            >
-              {newcomers.length > 0
-                ? `Add ${newcomers.length} to pipeline`
-                : "All in pipeline"}
-            </Button>
-            <Button
-              variant="outline"
-              className="h-11"
-              onClick={() => setEmailing(true)}
-            >
-              Email {visible.length}
-            </Button>
+          <div className="mb-3 flex flex-col gap-2">
+            <div className="grid grid-cols-2 gap-2">
+              <Button
+                variant="outline"
+                className="h-11"
+                onClick={() => setReaching("text")}
+              >
+                <MessageSquare />
+                Text {visible.length}
+              </Button>
+              <Button
+                variant="outline"
+                className="h-11"
+                onClick={() => setReaching("email")}
+              >
+                <Mail />
+                Email {visible.length}
+              </Button>
+            </div>
+            {newcomers.length > 0 ? (
+              <Button
+                variant="ghost"
+                size="sm"
+                className="h-9 self-start px-2 text-muted-foreground"
+                onClick={() => setConfirmAdd(true)}
+              >
+                <Plus />
+                Add {newcomers.length} to pipeline
+              </Button>
+            ) : null}
           </div>
         ) : null}
+        <TextBusinessesDialog
+          companies={visible}
+          open={reaching === "text"}
+          onClose={() => setReaching(null)}
+        />
         <EmailBusinessesDialog
           companies={visible}
-          open={emailing}
-          onClose={() => setEmailing(false)}
+          open={reaching === "email"}
+          onClose={() => setReaching(null)}
         />
         <Confirm
           isOpen={confirmAdd}
@@ -170,41 +236,14 @@ export const ProspectListMobile = () => {
           </p>
         ) : (
           <ul className="divide-y divide-border">
-            {visible.map((company) => {
-              const deal = dealByCompany.get(company.id);
-              return (
-                <li key={company.id} className="flex items-center gap-2 py-3">
-                  <Link
-                    to={`/companies/${company.id}/show`}
-                    className="flex min-w-0 flex-1 items-center gap-2"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2">
-                        <span className="truncate font-medium">
-                          {company.name}
-                        </span>
-                      </div>
-                      <div className="truncate text-xs text-muted-foreground">
-                        {summaryOf(company) || company.city}
-                      </div>
-                      <div className="mt-1 flex items-center gap-3 overflow-hidden whitespace-nowrap">
-                        <LeadDot status={company.lead_status} />
-                        <PriorityMark priority={priorityOf(company)} />
-                        <WebsiteMark company={company} />
-                        <CallMark company={company} />
-                        {deal ? (
-                          <span className="truncate text-xs text-muted-foreground">
-                            {stageLabel(deal.stage)}
-                          </span>
-                        ) : null}
-                      </div>
-                    </div>
-                    <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
-                  </Link>
-                  <CallButton company={company} />
-                </li>
-              );
-            })}
+            {visible.map((company) => (
+              <ProspectRow
+                key={company.id}
+                company={company}
+                stage={stageNote(company)}
+                isDemoReady={byCompany.get(company.id)?.status === "ready"}
+              />
+            ))}
           </ul>
         )}
       </MobileContent>

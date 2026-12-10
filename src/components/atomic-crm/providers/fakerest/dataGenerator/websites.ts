@@ -15,6 +15,17 @@ const statuses: WebsiteStatus[] = [
   "archived",
 ];
 
+// A demo built for a business lives on the demo host, which is what makes it
+// sendable with plans: see previewSlug.
+const demoUrl = (businessName: string) => {
+  const slug = businessName
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 40);
+  return `https://${slug || "demo"}-demo.skasmylife2410.workers.dev`;
+};
+
 export const generateWebsites = (db: Db): Website[] => {
   const agencySite: Website = {
     id: 0,
@@ -33,7 +44,10 @@ export const generateWebsites = (db: Db): Website[] => {
       return {
         id: index + 1,
         name: `${company.name} ${kind === "client" ? "website" : "sample"}`,
-        url: company.website || "https://example.com",
+        url:
+          kind === "sample"
+            ? demoUrl(company.name)
+            : company.website || "https://example.com",
         kind,
         status: random.arrayElement(statuses),
         company_id: company.id,

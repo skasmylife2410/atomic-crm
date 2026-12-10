@@ -13,6 +13,7 @@ import {
 } from "./optionCatalog";
 import { OptionCategoryView } from "./OptionCategoryView";
 import { OptionFolderGrid, OptionFolderList } from "./OptionFolders";
+import { WebsiteTabs } from "../websites/WebsiteTabs";
 
 const INTRO =
   "Website ideas by type of business. Our own work, real sites and concept mockups are kept apart.";
@@ -39,7 +40,7 @@ export const OptionsPage = () => {
                 to={OptionsPage.path}
                 className="underline-offset-2 hover:text-foreground hover:underline"
               >
-                Options
+                Ideas
               </Link>
               <ChevronRight className="size-3.5" aria-hidden="true" />
             </nav>
@@ -54,10 +55,9 @@ export const OptionsPage = () => {
         </>
       ) : (
         <>
-          <div className="flex flex-col gap-1">
-            <h1 className="text-2xl font-semibold tracking-tight">Options</h1>
-            <p className="text-sm text-muted-foreground">{INTRO}</p>
-          </div>
+          <h1 className="text-2xl font-semibold tracking-tight">Websites</h1>
+          <WebsiteTabs active="ideas" />
+          <p className="text-sm text-muted-foreground">{INTRO}</p>
           <OptionFolderGrid />
         </>
       )}
@@ -75,12 +75,13 @@ export const OptionsPageMobile = () => {
         <div className="flex min-w-0 flex-1 items-center gap-2">
           {category ? <MobileBackButton to={OptionsPage.path} /> : null}
           <h1 className="min-w-0 truncate text-xl font-semibold">
-            {category ? category.name : "Options"}
+            {category ? category.name : "Websites"}
           </h1>
         </div>
       </MobileHeader>
       <MobileContent>
         <div className="flex flex-col gap-4">
+          {category ? null : <WebsiteTabs active="ideas" />}
           <p className="text-sm text-muted-foreground">
             {category ? categorySummary(category) : INTRO}
           </p>

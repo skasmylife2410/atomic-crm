@@ -49,9 +49,43 @@ const data = {
   ],
 };
 
-const renderProspects = () =>
+// The same three businesses further along: a demo built for the salon, and the
+// barber already sent a proposal.
+const pipelineData = {
+  ...data,
+  companies: [
+    { ...data.companies[0], lead_status: "green" as const },
+    data.companies[1],
+    data.companies[2],
+  ],
+  deals: [
+    ...data.deals,
+    buildDeal({
+      id: 2,
+      company_id: 3,
+      name: "Loop Barbers",
+      stage: "proposal-sent",
+    }),
+  ],
+  websites: [
+    {
+      id: 1,
+      name: "Glam Nails demo",
+      url: "https://glam-nails.skasmylife2410.workers.dev",
+      kind: "sample" as const,
+      status: "preview" as const,
+      company_id: 1,
+      created_at: "2026-12-01T10:00:00.000Z",
+    },
+  ],
+};
+
+const renderProspects = (
+  db: typeof data | typeof pipelineData = data,
+  entry = "/companies",
+) =>
   render(
-    <StoryWrapper initialEntries={["/companies"]} data={data}>
+    <StoryWrapper initialEntries={[entry]} data={db}>
       {null}
     </StoryWrapper>,
   );
@@ -131,8 +165,88 @@ describe("Prospects on a phone", () => {
       .element(screen.getByText("2 added to the pipeline"))
       .toBeVisible();
     await expect
-      .element(screen.getByRole("button", { name: "All in pipeline" }))
-      .toBeDisabled();
+      .element(screen.getByRole("button", { name: /to pipeline$/ }))
+      .not.toBeInTheDocument();
+  });
+
+  it("shows where each business stands and narrows the list to one stage", async () => {
+    // Arrange
+    const screen = await renderProspects(pipelineData);
+    const stages = screen.getByRole("group", { name: "Stage" });
+    await expect.element(screen.getByText("Demo ready")).toBeVisible();
+
+    // Assert: a business with no card yet counts in the first stage.
+    await expect
+      .element(stages.getByRole("button", { name: "All 3" }))
+      .toBeVisible();
+    await expect
+      .element(stages.getByRole("button", { name: "Opportunity 2" }))
+      .toBeVisible();
+
+    // Act
+    await stages.getByRole("button", { name: "Proposal Sent 1" }).click();
+
+    // Assert
+    await expect.element(screen.getByText("Loop Barbers")).toBeVisible();
+    expect(screen.getByText("Glam Nails").query()).toBeNull();
+    expect(screen.getByText("Rosa's Bakery").query()).toBeNull();
+  });
+
+  it("opens the same list where the pipeline used to be", async () => {
+    // Act
+    const screen = await renderProspects(pipelineData, "/deals");
+
+    // Assert
+    await expect
+      .element(screen.getByRole("heading", { level: 1, name: "Prospects" }))
+      .toBeVisible();
+    await expect
+      .element(screen.getByRole("group", { name: "Stage" }))
+      .toBeVisible();
+    await expect.element(screen.getByText("Loop Barbers")).toBeVisible();
+  });
+
+  it("keeps the lead rating under More filters", async () => {
+    // Arrange
+    const screen = await renderProspects(pipelineData);
+    await expect.element(screen.getByText("Loop Barbers")).toBeVisible();
+
+    // Act
+    await screen.getByRole("button", { name: "More filters" }).click();
+    await screen
+      .getByRole("group", { name: "Lead rating" })
+      .getByRole("button", { name: "Green" })
+      .click();
+
+    // Assert
+    await expect.element(screen.getByText("Glam Nails")).toBeVisible();
+    expect(screen.getByText("Loop Barbers").query()).toBeNull();
+  });
+
+  it("texts the listed businesses one at a time, leaving out do-not-call numbers", async () => {
+    // Arrange
+    const screen = await renderProspects();
+
+    // Act
+    await screen.getByRole("button", { name: "Text 3" }).click();
+
+    // Assert: the bakery must not be called, so it is not texted either.
+    await expect
+      .element(screen.getByRole("heading", { name: "Text 2 businesses" }))
+      .toBeVisible();
+    await expect
+      .element(
+        screen.getByText("1 must not be called, so not texted either.", {
+          exact: false,
+        }),
+      )
+      .toBeVisible();
+    await expect
+      .element(screen.getByRole("link", { name: "Text Glam Nails" }))
+      .toHaveAttribute(
+        "href",
+        expect.stringContaining("sms:7735550001?&body=Hi%20Glam%20Nails"),
+      );
   });
 
   it("emails the listed businesses that have an address, in BCC", async () => {

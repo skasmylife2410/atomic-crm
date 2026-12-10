@@ -5,6 +5,7 @@ import { buildCompany, buildDeal, StoryWrapper } from "@/test/StoryWrapper";
 
 import type { Task } from "../types";
 import { Dashboard } from "./Dashboard";
+import { MobileDashboard } from "./MobileDashboard";
 
 const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
 
@@ -26,6 +27,17 @@ const data = {
   ],
   deals: [buildDeal({ id: 1, company_id: 1, name: "Glam Nails site" })],
   tasks: [followUp],
+  websites: [
+    {
+      id: 1,
+      name: "Glam Nails demo",
+      url: "https://glam-nails.skasmylife2410.workers.dev",
+      kind: "sample" as const,
+      status: "preview" as const,
+      company_id: 1,
+      created_at: "2026-12-01T10:00:00.000Z",
+    },
+  ],
 };
 
 const renderDashboard = () =>
@@ -75,5 +87,42 @@ describe("Dashboard", () => {
     await expect
       .element(lists.getByRole("link", { name: "Call Rosa's Bakery" }))
       .not.toBeInTheDocument();
+  });
+
+  it("puts the demos that are built and not sent on top, one tap from sending", async () => {
+    // Arrange
+    const screen = await renderDashboard();
+    await expect
+      .element(screen.getByRole("heading", { name: /Demo ready, not sent/ }))
+      .toBeVisible();
+
+    // Act
+    await screen.getByRole("button", { name: "Send to Glam Nails" }).click();
+
+    // Assert
+    await expect
+      .element(screen.getByRole("heading", { name: "Send to Glam Nails" }))
+      .toBeVisible();
+  });
+
+  it("sums the day up in one line on a phone, above what to send", async () => {
+    // Arrange
+    await page.viewport(393, 852);
+
+    // Act
+    const screen = await render(
+      <StoryWrapper data={data}>
+        <MobileDashboard />
+      </StoryWrapper>,
+    );
+
+    // Assert
+    await expect
+      .element(screen.getByRole("link", { name: "1 due" }))
+      .toHaveAttribute("href", "/tasks");
+    await expect.element(screen.getByText(/\(1 overdue\)/)).toBeVisible();
+    await expect
+      .element(screen.getByRole("button", { name: "Send to Glam Nails" }))
+      .toBeVisible();
   });
 });

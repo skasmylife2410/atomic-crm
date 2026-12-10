@@ -48,6 +48,7 @@ const baseSale: Sale = {
 export const createCrmDb = (overrides: Partial<Db> = {}): Db =>
   ({
     agent_requests: [],
+    billing_plans: [],
     companies: [],
     configuration: [{ config: {}, id: 1 }],
     contact_notes: [],
@@ -154,6 +155,7 @@ export const buildDealWithRequiredFieldsOnly = (
 export const StoryWrapper = ({
   authProvider: authProviderOverrides,
   children,
+  chrome,
   data,
   dataProvider: dataProviderOverrides,
   initialEntries,
@@ -161,6 +163,8 @@ export const StoryWrapper = ({
 }: {
   authProvider?: Partial<AuthProvider>;
   children: ReactNode;
+  /** Navigation to render around the page, e.g. the phone's bottom bar. The app layouts need a data router, so tests pass the piece they exercise. */
+  chrome?: ReactNode;
   data?: Partial<Db>;
   dataProvider?: Partial<ReturnType<typeof createDataProvider>>;
   initialEntries?: string[];
@@ -203,6 +207,7 @@ export const StoryWrapper = ({
         layout={({ children }) => (
           <DataImportProvider>
             {children}
+            {chrome}
             <Notification />
           </DataImportProvider>
         )}

@@ -91,7 +91,7 @@ export const AgentsPage = () => {
     return (
       <>
         <MobileHeader>
-          <MobileBackButton to="/more" />
+          <MobileBackButton to="/" />
           <div className="flex min-w-0 flex-1">
             <h1 className="text-xl font-semibold">{TITLE}</h1>
           </div>

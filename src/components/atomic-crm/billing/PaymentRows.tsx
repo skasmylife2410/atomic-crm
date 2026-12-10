@@ -33,7 +33,7 @@ export const PaymentRows = ({
 }) => {
   if (!payments.length) {
     return (
-      <p className="py-6 text-center text-sm text-muted-foreground">
+      <p className="py-2 text-sm text-muted-foreground">
         No payments yet. They show up here as soon as Stripe reports them.
       </p>
     );

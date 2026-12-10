@@ -1,4 +1,4 @@
-import { ExternalLink, Presentation } from "lucide-react";
+import { ExternalLink, Presentation, Send } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -17,15 +17,21 @@ const MOBILE_PREVIEW_SCALE = 0.3;
 
 export const WebsiteCard = ({
   website,
+  title = website.name,
   business,
   onEdit,
   onPresent,
+  onSend,
 }: {
   website: Website;
+  // A shorter name to show when the card sits under its business heading.
+  title?: string;
   // Left out when the card already sits under its business heading.
   business?: string;
   onEdit: () => void;
   onPresent: () => void;
+  // Set for a demo built for a business: sending it is then the main thing to do.
+  onSend?: () => void;
 }) => {
   // On a phone the preview sits beside the details at a smaller size, so a
   // card takes a third of the screen instead of all of it.
@@ -68,7 +74,7 @@ export const WebsiteCard = ({
             )}
             title={website.name}
           >
-            {website.name}
+            {title}
           </h3>
           <WebsiteActionsMenu
             website={website}
@@ -103,20 +109,37 @@ export const WebsiteCard = ({
             {website.description}
           </p>
         ) : null}
-        <div className="mt-auto flex gap-2 pt-1">
-          <a
-            href={website.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(buttonVariants({ size: "sm" }), "flex-1")}
-          >
-            <ExternalLink />
-            Open site
-          </a>
-          {isMobile ? null : (
-            <Button variant="outline" size="sm" onClick={onPresent}>
+        <div className="@container mt-auto flex gap-2 pt-1">
+          {onSend ? (
+            <Button
+              size="sm"
+              className="flex-1"
+              onClick={onSend}
+              aria-label={`Send ${website.name}`}
+            >
+              <Send />
+              Send
+            </Button>
+          ) : (
+            <a
+              href={website.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ size: "sm" }), "flex-1")}
+            >
+              <ExternalLink />
+              Open site
+            </a>
+          )}
+          {isMobile && !onSend ? null : (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={onPresent}
+              aria-label={`Present ${website.name}`}
+            >
               <Presentation />
-              Present
+              <span className="@max-[11rem]:sr-only">Present</span>
             </Button>
           )}
         </div>

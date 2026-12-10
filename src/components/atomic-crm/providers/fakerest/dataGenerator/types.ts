@@ -11,7 +11,7 @@ import type {
   Task,
   Website,
 } from "../../../types";
-import type { Payment } from "../../../billing/types";
+import type { BillingPlan, Payment } from "../../../billing/types";
 import type { ConfigurationContextValue } from "../../../root/ConfigurationContext";
 
 export interface Db {
@@ -27,5 +27,6 @@ export interface Db {
   tasks: Task[];
   websites: Website[];
   payments: Payment[];
+  billing_plans: BillingPlan[];
   configuration: Array<{ id: number; config: ConfigurationContextValue }>;
 }

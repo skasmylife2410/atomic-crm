@@ -12,6 +12,7 @@ import { EmailListButton } from "./EmailListButton";
 import { CompanyEmpty } from "./CompanyEmpty";
 import { CompanyListFilter } from "./CompanyListFilter";
 import { ImageList } from "./GridList";
+import { PROSPECT_TOOLBAR, ProspectViewSwitch } from "./ProspectViewSwitch";
 
 export const CompanyList = () => {
   const { identity } = useGetIdentity();
@@ -49,7 +50,8 @@ const CompanyListLayout = () => {
 const CompanyListActions = () => {
   const translate = useTranslate();
   return (
-    <TopToolbar>
+    <TopToolbar className={PROSPECT_TOOLBAR}>
+      <ProspectViewSwitch />
       <SortButton fields={["name", "created_at", "nb_contacts"]} />
       <AddToPipelineButton />
       <EmailListButton />

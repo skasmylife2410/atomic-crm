@@ -76,7 +76,7 @@ describe("WebsiteList", () => {
     await page.viewport(1280, 900);
   });
 
-  it("groups every active site under its business, your own sites first", async () => {
+  it("opens on the customer demos, grouped under their business", async () => {
     // Act
     const screen = await renderWebsites();
 
@@ -84,15 +84,99 @@ describe("WebsiteList", () => {
     await expect
       .element(screen.getByRole("heading", { name: "Acme Bakery" }))
       .toBeVisible();
-    expect(groupHeadings(screen)).toEqual([
-      "Your own sites",
-      "Acme Bakery",
-      "Sexy Nails Salon",
-    ]);
+    expect(groupHeadings(screen)).toEqual(["Acme Bakery", "Sexy Nails Salon"]);
     await expect
-      .element(screen.getByText("5 sites · 2 businesses · 2 live"))
+      .element(screen.getByText("4 sites · 2 businesses · 1 live"))
       .toBeVisible();
     expect(screen.getByText("Old salon page").query()).toBeNull();
+    expect(screen.getByText("Killer Design").query()).toBeNull();
+  });
+
+  it("names a demo without repeating the business it sits under", async () => {
+    // Arrange
+    const withPrefix = {
+      ...data,
+      websites: [
+        ...data.websites,
+        buildWebsite({
+          id: 6,
+          name: "Acme Bakery – spring menu",
+          company_id: 2,
+          url: "https://example.com/spring",
+        }),
+      ],
+    };
+
+    // Act
+    const screen = await render(
+      <StoryWrapper data={withPrefix} initialEntries={["/websites"]}>
+        {null}
+      </StoryWrapper>,
+    );
+
+    // Assert: the card reads short, its buttons still name the whole site.
+    await expect
+      .element(screen.getByRole("heading", { name: "Spring menu" }))
+      .toBeVisible();
+    await expect
+      .element(
+        screen.getByRole("button", { name: "Send Acme Bakery – spring menu" }),
+      )
+      .toBeVisible();
+  });
+
+  it("keeps your own sites in their own section", async () => {
+    // Arrange
+    const screen = await renderWebsites();
+    const sections = screen.getByRole("navigation", {
+      name: "Website sections",
+    });
+
+    // Act
+    await sections.getByRole("link", { name: "My sites" }).click();
+
+    // Assert
+    await expect.element(screen.getByText("Killer Design")).toBeVisible();
+    expect(groupHeadings(screen)).toEqual(["Your own sites"]);
+    await expect.element(screen.getByText("1 site · 1 live")).toBeVisible();
+    expect(screen.getByText("Bakery menu").query()).toBeNull();
+    await expect
+      .element(sections.getByRole("link", { name: "My sites" }))
+      .toHaveAttribute("aria-current", "page");
+  });
+
+  it("opens the design ideas from the Ideas section", async () => {
+    // Arrange
+    const screen = await renderWebsites();
+
+    // Act
+    await screen
+      .getByRole("navigation", { name: "Website sections" })
+      .getByRole("link", { name: "Ideas" })
+      .click();
+
+    // Assert: the ideas page keeps the same sections on top.
+    await expect
+      .element(
+        screen
+          .getByRole("navigation", { name: "Website sections" })
+          .getByRole("link", { name: "Ideas" }),
+      )
+      .toHaveAttribute("aria-current", "page");
+    expect(screen.getByText("Bakery menu").query()).toBeNull();
+  });
+
+  it("sends a demo to its business straight from the card", async () => {
+    // Arrange
+    const screen = await renderWebsites();
+
+    // Act
+    await screen.getByRole("button", { name: "Send Bakery menu" }).click();
+
+    // Assert: the Send screen opens on that business, no picking needed.
+    await expect
+      .element(screen.getByRole("heading", { name: "Send to Acme Bakery" }))
+      .toBeVisible();
   });
 
   it("shows archived sites only when Archived is picked", async () => {
@@ -154,7 +238,7 @@ describe("WebsiteList", () => {
       .element(screen.getByText("Bakery menu is now Live"))
       .toBeVisible();
     await expect
-      .element(screen.getByText("5 sites · 2 businesses · 3 live"))
+      .element(screen.getByText("4 sites · 2 businesses · 2 live"))
       .toBeVisible();
   });
 
@@ -192,11 +276,11 @@ describe("WebsiteList", () => {
 
     // Act
     await screen.getByRole("button", { name: "Present websites" }).click();
-    await expect.element(screen.getByText("1 of 4")).toBeVisible();
+    await expect.element(screen.getByText("1 of 3")).toBeVisible();
     await userEvent.keyboard("{ArrowLeft}");
 
     // Assert: it wraps around to the last site.
-    await expect.element(screen.getByText("4 of 4")).toBeVisible();
+    await expect.element(screen.getByText("3 of 3")).toBeVisible();
   });
 
   it("removes a site only after you confirm", async () => {

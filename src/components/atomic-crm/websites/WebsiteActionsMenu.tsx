@@ -1,9 +1,9 @@
 import {
   Copy,
   Ellipsis,
+  ExternalLink,
   Pencil,
   Presentation,
-  Send,
   Share,
   Trash2,
 } from "lucide-react";
@@ -24,8 +24,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 import type { Website, WebsiteStatus } from "../types";
-import { previewSlug } from "./previewLinks";
-import { ShareWithPlansDialog } from "./ShareWithPlansDialog";
 import { useWebsiteActions } from "./useWebsiteActions";
 import { websiteStatus, websiteStatusChoices } from "./websiteStatuses";
 import { WebsiteStatusDot } from "./WebsiteStatusLabel";
@@ -41,7 +39,6 @@ export const WebsiteActionsMenu = ({
 }) => {
   const { copyLink, shareLink, setStatus, canShare } = useWebsiteActions();
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const [sharePlans, setSharePlans] = useState(false);
   const [deleteOne, { isPending: isDeleting }] = useDelete<Website>();
   const notify = useNotify();
 
@@ -82,6 +79,18 @@ export const WebsiteActionsMenu = ({
               <Presentation />
               Present
             </DropdownMenuItem>
+            <DropdownMenuItem
+              render={
+                <a
+                  href={website.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                />
+              }
+            >
+              <ExternalLink />
+              Open site
+            </DropdownMenuItem>
             <DropdownMenuItem onClick={() => copyLink(website)}>
               <Copy />
               Copy link
@@ -90,12 +99,6 @@ export const WebsiteActionsMenu = ({
               <DropdownMenuItem onClick={() => shareLink(website)}>
                 <Share />
                 Share…
-              </DropdownMenuItem>
-            ) : null}
-            {previewSlug(website.url) ? (
-              <DropdownMenuItem onClick={() => setSharePlans(true)}>
-                <Send />
-                Share with plans…
               </DropdownMenuItem>
             ) : null}
             <DropdownMenuItem onClick={onEdit}>
@@ -131,11 +134,6 @@ export const WebsiteActionsMenu = ({
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      <ShareWithPlansDialog
-        website={website}
-        open={sharePlans}
-        onClose={() => setSharePlans(false)}
-      />
       <Confirm
         isOpen={confirmDelete}
         loading={isDeleting}

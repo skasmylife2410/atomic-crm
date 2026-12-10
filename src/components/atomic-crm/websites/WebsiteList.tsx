@@ -90,7 +90,7 @@ export const WebsiteListMobile = () => {
                 </div>
               </MobileHeader>
               {summary ? (
-                <p className="-mb-3 text-sm text-muted-foreground">{summary}</p>
+                <p className="text-sm text-muted-foreground">{summary}</p>
               ) : null}
             </>
           )}

@@ -5,16 +5,17 @@ import {
   useNotify,
   useUpdate,
 } from "ra-core";
+import { Send } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
-import { PlanCards } from "../billing/PlanCards";
 import { CallingSection } from "../calling/CallingSection";
 import { InteractionList } from "../interactions/InteractionList";
 import { ReachOut } from "../interactions/ReachOut";
 import { FollowUps } from "../leads/FollowUps";
 import { LeadStatusPicker } from "../leads/LeadStatusPicker";
 import { useConfigurationContext } from "../root/ConfigurationContext";
+import { SendSheet, type SendTarget } from "../send/SendSheet";
 import type { Company, Deal, DealNote } from "../types";
 import { PriorityMark } from "./PriorityMark";
 import { priorityOf } from "./priority";
@@ -124,8 +125,9 @@ const DealNotes = ({ deal }: { deal: Deal }) => {
   );
 };
 
-/** Everything you need at the door: call, text, email, map, lead status, follow-ups, last touches, stage, payment link and notes. */
+/** Everything you need at the door: call, text, email, map, send the website, lead status, follow-ups, last touches, stage and notes. */
 export const CompanyDealPanel = ({ company }: { company: Company }) => {
+  const [sending, setSending] = useState<SendTarget | null>(null);
   const { data: deals = [] } = useGetList<Deal>("deals", {
     pagination: { page: 1, perPage: 5 },
     sort: { field: "index", order: "ASC" },
@@ -136,6 +138,13 @@ export const CompanyDealPanel = ({ company }: { company: Company }) => {
     <div className="mb-6 flex flex-col gap-5">
       <PriorityMark priority={priorityOf(company)} />
       <ReachOut company={company} />
+      <Button
+        className="h-12 text-base"
+        onClick={() => setSending({ companyId: company.id })}
+      >
+        <Send />
+        Send website or plans
+      </Button>
       <LeadStatusPicker company={company} />
       <CallingSection company={company} />
       <FollowUps company={company} />
@@ -143,13 +152,10 @@ export const CompanyDealPanel = ({ company }: { company: Company }) => {
       {deal ? (
         <>
           <StageSelect deal={deal} />
-          <section className="flex flex-col gap-3">
-            <h3 className="text-sm font-semibold">Send a payment link</h3>
-            <PlanCards dealId={deal.id} />
-          </section>
           <DealNotes deal={deal} />
         </>
       ) : null}
+      <SendSheet target={sending} onClose={() => setSending(null)} />
     </div>
   );
 };

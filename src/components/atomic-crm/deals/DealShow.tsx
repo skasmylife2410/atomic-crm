@@ -175,7 +175,9 @@ const DealShowContent = () => {
             </div>
           )}
 
-          {record.archived_at ? null : <DealBilling dealId={record.id} />}
+          {record.archived_at ? null : (
+            <DealBilling dealId={record.id} companyId={record.company_id} />
+          )}
 
           <div className="m-4">
             <Separator className="mb-4" />

@@ -16,6 +16,10 @@ import { ReferenceInput } from "@/components/admin/reference-input";
 import { FilterButton } from "@/components/admin/filter-form";
 import { SearchInput } from "@/components/admin/search-input";
 
+import {
+  PROSPECT_TOOLBAR,
+  ProspectViewSwitch,
+} from "../companies/ProspectViewSwitch";
 import { DataImportButton } from "../dataImport/DataImportButton";
 import { useConfigurationContext } from "../root/ConfigurationContext";
 import { TopToolbar } from "../layout/TopToolbar";
@@ -82,7 +86,7 @@ const DealList = () => {
     <List
       perPage={100}
       filter={{ "archived_at@is": null }}
-      title="Pipeline"
+      title="Prospects"
       sort={{ field: "index", order: "DESC" }}
       filters={dealFilters}
       actions={<DealActions />}
@@ -125,7 +129,8 @@ const DealLayout = () => {
 };
 
 const DealActions = () => (
-  <TopToolbar>
+  <TopToolbar className={PROSPECT_TOOLBAR}>
+    <ProspectViewSwitch />
     <FilterButton />
     <DataImportButton resource="deals" />
     <ExportButton />

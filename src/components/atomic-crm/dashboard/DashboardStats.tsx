@@ -55,7 +55,14 @@ const Stat = ({
   );
 };
 
-/** The four numbers to check first thing: what is due, who is hot, what is live, what came in. */
+const LINE_LINK =
+  "font-semibold text-foreground underline-offset-2 hover:underline";
+
+/**
+ * The four numbers to check first thing: what is due, who is hot, what is live,
+ * what came in. Tiles on the desktop; one line on the phone, where the screen
+ * belongs to what to do next.
+ */
 export const DashboardStats = () => {
   const isMobile = useIsMobile();
   const { identity } = useGetIdentity();
@@ -77,6 +84,29 @@ export const DashboardStats = () => {
   const preview = websites.filter((w) => w.status === "preview").length;
   const { thisMonth, allTime } = paidTotals(payments);
 
+  if (isMobile) {
+    return (
+      <p className="text-sm text-muted-foreground">
+        <Link to="/tasks" className={LINE_LINK}>
+          {due} due
+        </Link>
+        {overdue > 0 ? ` (${overdue} overdue)` : ""} ·{" "}
+        <span className="font-semibold text-foreground tabular-nums">
+          {green + warm}
+        </span>{" "}
+        hot ·{" "}
+        <Link to="/websites" className={LINE_LINK}>
+          {live} live
+        </Link>{" "}
+        ·{" "}
+        <Link to="/payments" className={LINE_LINK}>
+          {paymentsFailed ? "–" : formatCents(thisMonth)}
+        </Link>{" "}
+        this month
+      </p>
+    );
+  }
+
   return (
     <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
       <Stat
@@ -84,8 +114,6 @@ export const DashboardStats = () => {
         Icon={CalendarCheck}
         value={due}
         detail={overdue > 0 ? `${overdue} overdue` : "Nothing overdue"}
-        // Phones have a tasks screen; on desktop the list is right below.
-        to={isMobile ? "/tasks" : undefined}
       />
       <Stat
         label="Hot leads"

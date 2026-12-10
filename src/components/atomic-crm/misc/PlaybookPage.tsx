@@ -19,7 +19,7 @@ export const PlaybookPage = () => {
     return (
       <>
         <MobileHeader>
-          <MobileBackButton to="/more" />
+          <MobileBackButton to="/" />
           <div className="flex flex-1 min-w-0">
             <h1 className="text-xl font-semibold">{TITLE}</h1>
           </div>

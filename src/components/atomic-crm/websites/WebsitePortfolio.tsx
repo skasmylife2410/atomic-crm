@@ -12,6 +12,8 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
+import { demoLabel } from "../send/sendBoard";
+import { SendSheet, type SendTarget } from "../send/SendSheet";
 import type { Company, Website } from "../types";
 import { WebsiteCard } from "./WebsiteCard";
 import {
@@ -25,6 +27,8 @@ import {
 } from "./websitePortfolio";
 import { WebsiteShowcase } from "./WebsiteShowcase";
 import { WebsiteEditSheet } from "./WebsiteSheets";
+import { useWebsiteTab } from "./useWebsiteTab";
+import { WebsiteTabs } from "./WebsiteTabs";
 import { WebsiteToolbar } from "./WebsiteToolbar";
 import { useShortLinks } from "./useShortLinks";
 
@@ -43,8 +47,9 @@ export type PortfolioHeaderTools = {
 };
 
 /**
- * Every website, grouped by business (your own sites first), searchable,
- * filterable by status, and presentable full screen.
+ * The portfolio, one section at a time: the demos built for businesses, ready
+ * to send, or your own sites. Grouped by business, searchable, filterable by
+ * status, and presentable full screen.
  */
 export const WebsitePortfolio = ({
   isMobile,
@@ -57,7 +62,15 @@ export const WebsitePortfolio = ({
 }) => {
   const { data, isPending, error } = useListContext<Website>();
   useShortLinks(data);
-  const websites = useMemo(() => data ?? [], [data]);
+  const [tab] = useWebsiteTab();
+  const websites = useMemo(
+    () =>
+      (data ?? []).filter((website) =>
+        tab === "mine" ? website.kind === "own" : website.kind !== "own",
+      ),
+    [data, tab],
+  );
+  const [sending, setSending] = useState<SendTarget | null>(null);
   const [query, setQuery] = useState("");
   const [status, setStatus] = useStore<WebsiteStatusFilter>(
     "websites.portfolio.status",
@@ -111,13 +124,18 @@ export const WebsitePortfolio = ({
       ]
         .filter(Boolean)
         .join(" · ");
-  const headerNode = header({
-    summary,
-    presentAll:
-      presentable.length > 0
-        ? () => setPresenting({ websites: presentable, index: 0 })
-        : undefined,
-  });
+  const headerNode = (
+    <>
+      {header({
+        summary,
+        presentAll:
+          presentable.length > 0
+            ? () => setPresenting({ websites: presentable, index: 0 })
+            : undefined,
+      })}
+      <WebsiteTabs active={tab} />
+    </>
+  );
 
   const edit = (website: Website) =>
     isMobile
@@ -128,39 +146,40 @@ export const WebsitePortfolio = ({
 
   if (isPending) {
     return (
-      <>
+      <div className="flex flex-col gap-6">
         {headerNode}
         <PortfolioSkeleton />
-      </>
+      </div>
     );
   }
   if (error) {
     return (
-      <>
+      <div className="flex flex-col gap-6">
         {headerNode}
         <EmptyState title="Could not load your websites">
           Check your connection, then reload the page.
         </EmptyState>
-      </>
+      </div>
     );
   }
   if (websites.length === 0) {
     return (
-      <>
+      <div className="flex flex-col gap-6">
         {headerNode}
         <EmptyState
-          title="No websites yet"
+          title={tab === "mine" ? "None of your own sites yet" : "No demos yet"}
           action={
             <Button onClick={onCreate}>
               <Plus />
-              Add your first website
+              Add a website
             </Button>
           }
         >
-          Every site you build, samples included, shows up here, grouped by
-          business, ready to present.
+          {tab === "mine"
+            ? "Your own sites, like the agency site, show up here."
+            : "Every demo you build for a business shows up here, ready to send and present."}
         </EmptyState>
-      </>
+      </div>
     );
   }
 
@@ -209,6 +228,14 @@ export const WebsitePortfolio = ({
               <WebsiteCard
                 key={website.id}
                 website={website}
+                title={
+                  groupBy === "business" && website.company_id != null
+                    ? demoLabel(
+                        website.name,
+                        companyNames.get(website.company_id) ?? "",
+                      )
+                    : undefined
+                }
                 business={
                   groupBy === "business" || website.company_id == null
                     ? undefined
@@ -217,6 +244,15 @@ export const WebsitePortfolio = ({
                 onEdit={() => edit(website)}
                 onPresent={() =>
                   setPresenting({ websites: group.websites, index })
+                }
+                onSend={
+                  website.kind !== "own" && website.company_id != null
+                    ? () =>
+                        setSending({
+                          companyId: website.company_id ?? undefined,
+                          websiteId: website.id,
+                        })
+                    : undefined
                 }
               />
             ))}
@@ -232,6 +268,7 @@ export const WebsitePortfolio = ({
           onClose={() => setPresenting(null)}
         />
       ) : null}
+      <SendSheet target={sending} onClose={() => setSending(null)} />
       {editingId != null ? (
         <WebsiteEditSheet
           id={editingId}
@@ -283,15 +320,17 @@ const WebsiteGroupSection = ({
               </Link>
             ) : null}
           </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={onPresent}
-            aria-label={`Present ${group.label}, ${sitesLabel(group.websites.length)}`}
-          >
-            <Presentation />
-            Present
-          </Button>
+          {group.websites.length > 1 ? (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={onPresent}
+              aria-label={`Present ${group.label}, ${sitesLabel(group.websites.length)}`}
+            >
+              <Presentation />
+              Present
+            </Button>
+          ) : null}
         </div>
       ) : null}
       <div className={GRID}>{children}</div>
