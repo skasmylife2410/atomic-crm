@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JIMAPE — Mobile Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFFFFF',
+        'on-primary': '#0A0A0A',
+        'primary-container': '#F2F2F2',
+        'on-primary-container': '#0A0A0A',
+        'secondary': '#C8C8C8',
+        'on-secondary': '#1A1A1A',
+        'secondary-container': '#3A3A3A',
+        'on-secondary-container': '#D4D4D4',
+        'tertiary': '#D9D9D9',
+        'on-tertiary': '#1A1A1A',
+        'tertiary-container': '#4A4A4A',
+        'on-tertiary-container': '#EDEDED',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#111111',
+        'on-background': '#EBEBEB',
+        'surface': '#111111',
+        'surface-dim': '#111111',
+        'surface-bright': '#393939',
+        'surface-container-lowest': '#0B0B0B',
+        'surface-container-low': '#1A1A1A',
+        'surface-container': '#1F1F1F',
+        'surface-container-high': '#292929',
+        'surface-container-highest': '#333333',
+        'on-surface': '#EBEBEB',
+        'surface-variant': '#444444',
+        'on-surface-variant': '#C4C4C4',
+        'outline': '#8F8F8F',
+        'outline-variant': '#444444',
+        'inverse-surface': '#EBEBEB',
+        'inverse-on-surface': '#2F2F2F',
+        'inverse-primary': '#111111',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'body': ['"IBM Plex Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['21px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    #hero-model-img { transform: scale(1.04); }
+    @media (prefers-reduced-motion: reduce) {
+      #hero-model-img { transition: none !important; }
+    }
+    .cement-bg {
+      background-color: #111111;
+      background-image: linear-gradient(rgba(17, 17, 17, 0.58), rgba(17, 17, 17, 0.58)), url('/images/cement_floor_bg.webp');
+      background-size: 480px 480px;
+      background-repeat: repeat;
+    }
+    .swatch { display: inline-block; width: 12px; height: 12px; flex: none; border-radius: 9999px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6); }
+    .swatch-rust { background: #C24B1C; }
+    .swatch-cobalt { background: #314896; }
+    .swatch-obsidian { background: #1D1D1F; }
+    .swatch-charcoal { background: #3C3C3E; }
+    .swatch-concrete { background: #7C7B7E; }
+    .swatch-btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 9999px; border: 1px solid transparent; transition: border-color 100ms ease-out; }
+    .swatch-btn .swatch { width: 16px; height: 16px; }
+    .swatch-btn:hover { border-color: #8F8F8F; }
+    .swatch-btn[aria-pressed="true"] { border-color: #FFFFFF; }
+    .swatch-btn-lg { width: 36px; height: 36px; }
+    .swatch-btn-lg .swatch { width: 20px; height: 20px; }
+
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-dvh flex flex-col cement-bg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Sticky Header (Centered Logo) -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant px-gutter-md py-gutter-sm">
+      <div class="grid grid-cols-3 items-center gap-gutter-sm">
+        <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).showModal()" aria-label="Open menu" class="justify-self-start inline-flex items-center justify-center w-11 h-11 bg-surface-container-low border border-outline-variant rounded-sm text-on-surface">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
+        </button>
+
+        <a href="#top" class="justify-self-center flex items-center shrink-0 min-h-[44px]">
+          <svg viewBox="-38.7 -27.0 631.3 148.9" class="h-6 w-auto text-on-surface" role="img" aria-label="JimApe"><path fill="currentColor" d="M32.6 101.7Q22.4 101.7 13.9 97.9Q5.4 94.1 0 87.1L12.9 71.7Q21 82.7 31.4 82.7Q45.6 82.7 45.6 66.1V18.6H10.4V0H68.6V64.9Q68.6 83.4 59.4 92.6Q50.3 101.7 32.6 101.7ZM87 100V0H110.2V100ZM131.3 100V0H150.4L187.9 62.1L224.7 0H243.7L244 100H222.3L222.2 40.1L192.7 89.4H182.3L153 41.1V100ZM258 100 302.6 0H325.4L370.2 100H345.9L337 78.6H290.6L281.7 100ZM297.9 61H329.7L313.9 22.9ZM377.1 100V0H420.4Q433.7 0 443.5 4.4Q453.2 8.7 458.5 16.9Q463.8 25 463.8 36.3Q463.8 47.4 458.5 55.6Q453.2 63.7 443.5 68.1Q433.7 72.4 420.4 72.4H400.2V100ZM400.2 53.6H419.1Q429.7 53.6 435 49Q440.4 44.4 440.4 36.3Q440.4 28 435 23.4Q429.7 18.9 419.1 18.9H400.2ZM478.6 100V0H554.2V18.6H501.6V40.3H548.1V58.3H501.6V81.4H556.1V100Z"/></svg>
+        </a>
+
+        <button type="button" onclick="document.getElementById(&#39;bag-drawer&#39;).showModal()" class="justify-self-end inline-flex items-center gap-1.5 bg-primary-container text-on-primary-container px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md min-h-[44px] min-w-[44px]">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">shopping_bag</span>
+          <span id="bag-count" class="tabular-nums">2</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 flex flex-col gap-gutter-xl">
+
+      <!-- Oversized Mobile Blur-to-Sharp Hero -->
+      <section id="hero-section" class="relative bg-surface-container-lowest border-b border-outline-variant overflow-hidden min-h-[620px] flex items-end">
+        <img id="hero-model-img" src="/images/athlete_hero.webp" alt="Athlete in a JimApe oversized sweater and sweats" class="absolute inset-0 w-full h-full object-cover object-center">
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/95 via-surface-container-lowest/40 to-transparent"></div>
+
+        <div class="relative z-10 w-full px-gutter-md py-gutter-xl flex flex-col gap-gutter-sm">
+          <h1 class="font-display text-display-lg-mobile text-on-surface tracking-tight" data-design-text-token="display-lg-mobile">
+            Iron &amp; Street.
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Oversized sweaters, sweats and athletic tees. Made to order.
+          </p>
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <a href="../mobile-catalog/MobileCatalog.html" class="inline-flex items-center justify-center bg-primary-container text-on-primary-container px-gutter-md py-gutter-sm rounded-sm font-label text-label-md min-h-[44px] min-w-[44px]">Shop</a>
+            <a href="../mobile-lookbook/MobileLookbook.html" class="inline-flex items-center justify-center bg-surface-container-lowest/80 text-on-surface border border-outline-variant px-gutter-md py-gutter-sm rounded-sm font-label text-label-md min-h-[44px] min-w-[44px]">Lookbook</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Marquee -->
+      <div class="bg-surface-container-low border-b border-outline-variant py-gutter-sm overflow-hidden -mt-gutter-xl">
+        <div class="font-label text-label-md text-on-surface-variant flex flex-wrap items-center justify-center gap-x-gutter-xl gap-y-gutter-xs px-gutter-md">
+<span>The Origins Collection</span>
+<span>Made to order</span>
+<span>Built different. Train different.</span>
+</div>
+      </div>
+
+      <!-- Page Directory Cards -->
+      <section class="px-gutter-md flex flex-col gap-gutter-md pb-gutter-xl">
+        <span class="font-label text-mono-sm text-primary" data-design-text-token="mono-sm">Explore</span>
+
+        <a href="../mobile-catalog/MobileCatalog.html" class="bg-surface-container-low border border-outline-variant rounded-sm p-gutter-md flex items-center justify-between gap-gutter-md min-h-[44px] min-w-[44px]">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Shop catalog</h2>
+            <p class="font-label text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Sweaters, sweats and gymwear</p>
+          </div>
+          <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <a href="../mobile-lookbook/MobileLookbook.html" class="bg-surface-container-low border border-outline-variant rounded-sm p-gutter-md flex items-center justify-between gap-gutter-md min-h-[44px] min-w-[44px]">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Lookbook kits</h2>
+            <p class="font-label text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Orange, royal blue and black sets</p>
+          </div>
+          <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">arrow_forward</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Mobile Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant px-gutter-md py-gutter-lg flex flex-col gap-gutter-sm">
+      <svg viewBox="-38.7 -27.0 631.3 148.9" class="h-5 w-auto self-start text-on-surface" role="img" aria-label="JimApe"><path fill="currentColor" d="M32.6 101.7Q22.4 101.7 13.9 97.9Q5.4 94.1 0 87.1L12.9 71.7Q21 82.7 31.4 82.7Q45.6 82.7 45.6 66.1V18.6H10.4V0H68.6V64.9Q68.6 83.4 59.4 92.6Q50.3 101.7 32.6 101.7ZM87 100V0H110.2V100ZM131.3 100V0H150.4L187.9 62.1L224.7 0H243.7L244 100H222.3L222.2 40.1L192.7 89.4H182.3L153 41.1V100ZM258 100 302.6 0H325.4L370.2 100H345.9L337 78.6H290.6L281.7 100ZM297.9 61H329.7L313.9 22.9ZM377.1 100V0H420.4Q433.7 0 443.5 4.4Q453.2 8.7 458.5 16.9Q463.8 25 463.8 36.3Q463.8 47.4 458.5 55.6Q453.2 63.7 443.5 68.1Q433.7 72.4 420.4 72.4H400.2V100ZM400.2 53.6H419.1Q429.7 53.6 435 49Q440.4 44.4 440.4 36.3Q440.4 28 435 23.4Q429.7 18.9 419.1 18.9H400.2ZM478.6 100V0H554.2V18.6H501.6V40.3H548.1V58.3H501.6V81.4H556.1V100Z"/></svg>
+      <p class="font-label text-mono-sm text-outline" data-design-text-token="mono-sm">Men's streetwear and gymwear. © 2026 JimApe</p>
+    </footer>
+
+  </div>
+
+  <!-- Mobile Left Navigation Drawer -->
+  <dialog id="mobile-nav-drawer" data-component-id="drawer-left" data-component-type="drawer" data-component-variant="left" class="bg-surface-container text-on-surface border-r border-outline-variant p-0 min-h-dvh w-72 m-0 backdrop:bg-scrim/75" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="p-gutter-md border-b border-outline-variant flex items-center justify-between">
+      <span class="font-headline text-headline-sm">Menu</span>
+      <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" aria-label="Close menu" class="w-11 h-11 inline-flex items-center justify-center bg-surface-container-high border border-outline-variant rounded-sm">
+        <span class="material-symbols-outlined text-headline-sm">close</span>
+      </button>
+    </div>
+    <nav class="p-gutter-md flex flex-col gap-gutter-sm">
+      <a href="../mobile-home/MobileHome.html" class="font-label text-label-lg text-primary py-gutter-sm border-b border-outline-variant min-h-[44px] flex items-center">Home</a>
+      <a href="../mobile-catalog/MobileCatalog.html" class="font-label text-label-lg text-on-surface-variant py-gutter-sm border-b border-outline-variant min-h-[44px] flex items-center">Shop catalog</a>
+      <a href="../mobile-lookbook/MobileLookbook.html" class="font-label text-label-lg text-on-surface-variant py-gutter-sm border-b border-outline-variant min-h-[44px] flex items-center">Lookbook kits</a>
+    </nav>
+  </dialog>
+
+  <!-- Bag Drawer -->
+  <dialog id="bag-drawer" class="bg-surface-container text-on-surface border-l border-outline-variant p-0 min-h-dvh w-full max-w-sm ml-auto mr-0 my-0 backdrop:bg-scrim/75" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="min-h-dvh flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <header class="flex items-center justify-between pb-gutter-md border-b border-outline-variant">
+        <h2 class="font-headline text-headline-sm">Your bag (2)</h2>
+        <button type="button" onclick="document.getElementById(&#39;bag-drawer&#39;).close()" class="w-11 h-11 inline-flex items-center justify-center bg-surface-container-high border border-outline-variant rounded-sm">
+          <span class="material-symbols-outlined text-headline-sm">close</span>
+        </button>
+      </header>
+      <div class="py-gutter-md flex-1 flex flex-col gap-gutter-sm">
+        <div class="p-gutter-sm bg-surface-container-low border border-outline-variant rounded-sm flex items-center justify-between">
+          <span class="font-label text-label-md">Origins Oversized Sweater (L)</span>
+          <span class="font-label text-mono-sm text-primary">$65</span>
+        </div>
+        <div class="p-gutter-sm bg-surface-container-low border border-outline-variant rounded-sm flex items-center justify-between">
+          <span class="font-label text-label-md">Oversized Origins Sweats (L)</span>
+          <span class="font-label text-mono-sm text-primary">$65</span>
+        </div>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;bag-drawer&#39;).close()" class="w-full bg-primary-container text-on-primary-container py-gutter-sm rounded-sm font-label text-label-md min-h-[44px] inline-flex items-center justify-center">Checkout — $130</button>
+    </div>
+  </dialog>
+
+
+</body></html>

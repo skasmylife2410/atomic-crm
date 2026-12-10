@@ -1,0 +1,571 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JIMAPE — Lookbook &amp; Kit Builder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFFFFF',
+        'on-primary': '#0A0A0A',
+        'primary-container': '#F2F2F2',
+        'on-primary-container': '#0A0A0A',
+        'secondary': '#C8C8C8',
+        'on-secondary': '#1A1A1A',
+        'secondary-container': '#3A3A3A',
+        'on-secondary-container': '#D4D4D4',
+        'tertiary': '#D9D9D9',
+        'on-tertiary': '#1A1A1A',
+        'tertiary-container': '#4A4A4A',
+        'on-tertiary-container': '#EDEDED',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#111111',
+        'on-background': '#EBEBEB',
+        'surface': '#111111',
+        'surface-dim': '#111111',
+        'surface-bright': '#393939',
+        'surface-container-lowest': '#0B0B0B',
+        'surface-container-low': '#1A1A1A',
+        'surface-container': '#1F1F1F',
+        'surface-container-high': '#292929',
+        'surface-container-highest': '#333333',
+        'on-surface': '#EBEBEB',
+        'surface-variant': '#444444',
+        'on-surface-variant': '#C4C4C4',
+        'outline': '#8F8F8F',
+        'outline-variant': '#444444',
+        'inverse-surface': '#EBEBEB',
+        'inverse-on-surface': '#2F2F2F',
+        'inverse-primary': '#111111',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'body': ['"IBM Plex Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['21px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes drawer-slide-in {
+      from { opacity: 0; transform: translateX(32px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes modal-pop-in {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-fade-up { animation: fade-up 320ms cubic-bezier(0.2, 0, 0, 1) both; }
+    dialog#bag-drawer[open] { animation: drawer-slide-in 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+    dialog#quick-view-modal[open] { animation: modal-pop-in 200ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-up, dialog#bag-drawer[open], dialog#quick-view-modal[open] { animation: none !important; }
+    }
+    .cement-bg {
+      background-color: #111111;
+      background-image: linear-gradient(rgba(17, 17, 17, 0.58), rgba(17, 17, 17, 0.58)), url('/images/cement_floor_bg.webp');
+      background-size: 640px 640px;
+      background-repeat: repeat;
+    }
+    .swatch { display: inline-block; width: 12px; height: 12px; flex: none; border-radius: 9999px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6); }
+    .swatch-rust { background: #C24B1C; }
+    .swatch-cobalt { background: #314896; }
+    .swatch-obsidian { background: #1D1D1F; }
+    .swatch-charcoal { background: #3C3C3E; }
+    .swatch-concrete { background: #7C7B7E; }
+    .swatch-btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 9999px; border: 1px solid transparent; transition: border-color 100ms ease-out; }
+    .swatch-btn .swatch { width: 16px; height: 16px; }
+    .swatch-btn:hover { border-color: #8F8F8F; }
+    .swatch-btn[aria-pressed="true"] { border-color: #FFFFFF; }
+    .swatch-btn-lg { width: 36px; height: 36px; }
+    .swatch-btn-lg .swatch { width: 20px; height: 20px; }
+
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-dvh flex flex-col cement-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Site Header (Shell Parity) -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant px-gutter-lg py-gutter-md">
+      <div class="max-w-7xl mx-auto grid grid-cols-3 items-center gap-gutter-md">
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg justify-self-start">
+          <a href="../drop-storefront/DropStorefront.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="../catalog/Catalog.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Shop</a>
+          <a href="../lookbook/Lookbook.html" class="font-label text-label-lg text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Lookbook</a>
+        </nav>
+        <div class="md:hidden"></div>
+
+        <a href="../drop-storefront/DropStorefront.html" class="justify-self-center flex items-center shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <svg viewBox="-38.7 -27.0 631.3 148.9" class="h-8 w-auto text-on-surface" role="img" aria-label="JimApe"><path fill="currentColor" d="M32.6 101.7Q22.4 101.7 13.9 97.9Q5.4 94.1 0 87.1L12.9 71.7Q21 82.7 31.4 82.7Q45.6 82.7 45.6 66.1V18.6H10.4V0H68.6V64.9Q68.6 83.4 59.4 92.6Q50.3 101.7 32.6 101.7ZM87 100V0H110.2V100ZM131.3 100V0H150.4L187.9 62.1L224.7 0H243.7L244 100H222.3L222.2 40.1L192.7 89.4H182.3L153 41.1V100ZM258 100 302.6 0H325.4L370.2 100H345.9L337 78.6H290.6L281.7 100ZM297.9 61H329.7L313.9 22.9ZM377.1 100V0H420.4Q433.7 0 443.5 4.4Q453.2 8.7 458.5 16.9Q463.8 25 463.8 36.3Q463.8 47.4 458.5 55.6Q453.2 63.7 443.5 68.1Q433.7 72.4 420.4 72.4H400.2V100ZM400.2 53.6H419.1Q429.7 53.6 435 49Q440.4 44.4 440.4 36.3Q440.4 28 435 23.4Q429.7 18.9 419.1 18.9H400.2ZM478.6 100V0H554.2V18.6H501.6V40.3H548.1V58.3H501.6V81.4H556.1V100Z"/></svg>
+        </a>
+
+        <div class="justify-self-end flex items-center gap-gutter-md">
+          <!-- COMPONENT: button-with-icon -->
+          <button id="open-bag-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openBagDrawer()" class="inline-flex items-center justify-center gap-gutter-sm bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary px-gutter-md py-gutter-sm rounded-sm font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-md">Bag (<span id="bag-count" class="tabular-nums">2</span>)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 flex flex-col gap-section">
+
+      <!-- Lookbook Kit Builder with Oversized Model Background -->
+      <section id="lookbook-hero" class="relative bg-surface-container-lowest border-b border-outline-variant overflow-hidden py-gutter-xl px-gutter-lg group/hero">
+        <img id="lookbook-model-bg" src="/images/athlete_hero.webp" alt="Athlete in a JimApe oversized sweater and sweats in a gym" class="absolute inset-0 w-full h-full object-cover object-center blur-[10px] scale-105 brightness-75 group-hover/hero:blur-[2px] group-hover/hero:scale-100 group-hover/hero:brightness-90 transition-all duration-500">
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-surface-container-lowest/60 to-surface-container-lowest/45"></div>
+
+        <div class="relative z-10 max-w-7xl w-full mx-auto">
+          <div class="bg-surface-container-low/95 border border-outline-variant rounded-sm p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center animate-fade-up">
+            <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span class="font-label text-mono-sm text-primary" data-design-text-token="mono-sm">Kit builder</span>
+                <div class="flex items-center gap-gutter-xs" role="group" aria-label="Select a kit color">
+                  <button type="button" onclick="selectLookbookKit(&#39;rust&#39;)" data-kit="rust" aria-pressed="true" class="inline-flex items-center gap-gutter-xs kit-btn px-gutter-sm py-gutter-xs rounded-sm border font-label text-mono-sm transition-colors duration-state-change aria-[pressed=true]:bg-primary-container aria-[pressed=true]:text-on-primary-container aria-[pressed=true]:border-primary-container aria-[pressed=false]:bg-surface-container aria-[pressed=false]:text-on-surface-variant aria-[pressed=false]:border-outline-variant hover:border-primary"><span class="swatch swatch-rust" aria-hidden="true"></span>Orange</button>
+                  <button type="button" onclick="selectLookbookKit(&#39;cobalt&#39;)" data-kit="cobalt" aria-pressed="false" class="inline-flex items-center gap-gutter-xs kit-btn px-gutter-sm py-gutter-xs rounded-sm border font-label text-mono-sm transition-colors duration-state-change aria-[pressed=true]:bg-primary-container aria-[pressed=true]:text-on-primary-container aria-[pressed=true]:border-primary-container aria-[pressed=false]:bg-surface-container aria-[pressed=false]:text-on-surface-variant aria-[pressed=false]:border-outline-variant hover:border-primary"><span class="swatch swatch-cobalt" aria-hidden="true"></span>Royal blue</button>
+                  <button type="button" onclick="selectLookbookKit(&#39;obsidian&#39;)" data-kit="obsidian" aria-pressed="false" class="inline-flex items-center gap-gutter-xs kit-btn px-gutter-sm py-gutter-xs rounded-sm border font-label text-mono-sm transition-colors duration-state-change aria-[pressed=true]:bg-primary-container aria-[pressed=true]:text-on-primary-container aria-[pressed=true]:border-primary-container aria-[pressed=false]:bg-surface-container aria-[pressed=false]:text-on-surface-variant aria-[pressed=false]:border-outline-variant hover:border-primary"><span class="swatch swatch-obsidian" aria-hidden="true"></span>Black</button>
+                </div>
+              </div>
+
+              <h1 id="lookbook-title" class="font-display text-display-md text-on-surface tracking-tight text-balance" data-design-text-token="display-md">
+                Look 01: The orange kit
+              </h1>
+              <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+                The Origins Oversized Sweater with the matching Oversized Origins Sweats, in the same wash. Every piece is made to order.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm">
+                <!-- COMPONENT: card-interactive-2 -->
+                <div role="button" tabindex="0" onclick="openQuickView(&#39;hoodie&#39;)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-variant hover:border-primary rounded-sm p-gutter-md flex flex-col gap-gutter-xs cursor-pointer transition-all duration-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <header class="flex items-baseline justify-between gap-gutter-sm">
+                    <h2 id="kit-hoodie-name" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Origins Oversized Sweater</h2>
+                    <span class="font-label text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">$65</span>
+                  </header>
+                  <p class="font-label text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Oversized fit</p>
+                </div>
+
+                <!-- COMPONENT: card-interactive-2 -->
+                <div role="button" tabindex="0" onclick="openQuickView(&#39;pant&#39;)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-variant hover:border-primary rounded-sm p-gutter-md flex flex-col gap-gutter-xs cursor-pointer transition-all duration-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <header class="flex items-baseline justify-between gap-gutter-sm">
+                    <h2 id="kit-pant-name" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Oversized Origins Sweats</h2>
+                    <span class="font-label text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">$65</span>
+                  </header>
+                  <p class="font-label text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Oversized fit</p>
+                </div>
+              </div>
+
+              <div class="pt-gutter-sm flex flex-wrap items-center gap-gutter-md">
+                <button type="button" onclick="addFullKitToBag()" class="inline-flex items-center justify-center gap-gutter-sm bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary px-gutter-md py-gutter-sm rounded-sm font-label text-label-md transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_shopping_cart</span>
+                  <span data-design-text-token="label-md">Add full kit — $130</span>
+                </button>
+                <a href="../catalog/Catalog.html" class="inline-flex items-center justify-center bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary px-gutter-md py-gutter-sm rounded-sm font-label text-label-md transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Browse all garments</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 grid grid-cols-2 gap-gutter-md">
+              <div onclick="openQuickView(&#39;hoodie&#39;)" class="group relative aspect-[3/4] bg-surface-container-highest rounded-sm border border-outline-variant overflow-hidden cursor-pointer">
+                <img id="kit-hoodie-hover-img" src="/images/hover_rust_hoodie.webp" alt="Origins Oversized Sweater on concrete" class="w-full h-full object-cover group-hover:opacity-0 transition-opacity duration-surface-enter">
+                <div class="absolute inset-0 bg-surface-container-lowest p-gutter-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-surface-enter">
+                  <img id="kit-hoodie-img" src="/images/real_rust_hoodie.webp" alt="Origins Oversized Sweater, plain shot" class="w-full h-full object-contain">
+                </div>
+              </div>
+              <div onclick="openQuickView(&#39;pant&#39;)" class="group relative aspect-[3/4] bg-surface-container-highest rounded-sm border border-outline-variant overflow-hidden cursor-pointer">
+                <img id="kit-pant-hover-img" src="/images/hover_rust_sweatpant.webp" alt="Oversized Origins Sweats on concrete" class="w-full h-full object-cover group-hover:opacity-0 transition-opacity duration-surface-enter">
+                <div class="absolute inset-0 bg-surface-container-lowest p-gutter-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-surface-enter">
+                  <img id="kit-pant-img" src="/images/real_rust_sweatpant.webp" alt="Oversized Origins Sweats, plain shot" class="w-full h-full object-contain">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Concrete Flat-Lay Editorial Strip -->
+      <section class="max-w-7xl w-full mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex items-baseline justify-between border-b border-outline-variant pb-gutter-md">
+          <h2 class="font-headline text-headline-lg text-on-surface tracking-tight" data-design-text-token="headline-lg">Concrete flat-lays</h2>
+          <span class="font-label text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Studio archive</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <article class="bg-surface-container-low border border-outline-variant rounded-sm overflow-hidden">
+            <div class="aspect-[4/3] overflow-hidden bg-surface-container-highest">
+              <img src="/images/hover_rust_hoodie.webp" alt="Origins Oversized Sweater in washed orange" class="w-full h-full object-cover hover:scale-105 transition-transform duration-surface-enter">
+            </div>
+            <div class="p-gutter-md flex items-center justify-between">
+              <span class="flex flex-col gap-0.5"><span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Origins Oversized Sweater</span><span class="font-body text-body-sm text-on-surface-variant">Washed orange</span></span>
+              <span class="font-label text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">$65</span>
+            </div>
+          </article>
+          <article class="bg-surface-container-low border border-outline-variant rounded-sm overflow-hidden">
+            <div class="aspect-[4/3] overflow-hidden bg-surface-container-highest">
+              <img src="/images/hover_cobalt_hoodie.webp" alt="Origins Oversized Sweater in washed royal blue" class="w-full h-full object-cover hover:scale-105 transition-transform duration-surface-enter">
+            </div>
+            <div class="p-gutter-md flex items-center justify-between">
+              <span class="flex flex-col gap-0.5"><span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Origins Oversized Sweater</span><span class="font-body text-body-sm text-on-surface-variant">Washed royal blue</span></span>
+              <span class="font-label text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">$65</span>
+            </div>
+          </article>
+          <article class="bg-surface-container-low border border-outline-variant rounded-sm overflow-hidden">
+            <div class="aspect-[4/3] overflow-hidden bg-surface-container-highest">
+              <img src="/images/hover_obsidian_hoodie.webp" alt="Origins Oversized Sweater in washed black" class="w-full h-full object-cover hover:scale-105 transition-transform duration-surface-enter">
+            </div>
+            <div class="p-gutter-md flex items-center justify-between">
+              <span class="flex flex-col gap-0.5"><span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Origins Oversized Sweater</span><span class="font-body text-body-sm text-on-surface-variant">Washed black</span></span>
+              <span class="font-label text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">$65</span>
+            </div>
+          </article>
+          <article class="bg-surface-container-low border border-outline-variant rounded-sm overflow-hidden">
+            <div class="aspect-[4/3] overflow-hidden bg-surface-container-highest">
+              <img src="/images/hover_rust_sweatpant.webp" alt="Oversized Origins Sweats in washed orange" class="w-full h-full object-cover hover:scale-105 transition-transform duration-surface-enter">
+            </div>
+            <div class="p-gutter-md flex items-center justify-between">
+              <span class="flex flex-col gap-0.5"><span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Oversized Origins Sweats</span><span class="font-body text-body-sm text-on-surface-variant">Washed orange</span></span>
+              <span class="font-label text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">$65</span>
+            </div>
+          </article>
+          <article class="bg-surface-container-low border border-outline-variant rounded-sm overflow-hidden">
+            <div class="aspect-[4/3] overflow-hidden bg-surface-container-highest">
+              <img src="/images/hover_cobalt_sweatpant.webp" alt="Oversized Origins Sweats in washed royal blue" class="w-full h-full object-cover hover:scale-105 transition-transform duration-surface-enter">
+            </div>
+            <div class="p-gutter-md flex items-center justify-between">
+              <span class="flex flex-col gap-0.5"><span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Oversized Origins Sweats</span><span class="font-body text-body-sm text-on-surface-variant">Washed royal blue</span></span>
+              <span class="font-label text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">$65</span>
+            </div>
+          </article>
+          <article class="bg-surface-container-low border border-outline-variant rounded-sm overflow-hidden">
+            <div class="aspect-[4/3] overflow-hidden bg-surface-container-highest">
+              <img src="/images/hover_obsidian_sweatpant.webp" alt="Oversized Origins Sweats in washed black" class="w-full h-full object-cover hover:scale-105 transition-transform duration-surface-enter">
+            </div>
+            <div class="p-gutter-md flex items-center justify-between">
+              <span class="flex flex-col gap-0.5"><span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Oversized Origins Sweats</span><span class="font-body text-body-sm text-on-surface-variant">Washed black</span></span>
+              <span class="font-label text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">$65</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Industrial Footer (Shell Parity) -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant px-gutter-lg py-gutter-xl mt-section">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <svg viewBox="-38.7 -27.0 631.3 148.9" class="h-6 w-auto self-start text-on-surface" role="img" aria-label="JimApe"><path fill="currentColor" d="M32.6 101.7Q22.4 101.7 13.9 97.9Q5.4 94.1 0 87.1L12.9 71.7Q21 82.7 31.4 82.7Q45.6 82.7 45.6 66.1V18.6H10.4V0H68.6V64.9Q68.6 83.4 59.4 92.6Q50.3 101.7 32.6 101.7ZM87 100V0H110.2V100ZM131.3 100V0H150.4L187.9 62.1L224.7 0H243.7L244 100H222.3L222.2 40.1L192.7 89.4H182.3L153 41.1V100ZM258 100 302.6 0H325.4L370.2 100H345.9L337 78.6H290.6L281.7 100ZM297.9 61H329.7L313.9 22.9ZM377.1 100V0H420.4Q433.7 0 443.5 4.4Q453.2 8.7 458.5 16.9Q463.8 25 463.8 36.3Q463.8 47.4 458.5 55.6Q453.2 63.7 443.5 68.1Q433.7 72.4 420.4 72.4H400.2V100ZM400.2 53.6H419.1Q429.7 53.6 435 49Q440.4 44.4 440.4 36.3Q440.4 28 435 23.4Q429.7 18.9 419.1 18.9H400.2ZM478.6 100V0H554.2V18.6H501.6V40.3H548.1V58.3H501.6V81.4H556.1V100Z"/></svg>
+          <p class="font-label text-mono-sm text-outline" data-design-text-token="mono-sm">Men's streetwear and gymwear</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <span class="font-label text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Made to order</span>
+          <span class="font-label text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">The Origins Collection</span>
+          <span class="font-label text-mono-sm text-outline" data-design-text-token="mono-sm">© 2026 JimApe</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Quick View Modal -->
+  <dialog id="quick-view-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="qv-title" class="bg-surface-container text-on-surface border border-outline-variant rounded-sm p-0 max-w-2xl w-full backdrop:bg-scrim/75">
+    <header class="flex items-start justify-between gap-gutter-md p-gutter-lg border-b border-outline-variant">
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 id="qv-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Garment</h2>
+        <p id="qv-spec" class="font-label text-mono-sm text-primary" data-design-text-token="mono-sm">Made to order</p>
+      </div>
+      <button type="button" onclick="closeQuickView()" aria-label="Close quick view" class="inline-flex items-center justify-center w-10 h-10 bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary hover:text-primary rounded-sm">
+        <span class="material-symbols-outlined text-headline-sm">close</span>
+      </button>
+    </header>
+    <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-start">
+      <div class="flex flex-col gap-gutter-sm">
+        <div id="qv-image-wrap" class="w-full aspect-[3/4] rounded-sm border border-outline-variant bg-surface-container-lowest p-gutter-md flex items-center justify-center overflow-hidden">
+          <img id="qv-image" src alt class="w-full h-full object-contain">
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-xs">
+          <button type="button" id="qv-tab-orig" onclick="setQvView(&#39;orig&#39;)" aria-pressed="true" class="py-gutter-xs rounded-sm border font-label text-mono-sm aria-[pressed=true]:bg-primary-container aria-[pressed=true]:text-on-primary-container aria-[pressed=true]:border-primary-container aria-[pressed=false]:bg-surface-container-low aria-[pressed=false]:text-on-surface-variant aria-[pressed=false]:border-outline-variant">Plain</button>
+          <button type="button" id="qv-tab-flat" onclick="setQvView(&#39;flat&#39;)" aria-pressed="false" class="py-gutter-xs rounded-sm border font-label text-mono-sm aria-[pressed=true]:bg-primary-container aria-[pressed=true]:text-on-primary-container aria-[pressed=true]:border-primary-container aria-[pressed=false]:bg-surface-container-low aria-[pressed=false]:text-on-surface-variant aria-[pressed=false]:border-outline-variant">On concrete</button>
+        </div>
+      </div>
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between">
+          <span class="font-label text-mono-sm text-outline" data-design-text-token="mono-sm">Price</span>
+          <span id="qv-price" class="font-label text-mono-lg text-primary tabular-nums" data-design-text-token="mono-lg">$65</span>
+        </div>
+        <p id="qv-desc" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md"></p>
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <span class="font-label text-mono-sm text-on-surface" data-design-text-token="mono-sm">Size</span>
+          <div id="qv-sizes" class="grid grid-cols-4 gap-gutter-xs"></div>
+        </div>
+      </div>
+    </div>
+    <footer class="flex items-center justify-end gap-gutter-md p-gutter-lg border-t border-outline-variant bg-surface-container-low">
+      <button type="button" onclick="closeQuickView()" class="bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary px-gutter-lg py-gutter-sm rounded-sm font-label text-label-lg">Close</button>
+      <button type="button" id="qv-add-btn" class="bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary px-gutter-lg py-gutter-sm rounded-sm font-label text-label-lg">Add to bag</button>
+    </footer>
+  </dialog>
+
+  <!-- Slide-Out Shopping Bag Drawer -->
+  <dialog id="bag-drawer" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" aria-labelledby="drawer-right-01-title" class="bg-surface-container text-on-surface border-l border-outline-variant p-0 min-h-dvh w-full max-w-md ml-auto mr-0 my-0 backdrop:bg-scrim/75" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="min-h-dvh flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <header class="flex items-center justify-between p-gutter-lg border-b border-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <h2 id="drawer-right-01-title" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Your bag</h2>
+          <span id="drawer-bag-count" class="font-label text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">(2)</span>
+        </div>
+        <button type="button" onclick="closeBagDrawer()" aria-label="Close bag" class="inline-flex items-center justify-center w-10 h-10 bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary rounded-sm">
+          <span class="material-symbols-outlined text-headline-sm">close</span>
+        </button>
+      </header>
+      <div id="bag-items" class="p-gutter-lg flex-1 flex flex-col gap-gutter-md overflow-y-auto"></div>
+      <footer class="p-gutter-lg border-t border-outline-variant bg-surface-container-low flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Subtotal</span>
+          <span id="bag-subtotal" class="font-label text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">$130</span>
+        </div>
+        <div id="checkout-status" class="hidden p-gutter-sm bg-surface-container-high border border-primary rounded-sm font-label text-mono-sm text-primary" data-design-text-token="mono-sm">
+          Demo only: checkout isn't connected yet.
+        </div>
+        <button type="button" onclick="handleCheckout()" class="w-full bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary px-gutter-lg py-gutter-md rounded-sm font-label text-label-lg transition-colors duration-state-change">
+          Checkout — <span id="checkout-btn-total" class="tabular-nums">$130</span>
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <script data-stitch-original-script="e3f2cbcde34f327e===../../images/real_rust_hoodie.png|||f1b393a5b0a9ac1e===../../images/hover_rust_hoodie.jpg|||5dcdfe36d69e5a90===../../images/real_rust_sweatpant.png|||c00b576ec92dca34===../../images/hover_rust_sweatpant.jpg|||7a8657e9b2a049fb===../../images/real_cobalt_hoodie.png|||472cf9124a3fff97===../../images/hover_cobalt_hoodie.jpg|||85e6d7d7a07574b2===../../images/real_cobalt_sweatpant.png|||723e755b1f292034===../../images/hover_cobalt_sweatpant.jpg|||c51dab1ff72a06e6===../../images/real_obsidian_hoodie.png|||28a975ca7b0d51c7===../../images/hover_obsidian_hoodie.jpg|||3f3542a0740eef03===../../images/real_obsidian_sweatpant.png|||fccc230362ad842a===../../images/hover_obsidian_sweatpant.jpg|||e3f2cbcde34f327e===../../images/real_rust_hoodie.png|||5dcdfe36d69e5a90===../../images/real_rust_sweatpant.png">
+    const LOOKBOOK_KITS = {
+      rust: {
+        title: 'Look 01: The orange kit', colorName: 'Washed orange',
+        hoodieName: 'Origins Oversized Sweater',
+        pantName: 'Oversized Origins Sweats',
+        hoodieImg: '/images/real_rust_hoodie.webp',
+        hoodieHoverImg: '/images/hover_rust_hoodie.webp',
+        pantImg: '/images/real_rust_sweatpant.webp',
+        pantHoverImg: '/images/hover_rust_sweatpant.webp'
+      },
+      cobalt: {
+        title: 'Look 02: The royal blue kit', colorName: 'Washed royal blue',
+        hoodieName: 'Origins Oversized Sweater',
+        pantName: 'Oversized Origins Sweats',
+        hoodieImg: '/images/real_cobalt_hoodie.webp',
+        hoodieHoverImg: '/images/hover_cobalt_hoodie.webp',
+        pantImg: '/images/real_cobalt_sweatpant.webp',
+        pantHoverImg: '/images/hover_cobalt_sweatpant.webp'
+      },
+      obsidian: {
+        title: 'Look 03: The black kit', colorName: 'Washed black',
+        hoodieName: 'Origins Oversized Sweater',
+        pantName: 'Oversized Origins Sweats',
+        hoodieImg: '/images/real_obsidian_hoodie.webp',
+        hoodieHoverImg: '/images/hover_obsidian_hoodie.webp',
+        pantImg: '/images/real_obsidian_sweatpant.webp',
+        pantHoverImg: '/images/hover_obsidian_sweatpant.webp'
+      }
+    };
+
+    const SIZES = ['S', 'M', 'L', 'XL'];
+    let activeKit = 'rust';
+    let qvSelectedSize = 'L';
+    let qvOrigImg = '';
+    let qvFlatImg = '';
+    let cart = [
+      { name: 'Origins Oversized Sweater', price: 65, size: 'L', qty: 1, img: '/images/real_rust_hoodie.webp' },
+      { name: 'Oversized Origins Sweats', price: 65, size: 'L', qty: 1, img: '/images/real_rust_sweatpant.webp' }
+    ];
+
+    function selectLookbookKit(kitKey) {
+      const kit = LOOKBOOK_KITS[kitKey];
+      if (!kit) return;
+      activeKit = kitKey;
+      document.querySelectorAll('.kit-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.kit === kitKey));
+      });
+      document.getElementById('lookbook-title').textContent = kit.title;
+      document.getElementById('kit-hoodie-name').textContent = kit.hoodieName;
+      document.getElementById('kit-pant-name').textContent = kit.pantName;
+      document.getElementById('kit-hoodie-img').src = kit.hoodieImg;
+      document.getElementById('kit-hoodie-hover-img').src = kit.hoodieHoverImg;
+      document.getElementById('kit-pant-img').src = kit.pantImg;
+      document.getElementById('kit-pant-hover-img').src = kit.pantHoverImg;
+    }
+
+    function addFullKitToBag() {
+      const kit = LOOKBOOK_KITS[activeKit];
+      cart.push({ name: kit.hoodieName, price: 65, size: 'L', qty: 1, img: kit.hoodieImg });
+      cart.push({ name: kit.pantName, price: 65, size: 'L', qty: 1, img: kit.pantImg });
+      renderBag();
+      openBagDrawer();
+    }
+
+    function setQvView(mode) {
+      const wrap = document.getElementById('qv-image-wrap');
+      const imgEl = document.getElementById('qv-image');
+      document.getElementById('qv-tab-orig').setAttribute('aria-pressed', String(mode === 'orig'));
+      document.getElementById('qv-tab-flat').setAttribute('aria-pressed', String(mode === 'flat'));
+      if (mode === 'flat') {
+        wrap.className = 'w-full aspect-[3/4] rounded-sm border border-outline-variant bg-surface-container-highest overflow-hidden';
+        imgEl.className = 'w-full h-full object-cover';
+        imgEl.src = qvFlatImg;
+      } else {
+        wrap.className = 'w-full aspect-[3/4] rounded-sm border border-outline-variant bg-surface-container-lowest p-gutter-md flex items-center justify-center overflow-hidden';
+        imgEl.className = 'w-full h-full object-contain';
+        imgEl.src = qvOrigImg;
+      }
+    }
+
+    function openQuickView(piece) {
+      const kit = LOOKBOOK_KITS[activeKit];
+      const isHoodie = piece === 'hoodie';
+      const name = isHoodie ? kit.hoodieName : kit.pantName;
+      const price = 65;
+      qvOrigImg = isHoodie ? kit.hoodieImg : kit.pantImg;
+      qvFlatImg = isHoodie ? kit.hoodieHoverImg : kit.pantHoverImg;
+      document.getElementById('qv-title').textContent = name;
+      document.getElementById('qv-spec').textContent = kit.colorName;
+      setQvView('orig');
+      document.getElementById('qv-price').textContent = `$${price}`;
+      document.getElementById('qv-desc').textContent = isHoodie
+      ? 'Made to order. Each sweater is produced after you place your order.'
+      : 'Made to order. Each pair is produced after you place your order.';
+      renderQuickViewSizes();
+      document.getElementById('qv-add-btn').onclick = () => {
+        cart.push({ name, price, size: qvSelectedSize, qty: 1, img: qvOrigImg });
+        closeQuickView();
+        renderBag();
+        openBagDrawer();
+      };
+      document.getElementById('quick-view-modal').showModal();
+    }
+
+    function renderQuickViewSizes() {
+      document.getElementById('qv-sizes').innerHTML = SIZES.map(sz => `
+        <button type="button" onclick="qvSelectedSize='${sz}'; renderQuickViewSizes();" aria-pressed="${sz === qvSelectedSize}" class="py-gutter-sm rounded-sm border font-mono text-mono-sm ${sz === qvSelectedSize ? 'bg-primary-container text-on-primary-container border-primary-container' : 'bg-surface-container-low text-on-surface-variant border-outline-variant'}">${sz}</button>
+      `).join('');
+    }
+
+    function closeQuickView() { document.getElementById('quick-view-modal').close(); }
+    function openBagDrawer() { document.getElementById('bag-drawer').showModal(); }
+    function closeBagDrawer() { document.getElementById('bag-drawer').close(); }
+    function handleCheckout() { if (cart.length) document.getElementById('checkout-status').classList.remove('hidden'); }
+    function updateQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderBag();
+    }
+
+    function renderBag() {
+      const total = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('bag-count').textContent = String(total);
+      document.getElementById('drawer-bag-count').textContent = `(${total})`;
+      let subtotal = 0;
+      const el = document.getElementById('bag-items');
+      if (!cart.length) {
+        el.innerHTML = '<p class="font-body text-body-md text-on-surface-variant text-center py-gutter-xl">Your bag is empty.</p>';
+      } else {
+        el.innerHTML = cart.map((item, idx) => {
+          subtotal += item.price * item.qty;
+          return `
+            <div class="flex gap-gutter-md bg-surface-container-low border border-outline-variant rounded-sm p-gutter-sm items-center">
+              <div class="w-16 h-20 bg-surface-container-lowest rounded-sm border border-outline-variant p-1 flex items-center justify-center shrink-0 overflow-hidden"><img src="${item.img}" alt="${item.name}" class="w-full h-full object-contain"></div>
+              <div class="flex-1 flex flex-col gap-gutter-xs min-w-0">
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h3 class="font-label text-label-lg text-on-surface truncate">${item.name}</h3>
+                  <span class="font-label text-mono-sm text-primary tabular-nums">$${item.price * item.qty}</span>
+                </div>
+                <span class="font-label text-mono-sm text-outline">Size ${item.size}</span>
+                <div class="flex items-center justify-between pt-gutter-xs">
+                  <div class="inline-flex items-center border border-outline-variant rounded-sm bg-surface-container">
+                    <button type="button" onclick="updateQty(${idx}, -1)" class="px-gutter-sm py-gutter-xs text-on-surface font-label text-mono-sm">-</button>
+                    <span class="px-gutter-sm font-label text-mono-sm tabular-nums">${item.qty}</span>
+                    <button type="button" onclick="updateQty(${idx}, 1)" class="px-gutter-sm py-gutter-xs text-on-surface font-label text-mono-sm">+</button>
+                  </div>
+                  <button type="button" onclick="updateQty(${idx}, -${item.qty})" class="font-label text-mono-sm text-outline hover:text-error">Remove</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      document.getElementById('bag-subtotal').textContent = `$${subtotal}`;
+      document.getElementById('checkout-btn-total').textContent = `$${subtotal}`;
+      document.getElementById('checkout-status').classList.add('hidden');
+    }
+
+    renderBag();
+  </script>
+
+
+</body></html>

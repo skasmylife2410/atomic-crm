@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JIMAPE — Mobile Lookbook</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFFFFF',
+        'on-primary': '#0A0A0A',
+        'primary-container': '#F2F2F2',
+        'on-primary-container': '#0A0A0A',
+        'secondary': '#C8C8C8',
+        'on-secondary': '#1A1A1A',
+        'secondary-container': '#3A3A3A',
+        'on-secondary-container': '#D4D4D4',
+        'tertiary': '#D9D9D9',
+        'on-tertiary': '#1A1A1A',
+        'tertiary-container': '#4A4A4A',
+        'on-tertiary-container': '#EDEDED',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#111111',
+        'on-background': '#EBEBEB',
+        'surface': '#111111',
+        'surface-dim': '#111111',
+        'surface-bright': '#393939',
+        'surface-container-lowest': '#0B0B0B',
+        'surface-container-low': '#1A1A1A',
+        'surface-container': '#1F1F1F',
+        'surface-container-high': '#292929',
+        'surface-container-highest': '#333333',
+        'on-surface': '#EBEBEB',
+        'surface-variant': '#444444',
+        'on-surface-variant': '#C4C4C4',
+        'outline': '#8F8F8F',
+        'outline-variant': '#444444',
+        'inverse-surface': '#EBEBEB',
+        'inverse-on-surface': '#2F2F2F',
+        'inverse-primary': '#111111',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'body': ['"IBM Plex Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['34px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['21px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .cement-bg {
+      background-color: #111111;
+      background-image: linear-gradient(rgba(17, 17, 17, 0.58), rgba(17, 17, 17, 0.58)), url('/images/cement_floor_bg.webp');
+      background-size: 480px 480px;
+      background-repeat: repeat;
+    }
+    .swatch { display: inline-block; width: 12px; height: 12px; flex: none; border-radius: 9999px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6); }
+    .swatch-rust { background: #C24B1C; }
+    .swatch-cobalt { background: #314896; }
+    .swatch-obsidian { background: #1D1D1F; }
+    .swatch-charcoal { background: #3C3C3E; }
+    .swatch-concrete { background: #7C7B7E; }
+    .swatch-btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 9999px; border: 1px solid transparent; transition: border-color 100ms ease-out; }
+    .swatch-btn .swatch { width: 16px; height: 16px; }
+    .swatch-btn:hover { border-color: #8F8F8F; }
+    .swatch-btn[aria-pressed="true"] { border-color: #FFFFFF; }
+    .swatch-btn-lg { width: 36px; height: 36px; }
+    .swatch-btn-lg .swatch { width: 20px; height: 20px; }
+
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-dvh flex flex-col cement-bg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Sticky Header (Centered Logo) -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant px-gutter-md py-gutter-sm">
+      <div class="grid grid-cols-3 items-center gap-gutter-sm">
+        <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).showModal()" aria-label="Open menu" class="justify-self-start inline-flex items-center justify-center w-11 h-11 bg-surface-container-low border border-outline-variant rounded-sm text-on-surface">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
+        </button>
+
+        <a href="../mobile-home/MobileHome.html" class="justify-self-center flex items-center shrink-0 min-h-[44px]">
+          <svg viewBox="-38.7 -27.0 631.3 148.9" class="h-6 w-auto text-on-surface" role="img" aria-label="JimApe"><path fill="currentColor" d="M32.6 101.7Q22.4 101.7 13.9 97.9Q5.4 94.1 0 87.1L12.9 71.7Q21 82.7 31.4 82.7Q45.6 82.7 45.6 66.1V18.6H10.4V0H68.6V64.9Q68.6 83.4 59.4 92.6Q50.3 101.7 32.6 101.7ZM87 100V0H110.2V100ZM131.3 100V0H150.4L187.9 62.1L224.7 0H243.7L244 100H222.3L222.2 40.1L192.7 89.4H182.3L153 41.1V100ZM258 100 302.6 0H325.4L370.2 100H345.9L337 78.6H290.6L281.7 100ZM297.9 61H329.7L313.9 22.9ZM377.1 100V0H420.4Q433.7 0 443.5 4.4Q453.2 8.7 458.5 16.9Q463.8 25 463.8 36.3Q463.8 47.4 458.5 55.6Q453.2 63.7 443.5 68.1Q433.7 72.4 420.4 72.4H400.2V100ZM400.2 53.6H419.1Q429.7 53.6 435 49Q440.4 44.4 440.4 36.3Q440.4 28 435 23.4Q429.7 18.9 419.1 18.9H400.2ZM478.6 100V0H554.2V18.6H501.6V40.3H548.1V58.3H501.6V81.4H556.1V100Z"/></svg>
+        </a>
+
+        <button type="button" onclick="document.getElementById(&#39;bag-drawer&#39;).showModal()" class="justify-self-end inline-flex items-center gap-1.5 bg-primary-container text-on-primary-container px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md min-h-[44px] min-w-[44px]">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">shopping_bag</span>
+          <span id="bag-count" class="tabular-nums">2</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-lg">
+
+      <section class="relative bg-surface-container-lowest border-b border-outline-variant overflow-hidden px-gutter-md py-gutter-lg">
+        <img id="mobile-lookbook-bg" src="/images/athlete_hero.webp" alt="Athlete in a JimApe sweater and sweats" class="absolute inset-0 w-full h-full object-cover object-center blur-[10px] scale-105 brightness-75 transition-all duration-500">
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/95 via-surface-container-lowest/75 to-surface-container-lowest/55"></div>
+
+        <div class="relative z-10 flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-mono-sm text-primary" data-design-text-token="mono-sm">Kit builder</span>
+              <button type="button" id="mobile-focus-btn" onclick="toggleLookbookFocus()" aria-pressed="false" class="bg-surface-container-lowest/90 text-on-surface border border-outline-variant px-gutter-sm py-gutter-xs rounded-sm font-label text-mono-sm min-h-[44px] min-w-[44px] inline-flex items-center justify-center">
+                Show photo
+              </button>
+            </div>
+            <div class="flex items-center gap-gutter-xs" role="group" aria-label="Kit colorway">
+              <button type="button" onclick="selectKit(&#39;rust&#39;)" data-kit="rust" aria-pressed="true" class="inline-flex items-center gap-gutter-xs kit-btn px-gutter-sm py-gutter-xs rounded-sm border font-label text-mono-sm aria-[pressed=true]:bg-primary-container aria-[pressed=true]:text-on-primary-container aria-[pressed=true]:border-primary-container aria-[pressed=false]:bg-surface-container-low aria-[pressed=false]:text-on-surface-variant aria-[pressed=false]:border-outline-variant min-h-[44px] min-w-[44px]"><span class="swatch swatch-rust" aria-hidden="true"></span>Orange</button>
+              <button type="button" onclick="selectKit(&#39;cobalt&#39;)" data-kit="cobalt" aria-pressed="false" class="inline-flex items-center gap-gutter-xs kit-btn px-gutter-sm py-gutter-xs rounded-sm border font-label text-mono-sm aria-[pressed=true]:bg-primary-container aria-[pressed=true]:text-on-primary-container aria-[pressed=true]:border-primary-container aria-[pressed=false]:bg-surface-container-low aria-[pressed=false]:text-on-surface-variant aria-[pressed=false]:border-outline-variant min-h-[44px] min-w-[44px]"><span class="swatch swatch-cobalt" aria-hidden="true"></span>Royal blue</button>
+              <button type="button" onclick="selectKit(&#39;obsidian&#39;)" data-kit="obsidian" aria-pressed="false" class="inline-flex items-center gap-gutter-xs kit-btn px-gutter-sm py-gutter-xs rounded-sm border font-label text-mono-sm aria-[pressed=true]:bg-primary-container aria-[pressed=true]:text-on-primary-container aria-[pressed=true]:border-primary-container aria-[pressed=false]:bg-surface-container-low aria-[pressed=false]:text-on-surface-variant aria-[pressed=false]:border-outline-variant min-h-[44px] min-w-[44px]"><span class="swatch swatch-obsidian" aria-hidden="true"></span>Black</button>
+            </div>
+            <h1 id="kit-title" class="font-display text-display-md-mobile text-on-surface tracking-tight" data-design-text-token="display-md-mobile">
+              Look 01: The orange kit
+            </h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Oversized sweater and matching sweats, made to order.
+            </p>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="font-label text-mono-sm text-on-surface-variant">Photos</span>
+            <button type="button" id="flatlay-toggle-btn" onclick="toggleKitFlatlay()" aria-pressed="false" class="px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant bg-surface-container-low font-label text-mono-sm text-on-surface aria-[pressed=true]:bg-primary-container aria-[pressed=true]:text-on-primary-container aria-[pressed=true]:border-primary-container min-h-[44px] min-w-[44px] inline-flex items-center justify-center">
+              Plain
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div id="kit-hoodie-wrap" class="aspect-[3/4] bg-surface-container-highest rounded-sm border border-outline-variant overflow-hidden">
+              <img id="kit-hoodie-img" src="/images/hover_rust_hoodie.webp" alt="Sweater" class="w-full h-full object-cover">
+            </div>
+            <div id="kit-pant-wrap" class="aspect-[3/4] bg-surface-container-highest rounded-sm border border-outline-variant overflow-hidden">
+              <img id="kit-pant-img" src="/images/hover_rust_sweatpant.webp" alt="Sweats" class="w-full h-full object-cover">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="bg-surface-container-low/95 border border-outline-variant rounded-sm p-gutter-md flex items-center justify-between">
+              <span id="kit-hoodie-name" class="font-headline text-headline-sm">Origins Oversized Sweater</span>
+              <span class="font-label text-mono-md text-primary tabular-nums">$65</span>
+            </div>
+            <div class="bg-surface-container-low/95 border border-outline-variant rounded-sm p-gutter-md flex items-center justify-between">
+              <span id="kit-pant-name" class="font-headline text-headline-sm">Oversized Origins Sweats</span>
+              <span class="font-label text-mono-md text-primary tabular-nums">$65</span>
+            </div>
+          </div>
+
+          <button type="button" onclick="document.getElementById(&#39;bag-drawer&#39;).showModal()" class="w-full bg-primary-container text-on-primary-container py-gutter-sm rounded-sm font-label text-label-md min-h-[44px] inline-flex items-center justify-center">
+            Add full kit — $130
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="bg-surface-container-lowest border-t border-outline-variant px-gutter-md py-gutter-lg flex flex-col gap-gutter-sm">
+      <svg viewBox="-38.7 -27.0 631.3 148.9" class="h-5 w-auto self-start text-on-surface" role="img" aria-label="JimApe"><path fill="currentColor" d="M32.6 101.7Q22.4 101.7 13.9 97.9Q5.4 94.1 0 87.1L12.9 71.7Q21 82.7 31.4 82.7Q45.6 82.7 45.6 66.1V18.6H10.4V0H68.6V64.9Q68.6 83.4 59.4 92.6Q50.3 101.7 32.6 101.7ZM87 100V0H110.2V100ZM131.3 100V0H150.4L187.9 62.1L224.7 0H243.7L244 100H222.3L222.2 40.1L192.7 89.4H182.3L153 41.1V100ZM258 100 302.6 0H325.4L370.2 100H345.9L337 78.6H290.6L281.7 100ZM297.9 61H329.7L313.9 22.9ZM377.1 100V0H420.4Q433.7 0 443.5 4.4Q453.2 8.7 458.5 16.9Q463.8 25 463.8 36.3Q463.8 47.4 458.5 55.6Q453.2 63.7 443.5 68.1Q433.7 72.4 420.4 72.4H400.2V100ZM400.2 53.6H419.1Q429.7 53.6 435 49Q440.4 44.4 440.4 36.3Q440.4 28 435 23.4Q429.7 18.9 419.1 18.9H400.2ZM478.6 100V0H554.2V18.6H501.6V40.3H548.1V58.3H501.6V81.4H556.1V100Z"/></svg>
+      <p class="font-label text-mono-sm text-outline" data-design-text-token="mono-sm">Men's streetwear and gymwear. © 2026 JimApe</p>
+    </footer>
+
+  </div>
+
+  <!-- Mobile Left Navigation Drawer -->
+  <dialog id="mobile-nav-drawer" class="bg-surface-container text-on-surface border-r border-outline-variant p-0 min-h-dvh w-72 m-0 backdrop:bg-scrim/75" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="p-gutter-md border-b border-outline-variant flex items-center justify-between">
+      <span class="font-headline text-headline-sm">Menu</span>
+      <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" class="w-11 h-11 inline-flex items-center justify-center bg-surface-container-high border border-outline-variant rounded-sm">
+        <span class="material-symbols-outlined text-headline-sm">close</span>
+      </button>
+    </div>
+    <nav class="p-gutter-md flex flex-col gap-gutter-sm">
+      <a href="../mobile-home/MobileHome.html" class="font-label text-label-lg text-on-surface-variant py-gutter-sm border-b border-outline-variant min-h-[44px] flex items-center">Home</a>
+      <a href="../mobile-catalog/MobileCatalog.html" class="font-label text-label-lg text-on-surface-variant py-gutter-sm border-b border-outline-variant min-h-[44px] flex items-center">Shop catalog</a>
+      <a href="../mobile-lookbook/MobileLookbook.html" class="font-label text-label-lg text-primary py-gutter-sm border-b border-outline-variant min-h-[44px] flex items-center">Lookbook kits</a>
+    </nav>
+  </dialog>
+
+  <!-- Bag Drawer -->
+  <dialog id="bag-drawer" class="bg-surface-container text-on-surface border-l border-outline-variant p-0 min-h-dvh w-full max-w-sm ml-auto mr-0 my-0 backdrop:bg-scrim/75" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="min-h-dvh flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <header class="flex items-center justify-between pb-gutter-md border-b border-outline-variant">
+        <h2 class="font-headline text-headline-sm">Your bag (2)</h2>
+        <button type="button" onclick="document.getElementById(&#39;bag-drawer&#39;).close()" class="w-11 h-11 inline-flex items-center justify-center bg-surface-container-high border border-outline-variant rounded-sm">
+          <span class="material-symbols-outlined text-headline-sm">close</span>
+        </button>
+      </header>
+      <div class="py-gutter-md flex-1 flex flex-col gap-gutter-sm">
+        <div class="p-gutter-sm bg-surface-container-low border border-outline-variant rounded-sm flex items-center justify-between">
+          <span class="font-label text-label-md">Origins Oversized Sweater (L)</span>
+          <span class="font-label text-mono-sm text-primary">$65</span>
+        </div>
+        <div class="p-gutter-sm bg-surface-container-low border border-outline-variant rounded-sm flex items-center justify-between">
+          <span class="font-label text-label-md">Oversized Origins Sweats (L)</span>
+          <span class="font-label text-mono-sm text-primary">$65</span>
+        </div>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;bag-drawer&#39;).close()" class="w-full bg-primary-container text-on-primary-container py-gutter-sm rounded-sm font-label text-label-md min-h-[44px] inline-flex items-center justify-center">Checkout — $130</button>
+    </div>
+  </dialog>
+
+  <script data-stitch-original-script="e3f2cbcde34f327e===../../images/real_rust_hoodie.png|||f1b393a5b0a9ac1e===../../images/hover_rust_hoodie.jpg|||5dcdfe36d69e5a90===../../images/real_rust_sweatpant.png|||c00b576ec92dca34===../../images/hover_rust_sweatpant.jpg|||7a8657e9b2a049fb===../../images/real_cobalt_hoodie.png|||472cf9124a3fff97===../../images/hover_cobalt_hoodie.jpg|||85e6d7d7a07574b2===../../images/real_cobalt_sweatpant.png|||723e755b1f292034===../../images/hover_cobalt_sweatpant.jpg|||c51dab1ff72a06e6===../../images/real_obsidian_hoodie.png|||28a975ca7b0d51c7===../../images/hover_obsidian_hoodie.jpg|||3f3542a0740eef03===../../images/real_obsidian_sweatpant.png|||fccc230362ad842a===../../images/hover_obsidian_sweatpant.jpg">
+    const KITS = {
+      rust: { title: 'Look 01: The orange kit', hName: 'Origins Oversized Sweater', pName: 'Oversized Origins Sweats', hImg: '/images/real_rust_hoodie.webp', hHover: '/images/hover_rust_hoodie.webp', pImg: '/images/real_rust_sweatpant.webp', pHover: '/images/hover_rust_sweatpant.webp' },
+      cobalt: { title: 'Look 02: The royal blue kit', hName: 'Origins Oversized Sweater', pName: 'Oversized Origins Sweats', hImg: '/images/real_cobalt_hoodie.webp', hHover: '/images/hover_cobalt_hoodie.webp', pImg: '/images/real_cobalt_sweatpant.webp', pHover: '/images/hover_cobalt_sweatpant.webp' },
+      obsidian: { title: 'Look 03: The black kit', hName: 'Origins Oversized Sweater', pName: 'Oversized Origins Sweats', hImg: '/images/real_obsidian_hoodie.webp', hHover: '/images/hover_obsidian_hoodie.webp', pImg: '/images/real_obsidian_sweatpant.webp', pHover: '/images/hover_obsidian_sweatpant.webp' }
+    };
+    let activeKitKey = 'rust';
+    let showFlatlay = true;
+    let bgFocused = false;
+
+    function toggleLookbookFocus() {
+      bgFocused = !bgFocused;
+      const img = document.getElementById('mobile-lookbook-bg');
+      const btn = document.getElementById('mobile-focus-btn');
+      btn.setAttribute('aria-pressed', String(bgFocused));
+      img.className = bgFocused
+        ? 'absolute inset-0 w-full h-full object-cover object-center blur-none scale-100 brightness-95 transition-all duration-500'
+        : 'absolute inset-0 w-full h-full object-cover object-center blur-[10px] scale-105 brightness-75 transition-all duration-500';
+    }
+
+    function toggleKitFlatlay() {
+      showFlatlay = !showFlatlay;
+      document.getElementById('flatlay-toggle-btn').setAttribute('aria-pressed', String(!showFlatlay));
+      updateKitImages();
+    }
+
+    function updateKitImages() {
+      const kit = KITS[activeKitKey];
+      const hWrap = document.getElementById('kit-hoodie-wrap');
+      const pWrap = document.getElementById('kit-pant-wrap');
+      const hImg = document.getElementById('kit-hoodie-img');
+      const pImg = document.getElementById('kit-pant-img');
+      if (showFlatlay) {
+        hWrap.className = 'aspect-[3/4] bg-surface-container-highest rounded-sm border border-outline-variant overflow-hidden';
+        pWrap.className = 'aspect-[3/4] bg-surface-container-highest rounded-sm border border-outline-variant overflow-hidden';
+        hImg.className = 'w-full h-full object-cover';
+        pImg.className = 'w-full h-full object-cover';
+        hImg.src = kit.hHover;
+        pImg.src = kit.pHover;
+      } else {
+        hWrap.className = 'aspect-[3/4] bg-surface-container-lowest rounded-sm border border-outline-variant p-gutter-sm flex items-center justify-center overflow-hidden';
+        pWrap.className = 'aspect-[3/4] bg-surface-container-lowest rounded-sm border border-outline-variant p-gutter-sm flex items-center justify-center overflow-hidden';
+        hImg.className = 'w-full h-full object-contain';
+        pImg.className = 'w-full h-full object-contain';
+        hImg.src = kit.hImg;
+        pImg.src = kit.pImg;
+      }
+    }
+
+    function selectKit(k) {
+      activeKitKey = k;
+      const kit = KITS[k];
+      document.querySelectorAll('.kit-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.kit === k)));
+      document.getElementById('kit-title').textContent = kit.title;
+      document.getElementById('kit-hoodie-name').textContent = kit.hName;
+      document.getElementById('kit-pant-name').textContent = kit.pName;
+      updateKitImages();
+    }
+  </script>
+
+
+</body></html>
